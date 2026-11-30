@@ -141,6 +141,56 @@ up, one rung at a time:
 Most proposals stop at the first rung, which is where most of the compute
 saving comes from.
 
+**How the optimizer uses the ladder (Optuna).** Optuna doesn't need a model: it
+tunes any "settings in, score out" function. Its sampler (TPE) starts with
+about 10 random trials, then proposes settings where its record of past scores
+suggests improvement. Because our tools are slow and the orchestrator owns the
+run queue, we use Optuna's **ask-and-tell** interface. Optuna only suggests
+settings and records results; the orchestrator runs the tools:
+
+```python
+trial = study.ask()                                       # Optuna suggests settings
+params = {"epsilon": trial.suggest_float("epsilon", 0.01, 0.3, log=True),
+          "n_components": trial.suggest_int("n_components", 1, 6)}
+for rung, data in enumerate(LADDER):                      # clip, LeiData, week, season
+    score = run_and_score(params, data)                   # cache lookup → tool → harness
+    trial.report(score, step=rung)
+    if trial.should_prune():                              # worse than most trials at this rung?
+        study.tell(trial, state=TrialState.PRUNED)
+        break
+else:
+    study.tell(trial, score)
+```
+
+**Pruning is the ladder.** Optuna's pruning was built to stop bad training runs
+after a few epochs. Here the steps are the rungs. After each rung, a trial's
+score is compared with every other trial's score at the same rung, and the
+weaker ones stop. Keep, say, the top third at each rung (`PercentilePruner`):
+of 30 trials, about 10 reach the LeiData clips, 3 the Site H week, and 1 the
+season sample.
+
+What this means for us:
+
+1. **One score for pruning, the rest as constraints.** Pruning needs a single
+   number, so the value is the stage's first tie-breaker (e.g. gap for the
+   dictionary). The other scores become constraints: none may fall below the
+   parent's value minus its tolerance. That is "nothing regresses" in Optuna's
+   terms (`constraints_func`).
+2. **Small searches.** At minutes or more per run, a study gets about 20–50
+   trials, so tune 2–4 knobs per stage over sensible ranges, not every flag.
+3. **Warm starts.** `study.enqueue_trial(...)` tries the previous best, or
+   last season's best, first.
+4. **A new study after each structural change.** Trials for 20 atoms describe a
+   different dictionary from 21 atoms. After a split, merge or add, start a new
+   study, warm-started with the previous best.
+5. **The clip must predict the season.** If settings that rank well on one
+   clip rank badly on a week, pruning drops the wrong trials. This is checked
+   once, before relying on it (§11, step 3). If the clip doesn't predict well,
+   the first rung becomes the 3 LeiData clips.
+6. **One trial at a time.** With 2 cores, pruning saves compute, not wall-clock
+   time through parallel runs. The study's history is saved in SQLite
+   (`agents/optuna.sqlite`), so a restart resumes the search.
+
 ### 4.4 Gates and stopping
 
 After each accepted change, the orchestrator checks the stage's gate:
@@ -413,7 +463,10 @@ No extra services are needed: SQLite, log files and the existing mail server.
    `song_soft_hmm_t6`) as reference points.
 3. **The orchestrator with the optimizer** for the dictionary stage's
    continuous knobs, plus the fidelity ladder, review summaries and the
-   viewer's review page (`/pmp/review`).
+   viewer's review page (`/pmp/review`). First, **check the ladder**: run about
+   10 settings through every rung and compare their rankings. Pruning on the
+   first rung is only trusted if the clip ranks settings roughly as the week
+   and the season sample do.
 4. **Rule-based structural moves** for the dictionary (split / merge / add).
 5. **LLM proposals** for the dictionary stage. Compare with steps 3 and 4 at an
    equal budget on held-out recordings.
