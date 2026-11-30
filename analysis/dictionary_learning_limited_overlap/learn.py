@@ -27,6 +27,7 @@ DEFAULT_TAU = 0.9
 DEFAULT_MAX_OUTER = 50
 DEFAULT_MIN_COVERAGE = 0.5
 DEFAULT_N_COMPONENTS = 1
+DEFAULT_NORMALIZE_PATCHES = True
 
 
 @dataclass
@@ -150,15 +151,43 @@ def _admissible(counts: np.ndarray, width: int, k: int) -> np.ndarray:
     return window_max <= (k - 1)
 
 
-def _explain(spectrogram: np.ndarray, motif: Motif) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def _explain(
+    spectrogram: np.ndarray,
+    motif: Motif,
+    *,
+    normalize_patches: bool = DEFAULT_NORMALIZE_PATCHES,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Explained fraction and energy at each start.
 
     Without a stored mean, the fraction is the squared projection onto the
     motif basis. With a mean, it is the energy kept by the principal-component
-    reconstruction ``mean + sum coeff_i component_i``.
+    reconstruction ``mean + sum coeff_i component_i``. When ``normalize_patches``
+    is True, each candidate patch is unit-normalized before scoring.
     """
     basis = motif.basis
     energy = _patch_energy(spectrogram, motif.width)
+    if normalize_patches:
+        scale = 1.0 / np.sqrt(np.maximum(energy, 1e-300))
+        first = _dot_products(spectrogram, basis[0]) * scale
+        if motif.mean is None:
+            explained = np.zeros(energy.shape, dtype=np.float64)
+            for index, component in enumerate(basis):
+                dots = first if index == 0 else _dot_products(spectrogram, component) * scale
+                explained += dots * dots
+        else:
+            mean_energy = float(np.sum(motif.mean * motif.mean))
+            mean_dots = _dot_products(spectrogram, motif.mean) * scale
+            centered_energy = 1.0 + mean_energy - 2.0 * mean_dots
+            projected = np.zeros(energy.shape, dtype=np.float64)
+            for component in basis:
+                dots = _dot_products(spectrogram, component) * scale
+                mean_coeff = float(np.sum(motif.mean * component))
+                projected += (dots - mean_coeff) ** 2
+            residual = np.maximum(centered_energy - projected, 0.0)
+            explained = 1.0 - residual
+        fraction = np.where(energy > 0.0, explained, -np.inf)
+        return fraction, explained, first
+
     first = _dot_products(spectrogram, basis[0])
     if motif.mean is None:
         explained = np.zeros(energy.shape, dtype=np.float64)
@@ -188,6 +217,7 @@ def _pursuit(
     *,
     k: int,
     eps: float,
+    normalize_patches: bool = DEFAULT_NORMALIZE_PATCHES,
 ) -> list[Placement]:
     """Greedy admissible placements. Increments ``counts`` as it accepts them."""
     prepared: list[tuple[Motif, str, np.ndarray, np.ndarray, np.ndarray]] = []
@@ -200,7 +230,9 @@ def _pursuit(
                 )
             if spectrogram.shape[1] < motif.width:
                 continue
-            fraction, explained, dots = _explain(spectrogram, motif)
+            fraction, explained, dots = _explain(
+                spectrogram, motif, normalize_patches=normalize_patches
+            )
             prepared.append((motif, window_id, fraction, explained, dots))
     if not prepared:
         return []
@@ -296,8 +328,19 @@ def _principal_components(patches: Sequence[np.ndarray], n_components: int) -> n
     return basis[:filled]
 
 
-def _crop(spectrogram: np.ndarray, start: int, width: int) -> np.ndarray:
-    return np.array(spectrogram[:, start : start + width], copy=True)
+def _crop(
+    spectrogram: np.ndarray,
+    start: int,
+    width: int,
+    *,
+    normalize_patches: bool = DEFAULT_NORMALIZE_PATCHES,
+) -> np.ndarray:
+    crop = np.array(spectrogram[:, start : start + width], dtype=np.float64, copy=True)
+    if normalize_patches:
+        norm = float(np.linalg.norm(crop))
+        if norm > 0.0:
+            crop /= norm
+    return crop
 
 
 def _rebuild(
@@ -305,11 +348,18 @@ def _rebuild(
     placements: list[Placement],
     windows: dict[str, np.ndarray],
     n_components: int,
+    *,
+    normalize_patches: bool = DEFAULT_NORMALIZE_PATCHES,
 ) -> None:
     grouped = _group(placements)
     for motif in motifs:
         patches = [
-            _crop(windows[placement.window_id], placement.t_start, motif.width)
+            _crop(
+                windows[placement.window_id],
+                placement.t_start,
+                motif.width,
+                normalize_patches=normalize_patches,
+            )
             for placement in grouped.get(motif.motif_id, [])
         ]
         basis = _principal_components(patches, n_components)
@@ -342,11 +392,22 @@ def _fit(patch: np.ndarray, motif: Motif) -> tuple[np.ndarray, float]:
     return coeffs, residual / energy
 
 
-def _rescore(motifs: list[Motif], placements: list[Placement], windows: dict[str, np.ndarray]) -> None:
+def _rescore(
+    motifs: list[Motif],
+    placements: list[Placement],
+    windows: dict[str, np.ndarray],
+    *,
+    normalize_patches: bool = DEFAULT_NORMALIZE_PATCHES,
+) -> None:
     by_id = {motif.motif_id: motif for motif in motifs}
     for placement in placements:
         motif = by_id[placement.motif_id]
-        patch = windows[placement.window_id][:, placement.t_start : placement.t_start + motif.width]
+        patch = _crop(
+            windows[placement.window_id],
+            placement.t_start,
+            motif.width,
+            normalize_patches=normalize_patches,
+        )
         coeffs, unexplained = _fit(patch, motif)
         placement.coeffs = coeffs
         placement.amplitude = float(coeffs[0] if coeffs.size == 1 else np.linalg.norm(coeffs))
@@ -411,6 +472,7 @@ def learn_limited_overlap(
     max_outer: int = DEFAULT_MAX_OUTER,
     min_coverage: float = DEFAULT_MIN_COVERAGE,
     n_components: int = DEFAULT_N_COMPONENTS,
+    normalize_patches: bool = DEFAULT_NORMALIZE_PATCHES,
     rng: np.random.Generator | int | None = None,
 ) -> LimitedOverlapResult:
     """Learn motifs by the limited-overlap create, pursuit, and refine loop."""
@@ -463,12 +525,20 @@ def learn_limited_overlap(
         pass_placements: list[Placement] = []
         for _round in range(refine_iters):
             working = {window_id: column.copy() for window_id, column in counts.items()}
-            fresh = _pursuit(seeds, spectrograms, working, k=k, eps=eps)
+            fresh = _pursuit(
+                seeds, spectrograms, working, k=k, eps=eps, normalize_patches=normalize_patches
+            )
             pass_placements.extend(fresh)
             seeds, pass_placements = _drop_small(seeds, pass_placements, n_min)
             if seeds:
-                _rebuild(seeds, pass_placements, spectrograms, n_components)
-                _rescore(seeds, pass_placements, spectrograms)
+                _rebuild(
+                    seeds, pass_placements, spectrograms, n_components,
+                    normalize_patches=normalize_patches,
+                )
+                _rescore(
+                    seeds, pass_placements, spectrograms,
+                    normalize_patches=normalize_patches,
+                )
                 seeds, pass_placements = _apply_tau(seeds, pass_placements, tau, n_min)
             widths = {motif.motif_id: motif.width for motif in dictionary}
             widths.update({motif.motif_id: motif.width for motif in seeds})

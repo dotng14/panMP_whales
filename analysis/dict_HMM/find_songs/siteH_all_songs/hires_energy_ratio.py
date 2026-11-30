@@ -252,3 +252,55 @@ def fft_band_fraction(ratio: np.ndarray, dt: float, f_lo: float = 0.1, f_hi: flo
         "f_lo_bin": float(freqs[mask][0]) if np.any(mask) else None,
         "f_hi_bin": float(freqs[mask][-1]) if np.any(mask) else None,
     }
+
+
+def _build_parser():
+    import argparse
+
+    p = argparse.ArgumentParser(
+        prog="hires_energy_ratio.py",
+        description="Compute high-resolution whitened 50-500 Hz energy ratio series on [t0, t1).",
+    )
+    p.add_argument("wav", type=Path, help="Input WAV file")
+    p.add_argument("--t0", type=float, default=0.0, help="Start time in seconds (default: 0.0)")
+    p.add_argument("--t1", type=float, required=True, help="End time in seconds")
+    p.add_argument("--dt", type=float, default=0.1, help="Time bin resolution in seconds (default: 0.1)")
+    p.add_argument("--out-npz", type=Path, default=None, help="Optional output .npz path")
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    import json
+
+    args = _build_parser().parse_args(argv)
+    res = ratios_over(args.wav, args.t0, args.t1, dt=args.dt)
+    fft_info = fft_band_fraction(res["ratio"], args.dt)
+    if args.out_npz is not None:
+        args.out_npz.parent.mkdir(parents=True, exist_ok=True)
+        np.savez(
+            args.out_npz,
+            t=res["t"],
+            band=res["band"],
+            overall=res["overall"],
+            ratio=res["ratio"],
+            dt=res["dt"],
+            rate=res["rate"],
+        )
+    summary = {
+        "wav": str(args.wav),
+        "t0": args.t0,
+        "t1": args.t1,
+        "dt": args.dt,
+        "n_bins": int(res["ratio"].size),
+        "mean_ratio": float(np.mean(res["ratio"])) if res["ratio"].size else 0.0,
+        "max_ratio": float(np.max(res["ratio"])) if res["ratio"].size else 0.0,
+        "fft_0p1_1hz_fraction_of_total": fft_info["fraction_of_total"],
+        "fft_0p1_1hz_fraction_of_ac": fft_info["fraction_of_ac"],
+        "out_npz": str(args.out_npz) if args.out_npz is not None else None,
+    }
+    print(json.dumps(summary, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

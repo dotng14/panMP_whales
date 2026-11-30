@@ -8,6 +8,7 @@ and a training song may end in any theme.
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 from pathlib import Path
@@ -362,7 +363,39 @@ def _finish(
     print(f"wrote {MODEL_PATH}", flush=True)
 
 
-def main() -> None:
+def _build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        prog="python -m analysis.HMM.run_train",
+        description="Fit song_soft_hmm_t6 on motif scores or refresh metrics for a saved model.",
+    )
+    p.add_argument("--wav", type=Path, default=WAV_PATH, help="Input 10 kHz WAV file")
+    p.add_argument("--gpl-dir", type=Path, default=GPL_DIR, help="GPL output directory")
+    p.add_argument("--csv", type=Path, default=CSV_PATH, help="Motif segments CSV path")
+    p.add_argument("--work-dir", type=Path, default=WORK, help="Working directory for cached scores/report")
+    p.add_argument("--out-model", type=Path, default=MODEL_PATH, help="Output .npz model path")
+    p.add_argument("--max-iter", type=int, default=20, help="Maximum Baum-Welch iterations (default: 20)")
+    p.add_argument("--tol", type=float, default=1e-4, help="Baum-Welch convergence tolerance (default: 1e-4)")
+    p.add_argument(
+        "--refresh-metrics",
+        action="store_true",
+        help="Recompute fit metrics for the saved model without running Baum-Welch",
+    )
+    return p
+
+
+def main(argv: list[str] | None = None) -> None:
+    global WAV_PATH, GPL_DIR, CSV_PATH, WORK, MODEL_PATH
+    args = _build_parser().parse_args(argv)
+    WAV_PATH = args.wav
+    GPL_DIR = args.gpl_dir
+    CSV_PATH = args.csv
+    WORK = args.work_dir
+    MODEL_PATH = args.out_model
+
+    if args.refresh_metrics:
+        refresh_metrics()
+        return
+
     WORK.mkdir(parents=True, exist_ok=True)
     n_seconds = n_seconds_in_wav(WAV_PATH)
     print(f"recording {WAV_PATH.name}: {n_seconds} s", flush=True)
@@ -377,7 +410,7 @@ def main() -> None:
     start = initial_model(scores, labels)
     print("scoring the initialization", flush=True)
     initial_ll = total_loglik(sequences, start)
-    model, history, complete = baum_welch(sequences, start, max_iter=20, tol=1e-4)
+    model, history, complete = baum_welch(sequences, start, max_iter=args.max_iter, tol=args.tol)
     for index, value in enumerate(history, start=1):
         print(f"iteration {index}: log-likelihood {value:.3f}", flush=True)
     print(f"posterior-weighted likelihood {complete:.3f}", flush=True)

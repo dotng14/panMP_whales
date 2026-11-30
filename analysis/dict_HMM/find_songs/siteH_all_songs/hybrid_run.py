@@ -14,6 +14,7 @@ Progress: PROGRESS.md (reload in an editor).
 
 from __future__ import annotations
 
+import argparse
 import csv
 import os
 import re
@@ -360,7 +361,39 @@ def list_eligible() -> tuple[list[Path], int]:
     return eligible_paths, skipped
 
 
-def main() -> int:
+def _build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        prog="hybrid_run.py",
+        description="Hybrid Site H pass: energy ratio first, song detector only on high-ratio files.",
+    )
+    p.add_argument("--wav-root", type=Path, default=WAV_ROOT, help=f"Root directory of WAV files (default: {WAV_ROOT})")
+    p.add_argument("--out-dir", type=Path, default=HERE, help=f"Output directory for CSVs and progress (default: {HERE})")
+    p.add_argument("--model", type=Path, default=MODEL, help=f"Binary song_model.bin path (default: {MODEL})")
+    p.add_argument("--detector", type=Path, default=DETECTOR, help=f"song_detector binary path (default: {DETECTOR})")
+    p.add_argument("--energy-bin", type=Path, default=ENERGY, help=f"energy_filter binary path (default: {ENERGY})")
+    p.add_argument("--energy-thr", type=float, default=ENERGY_THR, help=f"Min 50-500 Hz energy ratio to run song_detector (default: {ENERGY_THR})")
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    global WAV_ROOT, HERE, WORK, PLACEMENTS, PROGRESS, SONGS_CSV, ENERGY_CSV, MANIFEST, DONE, SKIP_FILE
+    global MODEL, DETECTOR, ENERGY, ENERGY_THR
+    args = _build_parser().parse_args(argv)
+    WAV_ROOT = args.wav_root
+    HERE = args.out_dir
+    WORK = HERE / "work"
+    PLACEMENTS = HERE / "placements"
+    PROGRESS = HERE / "PROGRESS.md"
+    SONGS_CSV = HERE / "conforming_songs.csv"
+    ENERGY_CSV = HERE / "energy_segments.csv"
+    MANIFEST = HERE / "manifest.csv"
+    DONE = HERE / "done_stems.txt"
+    SKIP_FILE = HERE / "skipped.csv"
+    MODEL = args.model
+    DETECTOR = args.detector
+    ENERGY = args.energy_bin
+    ENERGY_THR = args.energy_thr
+
     for path in (DETECTOR, MODEL, ENERGY):
         if not path.exists():
             print(f"missing {path}", file=sys.stderr)
@@ -370,7 +403,7 @@ def main() -> int:
     PLACEMENTS.mkdir(exist_ok=True)
     ensure_headers()
 
-    log("hybrid listing wavs under /mnt/sda …")
+    log(f"hybrid listing wavs under {WAV_ROOT} …")
     eligible_paths, skipped = list_eligible()
     log(f"eligible {len(eligible_paths)}, ineligible {skipped}")
 

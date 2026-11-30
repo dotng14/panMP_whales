@@ -27,6 +27,7 @@ from .learn import (
     DEFAULT_N_MIN,
     DEFAULT_REFINE_ITERS,
     DEFAULT_N_COMPONENTS,
+    DEFAULT_NORMALIZE_PATCHES,
     DEFAULT_TAU,
     DEFAULT_W_MAX,
     DEFAULT_W_MIN,
@@ -56,6 +57,7 @@ def run(args: argparse.Namespace) -> int:
             max_outer=args.max_outer,
             min_coverage=args.min_coverage,
             n_components=args.n_components,
+            normalize_patches=args.normalize_patches,
             rng=args.seed,
         )
     except ValueError as exc:
@@ -69,6 +71,8 @@ def run(args: argparse.Namespace) -> int:
     for motif in result.motifs:
         name = f"template_{motif.motif_id:03d}.npy"
         np.save(atoms / name, motif.data)
+        if motif.mean is not None:
+            np.save(atoms / f"mean_{motif.motif_id:03d}.npy", motif.mean)
         n_placements = sum(1 for placement in result.placements if placement.motif_id == motif.motif_id)
         motif_rows.append(
             {
@@ -125,6 +129,7 @@ def run(args: argparse.Namespace) -> int:
             "max_outer": args.max_outer,
             "min_coverage": args.min_coverage,
             "n_components": args.n_components,
+            "normalize_patches": args.normalize_patches,
             "seed": args.seed,
             "n_windows": args.n_windows,
             "window_offset": args.window_offset,
@@ -170,6 +175,13 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         default=DEFAULT_N_COMPONENTS,
         help="Principal components kept when a motif is rebuilt from its patches",
+    )
+    parser.add_argument(
+        "--no-normalize-patches",
+        dest="normalize_patches",
+        action="store_false",
+        default=DEFAULT_NORMALIZE_PATCHES,
+        help="Disable per-patch unit normalization during pursuit, rebuild, and rescoring",
     )
     parser.add_argument("--seed", type=int, default=0, help="Random seed for drawing detection crops")
     parser.add_argument("--n-windows", type=int, default=None, help="Use only this many windows")

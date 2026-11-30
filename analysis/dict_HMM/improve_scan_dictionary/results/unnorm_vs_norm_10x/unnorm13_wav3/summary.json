@@ -1,0 +1,171 @@
+{
+  "stop_reason": "no_survivors",
+  "n_motifs": 13,
+  "n_placements": 1287,
+  "coverage": 0.7366721401204159,
+  "n_bins_total": 18270,
+  "start_freq_hz": 10.0,
+  "df_hz": 6.103515625,
+  "passes": [
+    {
+      "outer": 1,
+      "n_sampled": 10,
+      "n_motifs": 4,
+      "n_placements": 1162,
+      "coverage": 0.6460317460317461
+    },
+    {
+      "outer": 2,
+      "n_sampled": 10,
+      "n_motifs": 5,
+      "n_placements": 71,
+      "coverage": 0.70207991242474
+    },
+    {
+      "outer": 3,
+      "n_sampled": 10,
+      "n_motifs": 2,
+      "n_placements": 23,
+      "coverage": 0.7185002736726874
+    },
+    {
+      "outer": 4,
+      "n_sampled": 10,
+      "n_motifs": 1,
+      "n_placements": 20,
+      "coverage": 0.7294471811713191
+    },
+    {
+      "outer": 5,
+      "n_sampled": 10,
+      "n_motifs": 1,
+      "n_placements": 11,
+      "coverage": 0.7366721401204159
+    },
+    {
+      "outer": 6,
+      "n_sampled": 10,
+      "n_motifs": 0,
+      "n_placements": 0
+    }
+  ],
+  "per_motif": [
+    {
+      "motif_id": 0,
+      "width": 13,
+      "n_placements": 27,
+      "covered_cols": 351,
+      "coverage_frac": 0.01921182266009852,
+      "mean_unexplained": 0.1934160213537581,
+      "is_new_after_9": false
+    },
+    {
+      "motif_id": 1,
+      "width": 10,
+      "n_placements": 41,
+      "covered_cols": 410,
+      "coverage_frac": 0.022441160372194856,
+      "mean_unexplained": 0.3011738202859896,
+      "is_new_after_9": false
+    },
+    {
+      "motif_id": 3,
+      "width": 13,
+      "n_placements": 34,
+      "covered_cols": 442,
+      "coverage_frac": 0.024192665571975917,
+      "mean_unexplained": 0.222929560009728,
+      "is_new_after_9": false
+    },
+    {
+      "motif_id": 8,
+      "width": 10,
+      "n_placements": 1060,
+      "covered_cols": 10600,
+      "coverage_frac": 0.5801860974274767,
+      "mean_unexplained": 0.2426031368492251,
+      "is_new_after_9": false
+    },
+    {
+      "motif_id": 10,
+      "width": 15,
+      "n_placements": 11,
+      "covered_cols": 165,
+      "coverage_frac": 0.0090311986863711,
+      "mean_unexplained": 0.12530833962034513,
+      "is_new_after_9": false
+    },
+    {
+      "motif_id": 11,
+      "width": 14,
+      "n_placements": 10,
+      "covered_cols": 140,
+      "coverage_frac": 0.007662835249042145,
+      "mean_unexplained": 0.17947941846956433,
+      "is_new_after_9": false
+    },
+    {
+      "motif_id": 13,
+      "width": 16,
+      "n_placements": 10,
+      "covered_cols": 160,
+      "coverage_frac": 0.00875752599890531,
+      "mean_unexplained": 0.1593306206888452,
+      "is_new_after_9": false
+    },
+    {
+      "motif_id": 14,
+      "width": 11,
+      "n_placements": 23,
+      "covered_cols": 253,
+      "coverage_frac": 0.01384783798576902,
+      "mean_unexplained": 0.313382989417996,
+      "is_new_after_9": false
+    },
+    {
+      "motif_id": 17,
+      "width": 18,
+      "n_placements": 17,
+      "covered_cols": 306,
+      "coverage_frac": 0.016748768472906402,
+      "mean_unexplained": 0.12029209535829252,
+      "is_new_after_9": false
+    },
+    {
+      "motif_id": 26,
+      "width": 10,
+      "n_placements": 13,
+      "covered_cols": 130,
+      "coverage_frac": 0.0071154898741105635,
+      "mean_unexplained": 0.22914920547274756,
+      "is_new_after_9": true
+    },
+    {
+      "motif_id": 29,
+      "width": 17,
+      "n_placements": 10,
+      "covered_cols": 170,
+      "coverage_frac": 0.009304871373836891,
+      "mean_unexplained": 0.16632267222835087,
+      "is_new_after_9": true
+    },
+    {
+      "motif_id": 30,
+      "width": 10,
+      "n_placements": 20,
+      "covered_cols": 200,
+      "coverage_frac": 0.010946907498631636,
+      "mean_unexplained": 0.31850330869695226,
+      "is_new_after_9": true
+    },
+    {
+      "motif_id": 46,
+      "width": 12,
+      "n_placements": 11,
+      "covered_cols": 132,
+      "coverage_frac": 0.00722495894909688,
+      "mean_unexplained": 0.25762335109324813,
+      "is_new_after_9": true
+    }
+  ]
+}

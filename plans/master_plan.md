@@ -168,19 +168,7 @@ Typical loop:
 
 Agents call tools; tools do not replace scoring.
 
-**Archive scans**—Site H energy, song detection, per-minute energy and ACF—are written in **optimized C**. They use OpenMP on the CPU and cuFFT on both GPUs when available. Python only schedules files and writes progress.
-
-Other entry points:
-
-- **Pairs:** `python -m analysis.matrix_profile pan` (default GPL band 50–500 Hz).
-- **GPL:** `python -m analysis.GPL_Python.process_v4`.
-- **Dictionary:** `randomized-build` / `pan-build`, `matching-pursuit`, `split` under `analysis.dict_learning`.
-- **HMM:** `python -m analysis.HMM.run_train`, `refresh_metrics()`, `write_report`.
-- **Site H energy:** `pre_processing/c/energy_filter`, `minute_energy`, `minute_acf`; also `hires_energy_ratio.py`.
-- **Site H songs:** `find_songs/c/song_detector`; `siteH_all_songs/hybrid_run.py` (run the detector when the energy ratio is at least 0.15).
-- **Periodicity:** `repeating_peaks`; minute ACF CSVs under `12TB_results/minute_acf/`.
-
-The main corpus is Site H `df20` on `/mnt/sda/SiteH`, indexed by the manifest in `analysis/dict_HMM/find_songs/siteH_all_songs/`. Local LeiData clips live under `/home/yfreund/whale_processing/LeiData/`.
+See [plans/tools.md](tools.md) for the full list of tools, CLI invocations, parameter tables, and archive/corpus paths.
 
 ## Working rules
 

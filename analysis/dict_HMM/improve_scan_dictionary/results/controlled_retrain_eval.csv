@@ -1,0 +1,4 @@
+dictionary,normalized_scoring,n_motifs,n_placements,coverage,mean_unexplained,median_unexplained,motifs_with_placements,median_placements_per_motif
+scan_dictionary (saved),False,35,11299,0.5183497536945813,0.28244289137960465,0.27113179944366883,35,283.0
+controlled_wav23_unnorm_mc095,False,8,5452,0.4605455208903485,0.30395725661402145,0.30390697713225334,6,369.0
+controlled_wav23_norm_mc095,True,20,9162,0.5014185367633643,0.30365839839876213,0.2955616059283335,17,53.0
