@@ -41,8 +41,8 @@ const sideTitleStyle: CSSProperties = {
 };
 interface Props {
   jobId: string;
-  /** Catalog dictionary whose matchings are reviewed. */
-  dictionaryId: number;
+  /** Catalog dictionary whose matchings are reviewed, or null for the fixed 2023 hybrid model. */
+  dictionaryId: number | null;
   source: SpectrogramViewerProps;
   matches: RepeatMatches;
   onShowOriginal: (range: { startCol: number; endCol: number } | null) => void;
@@ -211,10 +211,73 @@ export function RepeatSpectrogram({
       }),
     };
   }, [activeMatches.templates, stagedLabels, template]);
-  const composed = useMemo(
+  const baseComposed = useMemo(
     () => composeTemplate(source, displayTemplate),
     [source, displayTemplate],
   );
+  const hiResStripCacheRef = useRef<Map<number, ComposedTemplate>>(new Map());
+  const [hiResStrip, setHiResStrip] = useState<{ motifId: number; composed: ComposedTemplate } | null>(null);
+
+  useEffect(() => {
+    hiResStripCacheRef.current.clear();
+    setHiResStrip(null);
+  }, [jobId]);
+
+  useEffect(() => {
+    if (dictionaryId !== null || !displayTemplate || displayTemplate.chunks.length === 0) {
+      setHiResStrip(null);
+      return;
+    }
+    const motifId = displayTemplate.templateNumber;
+    const cached = hiResStripCacheRef.current.get(motifId);
+    if (cached) {
+      setHiResStrip({ motifId, composed: cached });
+      return;
+    }
+    setHiResStrip(null);
+    const ac = new AbortController();
+    const url = `${API_BASE}/api/jobs/${encodeURIComponent(jobId)}/repeat-strip?motifId=${motifId}`;
+    fetch(url, { signal: ac.signal })
+      .then(async res => {
+        if (!res.ok) return;
+        const fb = Number(res.headers.get('X-Freq-Bins'));
+        const tc = Number(res.headers.get('X-Time-Cols'));
+        const widthsRaw = res.headers.get('X-Chunk-Widths') ?? '';
+        const widths = widthsRaw ? widthsRaw.split(',').map(Number) : [];
+        const buf = new Uint8Array(await res.arrayBuffer());
+        if (!fb || !tc || buf.length !== fb * tc || widths.length === 0) return;
+
+        const cutoffs: number[] = [];
+        const cutoffDistances: Array<number | null> = [];
+        const ranges: Array<{ start: number; end: number }> = [];
+        let col = 0;
+        widths.forEach((w, idx) => {
+          ranges.push({ start: col, end: col + w });
+          col += w;
+          cutoffs.push(col);
+          const d = displayTemplate.chunks[idx]?.distanceNorm;
+          cutoffDistances.push(typeof d === 'number' ? d : null);
+        });
+        const built: ComposedTemplate = {
+          magnitude: buf,
+          timeCols: tc,
+          cutoffs,
+          cutoffDistances,
+          ranges,
+        };
+        hiResStripCacheRef.current.set(motifId, built);
+        setHiResStrip({ motifId, composed: built });
+      })
+      .catch(() => {
+        // Aborted or unavailable; fall back to baseComposed.
+      });
+    return () => ac.abort();
+  }, [dictionaryId, jobId, displayTemplate]);
+
+  const usingHiResStrip = Boolean(
+    hiResStrip && displayTemplate && hiResStrip.motifId === displayTemplate.templateNumber,
+  );
+  const composed = usingHiResStrip && hiResStrip ? hiResStrip.composed : baseComposed;
   const averageMagnitude = useMemo(() => {
     const average = template?.average;
     if (!average) return null;
@@ -229,9 +292,11 @@ export function RepeatSpectrogram({
       .map(chunk => chunk.distanceNorm)
       .filter((d): d is number => typeof d === 'number' && Number.isFinite(d));
   }, [displayTemplate]);
-  const repeatDurationSec = source.audioDurationSec
-    ? (composed.timeCols / source.timeCols) * source.audioDurationSec
-    : 0;
+  const repeatDurationSec = usingHiResStrip
+    ? composed.timeCols * (1536 / 12500)
+    : source.audioDurationSec
+      ? (composed.timeCols / source.timeCols) * source.audioDurationSec
+      : 0;
   const displayWidth = repeatDurationSec
     ? Math.max(1, Math.round(repeatDurationSec * pxPerSec))
     : composed.timeCols;
@@ -429,7 +494,7 @@ export function RepeatSpectrogram({
     : '';
 
   const saveTemplateName = useCallback(async (next: string) => {
-    if (!template) return;
+    if (!template || dictionaryId === null) return;
     const result = await patchJobTemplateLabel(
       jobId,
       template.templateNumber,
@@ -450,6 +515,7 @@ export function RepeatSpectrogram({
     chunk: RepeatTemplate['chunks'][number],
     rawValue: string,
   ) => {
+    if (dictionaryId === null) return false;
     const parsed = Number(rawValue);
     if (rawValue.trim() === '' || !Number.isInteger(parsed) || parsed < 0) {
       setSaveError('Enter a non-negative whole number.');
@@ -667,9 +733,11 @@ export function RepeatSpectrogram({
     onDictionaryChanged?.(newDictionaryId);
   }, [onCatalogRefresh, onDictionaryChanged]);
 
+  const isCatalogDict = dictionaryId !== null;
+
   // Rendered as a sibling of the review root so its keystrokes never reach the
   // review's chunk/playback shortcuts. Kept mounted so progress survives close/reopen.
-  const actionForm = (
+  const actionForm = isCatalogDict ? (
     <RepeatActionForm
       jobId={jobId}
       dictionaryId={dictionaryId}
@@ -678,7 +746,7 @@ export function RepeatSpectrogram({
       onDictionaryChanged={handleActionDictionaryChanged}
       onClose={() => setActionsOpen(false)}
     />
-  );
+  ) : null;
 
   if (activeMatches.templates.length === 0) {
     return (
@@ -686,9 +754,11 @@ export function RepeatSpectrogram({
         <div className="spectrogram-outer" style={{ textAlign: 'center', color: '#6b7280' }}>
           <p style={{ color: '#7c3aed', fontWeight: 600 }}>REPEATED MATCHES</p>
           <p>No repeat templates were found for this recording.</p>
-          <SpectrogramButton onClick={() => setActionsOpen(true)} style={{ padding: '6px 10px' }}>
-            Actions
-          </SpectrogramButton>
+          {isCatalogDict && (
+            <SpectrogramButton onClick={() => setActionsOpen(true)} style={{ padding: '6px 10px' }}>
+              Actions
+            </SpectrogramButton>
+          )}
         </div>
         {actionForm}
       </>
@@ -800,24 +870,28 @@ export function RepeatSpectrogram({
             </SpectrogramButton>
             {/* Submit-rebuild is not ported yet (backend answers 501). Relabels are
                 still saved as you edit; they just do not rebuild the dictionary. */}
-            <SpectrogramButton
-              disabled
-              title="Submit-rebuild is not available yet. Relabels are saved automatically."
-              onClick={() => void handleSubmitReview()}
-              style={{ padding: '6px 10px' }}
-            >
-              {submitting ? 'Submitting…' : 'Submit'}
-            </SpectrogramButton>
-            <SpectrogramButton
-              onClick={() => setActionsOpen(true)}
-              title="Dictionary actions: randomized builder and action history"
-              style={{ padding: '6px 10px' }}
-            >
-              Actions
-            </SpectrogramButton>
+            {isCatalogDict && (
+              <>
+                <SpectrogramButton
+                  disabled
+                  title="Submit-rebuild is not available yet. Relabels are saved automatically."
+                  onClick={() => void handleSubmitReview()}
+                  style={{ padding: '6px 10px' }}
+                >
+                  {submitting ? 'Submitting…' : 'Submit'}
+                </SpectrogramButton>
+                <SpectrogramButton
+                  onClick={() => setActionsOpen(true)}
+                  title="Dictionary actions: randomized builder and action history"
+                  style={{ padding: '6px 10px' }}
+                >
+                  Actions
+                </SpectrogramButton>
+              </>
+            )}
             <span style={{ fontSize: 11, color: '#6b7280', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
               {templateNamed ? template.name : `T ${templateIndex + 1}/${activeMatches.templates.length}`}
-              {template && (
+              {isCatalogDict && template && (
                 <InlineRename
                   value={templateNamed ? (template.name ?? '') : ''}
                   untitled={!templateNamed}

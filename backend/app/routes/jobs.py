@@ -179,6 +179,7 @@ def get_spectrogram_slice(
             "X-Time-Cols": str(time_cols),
             "X-Start-Sec": f"{actual_start:.6f}",
             "X-End-Sec": f"{actual_end:.6f}",
+            "Cache-Control": "public, max-age=3600",
             "Access-Control-Expose-Headers": "X-Freq-Bins, X-Time-Cols, X-Start-Sec, X-End-Sec",
         },
     )
@@ -239,14 +240,55 @@ def _review_dir(job: JobState, dictionary_id: int) -> Path:
 
 
 @router.get("/api/jobs/{job_id}/repeats")
-def get_repeats(job_id: str, dictionaryId: int = Query(...)) -> dict:
-    """RepeatMatches for a catalog dictionary, with this job's staged relabels stamped on."""
+def get_repeats(job_id: str, dictionaryId: int | None = Query(None)) -> dict:
+    """RepeatMatches for a catalog dictionary, or 2023 hybrid placements when dictionaryId is omitted."""
     from app.services import catalog_service, repeat_reviews  # noqa: PLC0415
+    from app.services.hybrid_song_service import build_hybrid_repeats  # noqa: PLC0415
 
     job = _require_job(job_id)
+    if dictionaryId is None:
+        hybrid = build_hybrid_repeats(job.job_dir / "output", job.filename)
+        if hybrid is None:
+            raise HTTPException(status_code=404, detail="No repeated matches available for this recording")
+        wav_path = _source_wav(job)
+        if wav_path.is_file():
+            from app.services.hybrid_song_service import prewarm_hybrid_repeat_strips  # noqa: PLC0415
+
+            motif_ids = [int(t["templateNumber"]) for t in hybrid.get("templates", [])]
+            prewarm_hybrid_repeat_strips(wav_path, job.job_dir / "output", job.filename, motif_ids)
+        return hybrid
     raw = catalog_service.build_repeats(dictionaryId)
     reviews = repeat_reviews.load_reviews(_review_dir(job, dictionaryId))
     return repeat_reviews.stamp_reviews_onto_templates(raw.get("templates", []), reviews)
+
+
+@router.get("/api/jobs/{job_id}/repeat-strip")
+def get_repeat_strip(
+    job_id: str,
+    motifId: int = Query(..., ge=0),
+) -> Response:
+    """Full-resolution (0.123 s/col) stitched spectrogram strip for one 2023 motif's matches."""
+    from app.services.hybrid_song_service import render_hybrid_repeat_strip  # noqa: PLC0415
+
+    job = _require_job(job_id)
+    wav_path = _source_wav(job)
+    if not wav_path.is_file():
+        raise HTTPException(status_code=404, detail="Source WAV not found")
+    result = render_hybrid_repeat_strip(wav_path, job.job_dir / "output", job.filename, motifId)
+    if result is None:
+        raise HTTPException(status_code=404, detail="Full-resolution repeat strip unavailable")
+    raw_bytes, freq_bins, time_cols, widths = result
+    return Response(
+        content=raw_bytes,
+        media_type="application/octet-stream",
+        headers={
+            "X-Freq-Bins": str(freq_bins),
+            "X-Time-Cols": str(time_cols),
+            "X-Chunk-Widths": ",".join(str(w) for w in widths),
+            "Cache-Control": "public, max-age=3600",
+            "Access-Control-Expose-Headers": "X-Freq-Bins, X-Time-Cols, X-Chunk-Widths",
+        },
+    )
 
 
 @router.put("/api/jobs/{job_id}/repeat-reviews")

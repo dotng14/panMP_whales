@@ -1,20 +1,24 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { SpectrogramViewer } from './components/SpectrogramViewer';
 import { RepeatSpectrogram } from './components/RepeatSpectrogram';
-import { RepeatActionForm } from './components/RepeatSpectrogram/RepeatActionForm';
-import { SpectrogramButton } from './components/SpectrogramViewer/PlayButton';
 import { useSpectrogramScale } from './components/SpectrogramViewer/useSpectrogramScale';
 import type { SpectrogramViewerProps } from './components/SpectrogramViewer/types';
 import { fetchRepeats, type RepeatMatches } from './api/repeats';
 import { WavFileUpload } from './components/WavFileUpload';
 import { RecordingPicker } from './components/RecordingPicker';
-import { HybridDictionaryStrip } from './components/HybridDictionaryStrip';
-import { ScanViewer } from './components/ScanViewer';
+import { HistoryButton } from './components/HistoryButton';
 import { AnalysisPicker } from './components/AnalysisPicker';
 import { describeChoice, type AnalysisChoice } from './api/catalog';
 import { JobProgress } from './components/JobProgress';
 import { useGplJob } from './hooks/useGplJob';
 import { generateMockData } from './utils/mockData';
+import {
+  clearViewHistory,
+  loadViewHistory,
+  recordViewHistory,
+  removeViewHistoryEntry,
+  type ViewHistoryEntry,
+} from './utils/viewHistory';
 
 const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true';
 const INPUT_MODE = import.meta.env.VITE_INPUT_MODE ?? 'library';
@@ -49,6 +53,8 @@ function PanelSection({
   showRepeats,
   onDictionaryChanged,
   onCatalogRefresh,
+  onInteractTime,
+  pendingSeek,
 }: {
   panel: SpectrogramViewerProps;
   analysis: AnalysisChoice | undefined;
@@ -58,34 +64,57 @@ function PanelSection({
   onDictionaryChanged?: (newDictionaryId: number) => void;
   /** The catalog gained a dictionary: refresh pickers that list it. */
   onCatalogRefresh?: () => void;
+  onInteractTime?: (timeSec: number, context?: string) => void;
+  pendingSeek?: { timeSec: number; nonce: number } | null;
 }) {
   const [actionNotice, setActionNotice] = useState<string | null>(null);
-  const [actionsOpen, setActionsOpen] = useState(false);
   const scale = useSpectrogramScale({
     audioDurationSec: panel.audioDurationSec,
     freqLo: panel.freqLo,
     freqHi: panel.freqHi,
   });
-  const [matches, setMatches] = useState<RepeatMatches | null>(null);
-  const [repeatsError, setRepeatsError] = useState<string | null>(null);
-  const [highlightedRange, setHighlightedRange] = useState<{ startCol: number; endCol: number } | null>(null);
-  const dictionaryId = analysis?.dictionary?.id;
+  const dictionaryId = analysis?.dictionary?.id ?? null;
   const effectiveJobId = panel.jobId ?? jobId;
-  const repeatsWanted = showRepeats && effectiveJobId != null && dictionaryId !== undefined;
+  const repeatsWanted = showRepeats && effectiveJobId != null;
+  const repeatsKey = `${effectiveJobId ?? ''}:${dictionaryId ?? ''}`;
+
+  const [repeatsState, setRepeatsState] = useState<{
+    key: string;
+    matches: RepeatMatches | null;
+    error: string | null;
+  }>({ key: '', matches: null, error: null });
+  const [highlightState, setHighlightState] = useState<{
+    key: string;
+    range: { startCol: number; endCol: number } | null;
+  }>({ key: '', range: null });
+
+  const matches = repeatsState.key === repeatsKey ? repeatsState.matches : null;
+  const repeatsError = repeatsState.key === repeatsKey ? repeatsState.error : null;
+  const highlightedRange = highlightState.key === repeatsKey ? highlightState.range : null;
+
+  const setMatches = (next: RepeatMatches | null) =>
+    setRepeatsState({ key: repeatsKey, matches: next, error: null });
+  const setHighlightedRange = (range: { startCol: number; endCol: number } | null) =>
+    setHighlightState({ key: repeatsKey, range });
 
   useEffect(() => {
-    setMatches(null);
-    setRepeatsError(null);
-    setHighlightedRange(null);
-    if (!repeatsWanted || effectiveJobId == null || dictionaryId === undefined) return;
+    if (!repeatsWanted || effectiveJobId == null) return;
     let cancelled = false;
     fetchRepeats(effectiveJobId, dictionaryId)
-      .then(data => { if (!cancelled) setMatches(data); })
-      .catch(err => { if (!cancelled) setRepeatsError(err instanceof Error ? err.message : String(err)); });
+      .then(data => { if (!cancelled) setRepeatsState({ key: repeatsKey, matches: data, error: null }); })
+      .catch(err => {
+        if (!cancelled) {
+          setRepeatsState({
+            key: repeatsKey,
+            matches: null,
+            error: err instanceof Error ? err.message : String(err),
+          });
+        }
+      });
     return () => {
       cancelled = true;
     };
-  }, [repeatsWanted, effectiveJobId, dictionaryId]);
+  }, [repeatsWanted, effectiveJobId, dictionaryId, repeatsKey]);
 
   // Switching dictionaries refetches the repeats (the effect above), which
   // remounts the review strip and its Actions form; keep a note of what happened.
@@ -101,51 +130,19 @@ function PanelSection({
         analysis={analysis}
         scale={scale}
         highlightedRange={highlightedRange}
-        repeats={repeatsWanted ? matches : null}
+        repeats={repeatsWanted && dictionaryId != null ? matches : null}
+        onInteractTime={onInteractTime}
+        pendingSeek={pendingSeek}
       />
-      {showRepeats && effectiveJobId != null && !repeatsWanted && (
-        <div
-          style={{
-            marginTop: 12,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: 6,
-          }}
-        >
-          <SpectrogramButton
-            onClick={() => setActionsOpen(true)}
-            title="Dictionary actions: randomized builder and action history"
-            style={{ padding: '6px 12px' }}
-          >
-            Actions
-          </SpectrogramButton>
-          <span style={{ fontSize: 12, color: '#6b7280' }}>
-            Build a dictionary (randomized_builder) or view history for this recording.
-          </span>
-          <RepeatActionForm
-            open={actionsOpen}
-            jobId={effectiveJobId}
-            dictionaryId={null}
-            onDictionaryChanged={newId => {
-              setActionsOpen(false);
-              onCatalogRefresh?.();
-              handleDictionaryChanged(newId);
-            }}
-            onClose={() => setActionsOpen(false)}
-          />
-        </div>
-      )}
       {actionNotice && (
         <p role="status" style={{ color: '#166534', fontSize: 12, marginTop: 8 }}>{actionNotice}</p>
       )}
-      {showRepeats && effectiveJobId != null && !repeatsWanted && <HybridDictionaryStrip />}
       {repeatsWanted && repeatsError && (
         <p role="alert" style={{ color: '#b91c1c', fontSize: 12, marginTop: 8 }}>
           Repeated matches unavailable: {repeatsError}
         </p>
       )}
-      {repeatsWanted && matches && effectiveJobId != null && dictionaryId !== undefined && (
+      {repeatsWanted && matches && effectiveJobId != null && (
         <div style={{ marginTop: 16 }}>
           <RepeatSpectrogram
             jobId={effectiveJobId}
@@ -216,7 +213,12 @@ export default function App() {
   const [running, setRunning] = useState<{ fileName: string; overlay: string } | null>(
     restoredUi?.running ?? null,
   );
-  const [activeTab, setActiveTab] = useState<'viewer' | 'scan'>('viewer');
+  const [history, setHistory] = useState<ViewHistoryEntry[]>(() => loadViewHistory());
+  const [pendingSeek, setPendingSeek] = useState<{
+    fileId: string;
+    timeSec: number;
+    nonce: number;
+  } | null>(null);
   const { status, jobId, progress, panels, error, upload, processLibraryFile, reset } = useGplJob({
     onLibraryJobComplete: fileId =>
       setLibraryCacheRefresh({ fileId, nonce: Date.now() }),
@@ -259,7 +261,30 @@ export default function App() {
     setAnalysis(choice);
     setRunning({ fileName: selectedFile.name, overlay: describeChoice(choice) });
     setPickerCollapsed(true);
+    setPendingSeek(null);
     processLibraryFile(selectedFile.fileId);
+  };
+  const handleInteractTime = useCallback((timeSec: number, context?: string) => {
+    if (!selectedFile) return;
+    setHistory(prev => recordViewHistory(prev, {
+      fileId: selectedFile.fileId,
+      fileName: selectedFile.name,
+      timeSec,
+      context,
+    }));
+  }, [selectedFile]);
+  const handleSelectHistory = (entry: ViewHistoryEntry) => {
+    const seek = { fileId: entry.fileId, timeSec: entry.timeSec, nonce: Date.now() };
+    setPendingSeek(seek);
+    if (selectedFile?.fileId === entry.fileId && status === 'complete') {
+      return;
+    }
+    const defaultChoice: AnalysisChoice = { dictionary: null, csv: null };
+    setSelectedFile({ fileId: entry.fileId, name: entry.fileName });
+    setAnalysis(defaultChoice);
+    setRunning({ fileName: entry.fileName, overlay: describeChoice(defaultChoice) });
+    setPickerCollapsed(true);
+    processLibraryFile(entry.fileId);
   };
   // An Actions run built a new dictionary: make it the chosen overlay (keeping the
   // CSV), which refetches the repeats, and refresh the picker's catalog list.
@@ -289,76 +314,40 @@ export default function App() {
         <h1 className="text-gray-900 text-lg font-semibold font-mono" style={{ margin: 0 }}>
           Spectrogram Viewer
         </h1>
-        {!USE_MOCK && (
-          <div
-            role="tablist"
-            style={{
-              display: 'inline-flex',
-              borderRadius: 6,
-              overflow: 'hidden',
-              border: '1px solid #d1d5db',
-            }}
-          >
-            {(
-              [
-                ['viewer', 'Recordings'],
-                ['scan', '20-Year Scan'],
-              ] as const
-            ).map(([tab, label], idx) => {
-              const active = activeTab === tab;
-              return (
-                <button
-                  key={tab}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setActiveTab(tab)}
-                  style={{
-                    padding: '4px 12px',
-                    border: 'none',
-                    borderLeft: idx > 0 ? '1px solid #d1d5db' : 'none',
-                    background: active ? '#1d4ed8' : '#fff',
-                    color: active ? '#fff' : '#374151',
-                    fontSize: 13,
-                    fontWeight: active ? 600 : 400,
-                    cursor: 'pointer',
-                  }}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
-        )}
       </div>
 
-      {activeTab === 'scan' && !USE_MOCK ? (
-        <ScanViewer />
-      ) : (
-        <>
+      <>
       {!USE_MOCK && (
         <div style={{ marginBottom: 20 }}>
-          {status !== 'idle' && (
-            <button
-              onClick={() => setPickerCollapsed(c => !c)}
-              style={{
-                marginBottom: isPickerHidden ? 0 : 8,
-                padding: '3px 10px',
-                borderRadius: 4,
-                border: '1px solid #d1d5db',
-                background: '#f9fafb',
-                color: '#374151',
-                cursor: 'pointer',
-                fontSize: 12,
-              }}
-            >
-              {isPickerHidden
-                ? running
-                  ? `🎵 ${running.fileName} · ${running.overlay} — change`
-                  : '📂 Show file picker'
-                : '📂 Hide file picker'}
-            </button>
-          )}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: isPickerHidden ? 0 : 8, flexWrap: 'wrap' }}>
+            {status !== 'idle' && (
+              <button
+                onClick={() => setPickerCollapsed(c => !c)}
+                style={{
+                  padding: '3px 10px',
+                  borderRadius: 4,
+                  border: '1px solid #d1d5db',
+                  background: '#f9fafb',
+                  color: '#374151',
+                  cursor: 'pointer',
+                  fontSize: 12,
+                }}
+              >
+                {isPickerHidden
+                  ? running
+                    ? `🎵 ${running.fileName} · ${running.overlay} — change`
+                    : '📂 Show file picker'
+                  : '📂 Hide file picker'}
+              </button>
+            )}
+            <HistoryButton
+              entries={history}
+              onSelect={handleSelectHistory}
+              onRemove={id => setHistory(prev => removeViewHistoryEntry(prev, id))}
+              onClear={() => setHistory(clearViewHistory())}
+              disabled={isProcessing}
+            />
+          </div>
           {/* Hidden rather than unmounted: collapsing must not lose the browsed
               directory, the selected file, or the overlay picker under it. */}
           <div style={{ display: isPickerHidden ? 'none' : 'block' }}>
@@ -406,6 +395,12 @@ export default function App() {
               showRepeats={i === 0}
               onDictionaryChanged={handleDictionaryChanged}
               onCatalogRefresh={handleCatalogRefresh}
+              onInteractTime={i === 0 ? handleInteractTime : undefined}
+              pendingSeek={
+                i === 0 && pendingSeek && selectedFile?.fileId === pendingSeek.fileId
+                  ? { timeSec: pendingSeek.timeSec, nonce: pendingSeek.nonce }
+                  : null
+              }
             />
           </section>
         ))
@@ -414,8 +409,7 @@ export default function App() {
       {!USE_MOCK && panels.length === 0 && status === 'idle' && INPUT_MODE === 'upload' && (
         <p style={{ color: '#888', fontSize: 13 }}>Upload a WAV file to begin processing.</p>
       )}
-        </>
-      )}
+      </>
     </div>
   );
 }
