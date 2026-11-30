@@ -39,7 +39,7 @@ rule "keep a change only if nothing regresses".
 | **Harness** | Code that scores a tool's output with the `agent_plan1` scores. |
 | **Orchestrator** | Code that runs the loop: validates, runs tools, scores, accepts or rejects, records (§4). |
 | **Gate** | A stage's minimum scores for being done. |
-| **Fidelity ladder** | Score on one clip first, and on more data only if the proposal holds up (§4.3). |
+| **Fidelity ladder** | Score on a small sample spread across the season first, and on more data only if the proposal holds up (§4.3). |
 | **Ledger** | The record of every run, request, review and open item (§9). |
 
 ## 3. Rules
@@ -132,11 +132,31 @@ several rules fire at once and conflict, that is when the LLM is asked.
 
 ### 4.3 The fidelity ladder
 
-Every proposal is scored on one clip first. Only if it isn't worse does it move
-up, one rung at a time:
-1. the three LeiData clips;
-2. a Site H week (not a held-out one);
-3. a season sample.
+Every proposal is scored on a small sample first, and on more data only if it
+holds up. The name comes from *multi-fidelity optimization*: judge candidates
+cheaply and roughly before paying for an accurate evaluation. Optuna calls each
+rung a "step".
+
+**The rungs are samples spread across the season, not single recordings.** A
+cheap rung should have less data, not less variety. One clip or the three
+LeiData clips cover a few nights in one month. Settings that suit a whole
+season (e.g. more atoms for more singers, or an `epsilon` for noisier months)
+could lose there and be pruned wrongly.
+
+| Rung | Dictionary and pairs stages | HMM stage | Size |
+|---|---|---|---|
+| 0 | ~20 two-minute song snippets | ~5 whole songs | ~40 min of audio |
+| 1 | ~100 snippets | ~20 songs | ~4–5× rung 0 |
+| 2 | a few full days | the songs in those days | ~4–5× rung 1 |
+| 3 | the season sample | the season sample | the full sample |
+
+- **Fixed per season:** the samples are drawn once, so every trial is scored on
+  the same data and scores are comparable.
+- **Song only:** snippets are picked by the energy gating (ratio ≥ 0.15).
+- **Spread out:** the samples are drawn across months, nights and noise levels.
+- **Nested:** each rung contains the one below, so its runs are reused.
+- **No held-out recordings, ever.**
+- **The LeiData clips are a sanity check** shown in reviews, not a rung.
 
 Most proposals stop at the first rung, which is where most of the compute
 saving comes from.
@@ -149,27 +169,57 @@ run queue, we use Optuna's **ask-and-tell** interface. Optuna only suggests
 settings and records results; the orchestrator runs the tools:
 
 ```python
-trial = study.ask()                                       # Optuna suggests settings
+trial = study.ask()                                      # Optuna suggests settings
 params = {"epsilon": trial.suggest_float("epsilon", 0.01, 0.3, log=True),
           "n_components": trial.suggest_int("n_components", 1, 6)}
-for rung, data in enumerate(LADDER):                      # clip, LeiData, week, season
-    score = run_and_score(params, data)                   # cache lookup → tool → harness
-    trial.report(score, step=rung)
-    if trial.should_prune():                              # worse than most trials at this rung?
-        study.tell(trial, state=TrialState.PRUNED)
-        break
+for rung in LADDER:                                      # rungs 0 → 3
+    result = run_and_score(params, rung)                 # cache lookup → tool → harness
+    if result.hard_failure:                              # rule 1: hard prunes
+        study.tell(trial, state=TrialState.PRUNED); break
+    trial.report(result.main_score, step=rung.minutes)   # step = minutes of audio scored
+    if (trial.should_prune()                             # rule 2: Hyperband says stop
+            and clearly_worse(result, rung)              # rule 3: by more than the margin
+            and not audit_pick(trial)):                  # rule 4: 1 in 10 goes on anyway
+        study.tell(trial, state=TrialState.PRUNED); break
 else:
-    study.tell(trial, score)
+    study.tell(trial, result.main_score)
 ```
 
-**Pruning is the ladder.** Optuna's pruning was built to stop bad training runs
-after a few epochs. Here the steps are the rungs. After each rung, a trial's
-score is compared with every other trial's score at the same rung, and the
-weaker ones stop. Keep, say, the top third at each rung (`PercentilePruner`):
-of 30 trials, about 10 reach the LeiData clips, 3 the Site H week, and 1 the
-season sample.
+**Pruning rules.** Pruning stops a weak trial at a cheap rung, so it never
+reaches the expensive ones. Four rules keep it from stopping good trials:
 
-What this means for us:
+1. **Hard prunes, at any rung**, only for outcomes that are bad however much
+   data is used. A conservative starting list, which the group confirms:
+   - the tool crashed or produced no output;
+   - the projected run time for the full season exceeds the stage's budget;
+   - degenerate output, e.g. an atom with no placements at all, or an HMM
+     theme that is never visited.
+
+   If it's unclear whether something counts, it is *not* a hard prune; the
+   score-based rules below handle it more gently.
+2. **Score-based pruning with Hyperband** (`HyperbandPruner`). Successive
+   halving keeps the best part of the trials at each rung. Hyperband runs
+   several *brackets* side by side: some prune from rung 0, others don't prune
+   until a higher rung, so their trials are never judged on small data alone. If the cheap rungs mislead, the higher brackets still
+   find good settings. To be generous, keep the top **half** at each rung
+   (reduction factor 2).
+3. **A margin.** A trial is pruned only if it is also worse than the best trial
+   at that rung by more than *k* times the score's noise floor (e.g. *k* = 3).
+   Small differences never prune.
+4. **The 1-in-10 audit.** One in ten trials that would be pruned is promoted
+   anyway and marked as an audit in the ledger. If audited trials often beat
+   the survivors at higher rungs, pruning is too aggressive and is loosened (a
+   larger margin, or no pruning at rung 0). Each review summary reports the
+   audit result.
+
+**Before pruning is trusted: the rank check** (§11, step 3). Run about 15
+settings through every rung and compute the rank correlation (Spearman)
+between each rung and the season sample. Score-based pruning at a rung is used
+only if that correlation is high enough (e.g. ≥ 0.6). Below that, the rung
+uses hard prunes only, and score-based pruning starts at the first rung that
+passes.
+
+What else this means for us:
 
 1. **One score for pruning, the rest as constraints.** Pruning needs a single
    number, so the value is the stage's first tie-breaker (e.g. gap for the
@@ -183,11 +233,7 @@ What this means for us:
 4. **A new study after each structural change.** Trials for 20 atoms describe a
    different dictionary from 21 atoms. After a split, merge or add, start a new
    study, warm-started with the previous best.
-5. **The clip must predict the season.** If settings that rank well on one
-   clip rank badly on a week, pruning drops the wrong trials. This is checked
-   once, before relying on it (§11, step 3). If the clip doesn't predict well,
-   the first rung becomes the 3 LeiData clips.
-6. **One trial at a time.** With 2 cores, pruning saves compute, not wall-clock
+5. **One trial at a time.** With 2 cores, pruning saves compute, not wall-clock
    time through parallel runs. The study's history is saved in SQLite
    (`agents/optuna.sqlite`), so a restart resumes the search.
 
@@ -378,8 +424,8 @@ Tables:
 - **`agent_runs`**, one row per tool run:
   - `run_id`, `stage`, `season`, `parent_run_id`;
   - `params_json`, `input_ids`, `code_version`, `cache_key`;
-  - `scores_json`, `fidelity` (clip / LeiData / week / season), `verdict`
-    (accepted / rejected / promoted), `reason`;
+  - `scores_json`, `rung` (0–3), `audit` (promoted by the 1-in-10 audit),
+    `verdict` (accepted / rejected / pruned / promoted), `reason`;
   - `proposed_by` (rule / optimizer / llm:model), `cpu_seconds`,
     `llm_tokens_in`, `llm_tokens_out`, `created_at`.
 - **`agent_requests`**, one row per upstream request: `from_stage`,
@@ -463,10 +509,10 @@ No extra services are needed: SQLite, log files and the existing mail server.
    `song_soft_hmm_t6`) as reference points.
 3. **The orchestrator with the optimizer** for the dictionary stage's
    continuous knobs, plus the fidelity ladder, review summaries and the
-   viewer's review page (`/pmp/review`). First, **check the ladder**: run about
-   10 settings through every rung and compare their rankings. Pruning on the
-   first rung is only trusted if the clip ranks settings roughly as the week
-   and the season sample do.
+   viewer's review page (`/pmp/review`). First, draw the season's samples for
+   each rung and run the **rank check** (§4.3): about 15 settings through every
+   rung, and score-based pruning only at rungs that rank settings like the
+   season sample does.
 4. **Rule-based structural moves** for the dictionary (split / merge / add).
 5. **LLM proposals** for the dictionary stage. Compare with steps 3 and 4 at an
    equal budget on held-out recordings.
@@ -482,6 +528,10 @@ No extra services are needed: SQLite, log files and the existing mail server.
   songs may ever be used for training.
 - **Tie-breakers:** a priority order per stage for when scores disagree (e.g.
   for the dictionary: gap > specificity > coverage).
+- **Hard prunes:** which failures count as bad at any amount of data, starting
+  from the conservative list in §4.3.
+- **Pruning settings:** the margin *k*, and the rank-correlation threshold for
+  trusting a rung (e.g. 0.6).
 - **Limits:** K (rejections before the LLM is asked), M (tries without an
   accepted change before a stage stops), N (attempts per upstream request), and
   how many times a stage may be reopened per season.
