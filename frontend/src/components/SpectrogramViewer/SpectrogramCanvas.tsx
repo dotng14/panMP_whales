@@ -13,6 +13,8 @@ const MAX_CANVAS_CSS_W = 8192;
 const TILE_SEC = (610 * 1536) / 12500;
 const MAX_CACHED_TILES = 48;
 const MAX_CONCURRENT_TILE_FETCHES = 6;
+/** How often the playhead-driven prefetch re-checks the tiles around the playhead. */
+const PLAYHEAD_TICK_MS = 250;
 const MAX_HIRES_SPAN_SEC = 600;
 /** Prefetch covers this many seconds of audio at the current scroll/playback speed. */
 const LOOKAHEAD_SEC = 4;
@@ -93,6 +95,8 @@ interface Props {
   /** Job id + audio duration: when panel.bin is decimated (>0.25 s/col), fetch full-res slices for the visible range. */
   jobId?: string;
   audioDurationSec?: number;
+  /** Audio element whose playhead drives the tiles to prefetch (T-1, T, T+1). */
+  audioRef?: RefObject<HTMLAudioElement | null>;
 }
 
 export const SpectrogramCanvas = memo(function SpectrogramCanvas({
@@ -114,6 +118,7 @@ export const SpectrogramCanvas = memo(function SpectrogramCanvas({
   displayHeight,
   jobId,
   audioDurationSec,
+  audioRef,
 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const hiResCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -247,6 +252,12 @@ export const SpectrogramCanvas = memo(function SpectrogramCanvas({
     const currentSpeed = () =>
       performance.now() - lastMoveT < IDLE_AFTER_MS ? Math.abs(velSecPerSec) : 0;
     const maxTile = Math.max(0, Math.floor(Math.max(0, audioDurationSec - 1e-3) / TILE_SEC));
+    // Tile index under the playhead (null before the audio element exists).
+    const playheadTile = (): number | null => {
+      const a = audioRef?.current;
+      if (!a || !Number.isFinite(a.currentTime) || a.currentTime < 0) return null;
+      return Math.min(maxTile, Math.floor(a.currentTime / TILE_SEC));
+    };
 
     const getViewport = () => {
       const el = scrollRef?.current;
@@ -298,11 +309,15 @@ export const SpectrogramCanvas = memo(function SpectrogramCanvas({
       const visEnd = Math.min(audioDurationSec, ((curLeft + w) / cssWidth) * audioDurationSec);
       const span = visEnd - visStart;
       const inFlight = inFlightRef.current;
+      const viewportOk = span > 0 && span <= MAX_HIRES_SPAN_SEC;
 
-      if (span <= 0 || span > MAX_HIRES_SPAN_SEC) {
-        for (const ac of inFlight.values()) ac.abort();
-        inFlight.clear();
-        return;
+      // Playhead tiles: the one under the playhead plus its neighbours (T-1, T+1).
+      const playTile = playheadTile();
+      const playList: number[] = [];
+      if (playTile !== null) {
+        for (const k of [playTile, playTile + 1, playTile - 1]) {
+          if (k >= 0 && k <= maxTile) playList.push(k);
+        }
       }
 
       const firstVis = Math.max(0, Math.floor(visStart / TILE_SEC));
@@ -321,18 +336,23 @@ export const SpectrogramCanvas = memo(function SpectrogramCanvas({
       //  2. tiles ahead in the scroll/playback direction, nearest first
       //  3. one tile behind, in case the direction reverses
       const visTiles: number[] = [];
-      for (let k = firstVis; k <= lastVis; k++) visTiles.push(k);
-      visTiles.sort((a, b) => Math.abs(a - center) - Math.abs(b - center));
+      if (viewportOk) {
+        for (let k = firstVis; k <= lastVis; k++) visTiles.push(k);
+        visTiles.sort((a, b) => Math.abs(a - center) - Math.abs(b - center));
+      }
 
       const ahead: number[] = [];
-      for (let i = 1; i <= aheadTiles; i++) {
-        const k = scrollDir > 0 ? lastVis + i : firstVis - i;
-        if (k >= 0 && k <= maxTile) ahead.push(k);
+      if (viewportOk) {
+        for (let i = 1; i <= aheadTiles; i++) {
+          const k = scrollDir > 0 ? lastVis + i : firstVis - i;
+          if (k >= 0 && k <= maxTile) ahead.push(k);
+        }
       }
       const behind = scrollDir > 0 ? firstVis - 1 : lastVis + 1;
-      const behindList = behind >= 0 && behind <= maxTile ? [behind] : [];
+      const behindList = viewportOk && behind >= 0 && behind <= maxTile ? [behind] : [];
 
-      const prioritized = [...visTiles, ...ahead, ...behindList];
+      // Playhead tiles come first: they are what is being heard, and there are at most three.
+      const prioritized = [...playList, ...visTiles, ...ahead, ...behindList];
       const desired = new Set(prioritized);
       for (const [k, ac] of inFlight.entries()) {
         if (!desired.has(k)) {
@@ -413,17 +433,29 @@ export const SpectrogramCanvas = memo(function SpectrogramCanvas({
     };
 
     sync();
+    // Playhead-driven prefetch: keeps T-1, T, T+1 around the playhead loaded even
+    // when the view does not move (Follow off, or paused after a seek).
+    const playheadTick = window.setInterval(() => {
+      const vp = getViewport();
+      schedule(vp.left, vp.width);
+    }, PLAYHEAD_TICK_MS);
     const el = scrollRef?.current;
-    if (!el) return () => { disposed = true; };
+    if (!el) {
+      return () => {
+        disposed = true;
+        window.clearInterval(playheadTick);
+      };
+    }
     el.addEventListener('scroll', sync, { passive: true });
     const ro = new ResizeObserver(sync);
     ro.observe(el);
     return () => {
       disposed = true;
+      window.clearInterval(playheadTick);
       el.removeEventListener('scroll', sync);
       ro.disconnect();
     };
-  }, [isDecimated, jobId, audioDurationSec, cssWidth, freqBins, scrollRef]);
+  }, [isDecimated, jobId, audioDurationSec, cssWidth, freqBins, scrollRef, audioRef]);
 
   useEffect(() => {
     const canvas = linesCanvasRef.current;

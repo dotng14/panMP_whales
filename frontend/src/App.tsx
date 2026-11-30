@@ -73,26 +73,48 @@ function PanelSection({
     freqLo: panel.freqLo,
     freqHi: panel.freqHi,
   });
-  const [matches, setMatches] = useState<RepeatMatches | null>(null);
-  const [repeatsError, setRepeatsError] = useState<string | null>(null);
-  const [highlightedRange, setHighlightedRange] = useState<{ startCol: number; endCol: number } | null>(null);
   const dictionaryId = analysis?.dictionary?.id ?? null;
   const effectiveJobId = panel.jobId ?? jobId;
   const repeatsWanted = showRepeats && effectiveJobId != null;
+  const repeatsKey = `${effectiveJobId ?? ''}:${dictionaryId ?? ''}`;
+
+  const [repeatsState, setRepeatsState] = useState<{
+    key: string;
+    matches: RepeatMatches | null;
+    error: string | null;
+  }>({ key: '', matches: null, error: null });
+  const [highlightState, setHighlightState] = useState<{
+    key: string;
+    range: { startCol: number; endCol: number } | null;
+  }>({ key: '', range: null });
+
+  const matches = repeatsState.key === repeatsKey ? repeatsState.matches : null;
+  const repeatsError = repeatsState.key === repeatsKey ? repeatsState.error : null;
+  const highlightedRange = highlightState.key === repeatsKey ? highlightState.range : null;
+
+  const setMatches = (next: RepeatMatches | null) =>
+    setRepeatsState({ key: repeatsKey, matches: next, error: null });
+  const setHighlightedRange = (range: { startCol: number; endCol: number } | null) =>
+    setHighlightState({ key: repeatsKey, range });
 
   useEffect(() => {
-    setMatches(null);
-    setRepeatsError(null);
-    setHighlightedRange(null);
     if (!repeatsWanted || effectiveJobId == null) return;
     let cancelled = false;
     fetchRepeats(effectiveJobId, dictionaryId)
-      .then(data => { if (!cancelled) setMatches(data); })
-      .catch(err => { if (!cancelled) setRepeatsError(err instanceof Error ? err.message : String(err)); });
+      .then(data => { if (!cancelled) setRepeatsState({ key: repeatsKey, matches: data, error: null }); })
+      .catch(err => {
+        if (!cancelled) {
+          setRepeatsState({
+            key: repeatsKey,
+            matches: null,
+            error: err instanceof Error ? err.message : String(err),
+          });
+        }
+      });
     return () => {
       cancelled = true;
     };
-  }, [repeatsWanted, effectiveJobId, dictionaryId]);
+  }, [repeatsWanted, effectiveJobId, dictionaryId, repeatsKey]);
 
   // Switching dictionaries refetches the repeats (the effect above), which
   // remounts the review strip and its Actions form; keep a note of what happened.
@@ -108,7 +130,7 @@ function PanelSection({
         analysis={analysis}
         scale={scale}
         highlightedRange={highlightedRange}
-        repeats={repeatsWanted ? matches : null}
+        repeats={repeatsWanted && dictionaryId != null ? matches : null}
         onInteractTime={onInteractTime}
         pendingSeek={pendingSeek}
       />

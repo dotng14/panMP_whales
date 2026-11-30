@@ -64,13 +64,37 @@ export function SpectrogramViewer({
   const [volume, setVolume] = useState(8); // default 8x gain
   const [followPlayhead, setFollowPlayhead] = useState(true);
   const followPlayheadRef = useRef(true);
-  const [songStructure, setSongStructure] = useState<SongStructure | null>(null);
+  const overlayChosen = analysis !== undefined;
+  const dictionaryId = analysis?.dictionary?.id;
+  const csvId = analysis?.csv?.id;
+  const overlayKey = `${jobId ?? ''}:${overlayChosen}:${dictionaryId ?? ''}:${csvId ?? ''}`;
+
+  const [songStructureState, setSongStructureState] = useState<{
+    key: string;
+    data: SongStructure | null;
+  }>({ key: '', data: null });
   /** MP placements of the chosen dictionary (atom lane); null when no dictionary is shown. */
-  const [placements, setPlacements] = useState<Placement[] | null>(null);
-  const [songIndex, setSongIndex] = useState(0);
-  const [songNavActive, setSongNavActive] = useState(false);
+  const [placementsState, setPlacementsState] = useState<{
+    key: string;
+    data: Placement[] | null;
+  }>({ key: '', data: null });
+  const [songNavState, setSongNavState] = useState<{
+    key: string;
+    index: number;
+    active: boolean;
+  }>({ key: '', index: 0, active: true });
   /** Clicked lane segment (or cleared); drawn on the lanes themselves. */
-  const [laneHighlight, setLaneHighlight] = useState<{ startCol: number; endCol: number } | null>(null);
+  const [laneHighlightState, setLaneHighlightState] = useState<{
+    key: string;
+    range: { startCol: number; endCol: number } | null;
+  }>({ key: '', range: null });
+
+  const songStructure = songStructureState.key === overlayKey ? songStructureState.data : null;
+  const placements = placementsState.key === overlayKey ? placementsState.data : null;
+  const songIndex = songNavState.key === overlayKey ? songNavState.index : 0;
+  const songNavActive = songNavState.key === overlayKey ? songNavState.active : !pendingSeek;
+  const laneHighlight = laneHighlightState.key === overlayKey ? laneHighlightState.range : null;
+
   /** Per-category show/hide for the boundary lines drawn on the spectrogram itself. */
   const [lineVisibility, setLineVisibility] = useState<Record<LaneName, boolean>>(ALL_LINES_VISIBLE);
   const toggleLineVisibility = useCallback((name: LaneName) => {
@@ -85,31 +109,23 @@ export function SpectrogramViewer({
   // Fetch the overlays for this job: a catalog dictionary's placements and/or
   // a catalog CSV's song structure, or (no choice made) the CSV named after
   // the WAV. Independent of the GPL pipeline, so a missing CSV (404) just shows nothing.
-  const overlayChosen = analysis !== undefined;
-  const dictionaryId = analysis?.dictionary?.id;
-  const csvId = analysis?.csv?.id;
   useEffect(() => {
-    setSongStructure(null);
-    setPlacements(null);
-    setSongIndex(0);
-    setSongNavActive(false);
-    setLaneHighlight(null);
     if (!jobId) return;
     let cancelled = false;
     if (dictionaryId !== undefined) {
       fetchDictionaryPlacements(dictionaryId)
-        .then(data => { if (!cancelled) setPlacements(data.placements); })
-        .catch(() => { if (!cancelled) setPlacements(null); });
+        .then(data => { if (!cancelled) setPlacementsState({ key: overlayKey, data: data.placements }); })
+        .catch(() => { if (!cancelled) setPlacementsState({ key: overlayKey, data: null }); });
     }
     if (!overlayChosen || csvId !== undefined || dictionaryId === undefined) {
       fetchSongStructure(jobId, csvId)
-        .then(data => { if (!cancelled) setSongStructure(data); })
-        .catch(() => { if (!cancelled) setSongStructure(null); });
+        .then(data => { if (!cancelled) setSongStructureState({ key: overlayKey, data }); })
+        .catch(() => { if (!cancelled) setSongStructureState({ key: overlayKey, data: null }); });
     }
     return () => {
       cancelled = true;
     };
-  }, [jobId, overlayChosen, dictionaryId, csvId]);
+  }, [jobId, overlayChosen, dictionaryId, csvId, overlayKey]);
 
   // Flatten every template's chunks into one draw list colored by template; later
   // templates are appended last so they paint on top where chunks overlap. Color
@@ -217,7 +233,7 @@ export function SpectrogramViewer({
     if (gainRef.current) gainRef.current.gain.value = volume;
   }, [volume]);
 
-  const syncLine = useCallback(() => {
+  const syncLine = useCallback(function tick() {
     const audio = audioRef.current;
     const el = scrollRef.current;
     const line = lineRef.current;
@@ -234,7 +250,7 @@ export function SpectrogramViewer({
     }
 
     if (!audio.paused) {
-      rafRef.current = requestAnimationFrame(syncLine);
+      rafRef.current = requestAnimationFrame(tick);
     }
   }, [audioDurationSec, displayWidth]);
 
@@ -356,16 +372,15 @@ export function SpectrogramViewer({
     if (!songStructure || !audioDurationSec) return;
     const song = songStructure.songs[index];
     if (!song) return;
-    setSongIndex(index);
-    setSongNavActive(true);
-    setLaneHighlight(null);
+    setSongNavState({ key: overlayKey, index, active: true });
+    setLaneHighlightState({ key: overlayKey, range: null });
     const range = {
       startCol: secToCol(song.startSec, audioDurationSec, timeCols),
       endCol: secToCol(song.endSec, audioDurationSec, timeCols),
     };
     jumpToColRange(range);
     if (record) onInteractTime?.(song.startSec, `Song ${index + 1}`);
-  }, [songStructure, audioDurationSec, timeCols, jumpToColRange, onInteractTime]);
+  }, [songStructure, audioDurationSec, timeCols, jumpToColRange, onInteractTime, overlayKey]);
 
   // Apply an external seek target (e.g. from the History menu).
   const appliedSeekNonceRef = useRef<number | null>(null);
@@ -393,8 +408,12 @@ export function SpectrogramViewer({
     if (autoJumpedSongRef.current === songStructure) return;
     autoJumpedSongRef.current = songStructure;
     if (pendingSeek) return;
-    jumpToSong(0, false);
-  }, [songStructure, audioDurationSec, timeCols, jumpToSong, pendingSeek]);
+    const song = songStructure.songs[0];
+    jumpToColRange({
+      startCol: secToCol(song.startSec, audioDurationSec, timeCols),
+      endCol: secToCol(song.endSec, audioDurationSec, timeCols),
+    });
+  }, [songStructure, audioDurationSec, timeCols, jumpToColRange, pendingSeek]);
 
   // Scroll (without moving the playhead) to an externally highlighted range.
   useEffect(() => {
@@ -411,15 +430,15 @@ export function SpectrogramViewer({
   }, [highlightedRange, timeCols, displayWidth, audioDurationSec, onInteractTime]);
 
   const onLaneSelect = useCallback((range: { startCol: number; endCol: number } | null) => {
-    setLaneHighlight(range);
-    setSongNavActive(false);
+    setLaneHighlightState({ key: overlayKey, range });
+    setSongNavState(prev => ({ key: overlayKey, index: prev.key === overlayKey ? prev.index : 0, active: false }));
     if (range) {
       jumpToColRange(range);
       if (audioDurationSec && timeCols > 0) {
         onInteractTime?.((range.startCol / timeCols) * audioDurationSec, 'Lane');
       }
     }
-  }, [jumpToColRange, audioDurationSec, timeCols, onInteractTime]);
+  }, [jumpToColRange, audioDurationSec, timeCols, onInteractTime, overlayKey]);
 
   // Green line covers the spectrogram only (not the x-axis below)
   const totalH = spectrogramH;
@@ -561,6 +580,7 @@ export function SpectrogramViewer({
                   displayHeight={canvasDisplayHeight}
                   jobId={jobId}
                   audioDurationSec={audioDurationSec}
+                  audioRef={audioRef}
                 />
                 <div
                   ref={lineRef}
