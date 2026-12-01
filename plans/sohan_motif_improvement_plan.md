@@ -1,100 +1,146 @@
-# Sohan: improve-motif-dictionary agent plan
+# Sohan: improve-motif-dictionary plan — noise stamps and tracked stamps
 
-Owner: Sohan. Element: motif dictionary. Season: 2023 at Site H.
+Owner: Sohan. Element: motif dictionary. Builds on [`master_plan.md`](master_plan.md) and
+[`Generic_agent_plan.md`](Generic_agent_plan.md).
 
-This plan is the **Improve motif dictionary** agent from [`master_plan.md`](master_plan.md), built on the architecture in [`Generic_agent_plan.md`](Generic_agent_plan.md). The agent starts from an existing dictionary and improves it with three moves: split, merge and add. The harness scores every move and keeps it only if no score gets worse.
+**Scope.** This plan adds two things the other motif plans don't cover:
 
-My focus is **the judge**: the scorer, the accept/reject gate and the held-out data. Teammates' plans cover the moves in depth (Uday's experiments F1–F7, Andrew's move rules). The moves are only as good as the rule that decides whether to keep them, and that rule doesn't exist in code yet.
+1. **Noise stamps:** atoms whose job is to absorb background, so whale atoms stop doing it.
+2. **Tracked stamps:** each atom follows the song's slow drift through time, month by month, from 2023 outward.
 
-## What exists today
+It reuses Uday's ScoreCard, acceptance rule and guards
+([`ulingampalli-motif_improvement_plan.md`](ulingampalli-motif_improvement_plan.md) §5–6) as the judge, and his
+split/merge/add/prune agent loop (§7–8) for structural edits. It does not redefine them.
 
-| Piece (from `Generic_agent_plan.md`) | Status |
+## 1. Problems this plan targets (measured)
+
+| Problem | Evidence |
 |---|---|
-| `Tool`, `ToolRegistry`, CLI tool catalog | **Exists.** `analysis/agents/core/tools.py`, `analysis/agents/tools/catalog.py` (wraps `split`, `matching-pursuit`, `randomized-build`, …) |
-| `SModel` (staging copy, `describe`, `validate`) | Missing |
-| `ScoreCard`, `MetricSpec`, `compare_scorecards` (Pareto gate) | Missing |
-| `ModelRegistry` (versions + `current.json`) | Missing |
-| `AgentLoop`, `LLMAdapter`, mock LLM | Missing |
-| Motif tools: `inspect_motifs`, `merge_motifs`, one-atom `expand_from_uncovered`, `prune_small_motifs` | Missing (code exists as scripts: `merge_similar_atoms` in `dict_learning/code/learn/randomized_dictionary.py:423`, `expand_norm_20x.py`, `split_motif.py`, `second_best_pairs.py`) |
+| The dictionary only fits 2023 | Site H scan with `scan_dictionary`: 968 conforming songs in 2023, 359 in 2022, 225 in 2024, ≤ 25 per year in 2008–2017 (`conforming_songs.csv`). By season: 2021-22 333, 2022-23 773, 2023-24 427. |
+| Atoms absorb noise | Atom 21 is a broadband smear (mean image) and takes 2,163 of 10,999 placements (20%) on the 10 spans in `selected_2023_spans.csv`; the median atom has 293. A flat positive atom explains about 64% of pure-noise energy (Uday F1). |
+| Fit drifts inside 2023 (weak evidence) | The dictionary was learned on 27 Apr 2023. On 17 Apr: coverage 0.60, unexplained 0.258 (best of the 10 spans). On Jan–Mar: 0.35–0.49 and 0.29–0.30. But Sep and Nov fit well (0.67–0.69), so this is a hint, not proof. One span per date. |
 
-## Starting point and data
+## 2. Part A — noise stamps
 
-- **Dictionary:** `scan_dictionary`, 35 atoms, 5 PCs + mean each:
-  `/home/yfreund/whale_processing/result/LeiData/SOCAL_H_76_230427_014845.x.limited_overlap_k1_w40_pc5_tau04_m8x32_refine2`
-- **Spans:** the 10 song spans in `analysis/dict_HMM/improve_scan_dictionary/selected_2023_spans.csv` (H_75 Jan–Apr, H_76 Sep, H_77 Nov–Dec).
-- **Split by recording, before any move is tried:**
-  - **train (6 spans):** tools learn from these (refine, expand, split).
-  - **dev (2 spans):** the gate scores every move here.
-  - **test (2 spans):** scored once at the end, never during the loop.
-  - Keep one H_77 span in dev or test so we can see whether a better dictionary holds up later in the season.
-- **Background minutes:** about 20 minutes from 2023 Site H with no detected song, taken from the per-minute energy scan in `find_songs/siteH_all_songs/` and including some with high 50–500 Hz energy (ships, other noise). Atoms should not fire here. (`HIGH_ENERGY_LOW_MOTIFS.md` only covers windows inside song spans, so it can't supply these.)
+**Idea.** Like dark-frame subtraction in a camera: model the noise explicitly instead of hoping atoms ignore it.
+Speech recognition does this with "garbage" or "filler" models: a keyword only counts if it beats the filler.
 
-## Scores
+**Recipe.**
+1. **Zero-mean atoms for scoring.** Subtract each atom's per-row mean before computing the fit, so a flat noise
+   floor scores about 0 (normalized cross-correlation, Lewis 1995). This attacks the 64% problem at its root and
+   complements Uday's per-row floor removal.
+2. **Add 2–4 noise atoms:** flat, broadband, and ship-tonal. Learn them from background minutes (energy ratio
+   < 0.05, same deployments, as in Uday §4). They take part in matching pursuit like any atom. Their placements are
+   dropped before the theme HMM, so the HMM and `theme_model.npz` don't change.
+3. **Margin rule:** a whale placement is kept only if its fit beats the best noise atom on the same columns by
+   a margin `m` (likelihood ratio against a background model, as in GMM-UBM speaker verification).
+4. **Later option:** replace the static per-row floor with PCEN (per-channel energy normalization), which follows
+   ship and seasonal noise. Google's humpback detector uses it.
 
-These are the `Generic_agent_plan.md` metrics, scored on dev:
+**Expected effect:** atom 21 loses most of its placements to the noise atoms, and `background_rate` drops.
 
-| Metric | Better | Tolerance (ε) | Floor |
-|---|---|---|---|
-| `coverage` | higher | 0.003 | 0.50 |
-| `mean_unexplained` | lower | 0.002 | – |
-| `median_runner_up_gap` | higher | 0.005 | – |
-| `effective_atoms` | higher | 0.25 | – |
-| `min_window_coverage` | higher | 0.01 | – |
-| `background_fire_rate` (new) | lower | to set from baseline noise | – |
+**Work needed:** noise atoms in the dictionary format, a flag in the placement code (`place.py` and
+`song_detector.c`) to drop noise-atom placements before the HMM, and the margin rule.
 
-**Gate (Pareto with tolerance):** reject if any floor is broken, or if any metric gets worse by more than its ε. Accept only if at least one metric improves by more than its ε. On reject, send the LLM which metrics failed and by how much.
+## 3. Part B — tracked stamps
 
-**Why I added `background_fire_rate`:** coverage can be raised by atoms that fire on noise. Uday's F1 shows flat "background" atoms win once there's a noise floor. This metric catches that.
+**Idea.** The song drifts slowly (Payne & McVay 1971; Payne & Payne 1985), so each atom should drift with it,
+instead of freezing in April 2023.
 
-**Guard, not part of the gate yet:** `dict_HMM` should still find the 7 reference songs on wav 2 + wav 3.
+**Recipe.** Walk the recordings in time order, month by month, forward from Apr 2023 and backward from it.
+For each month:
 
-**Setting ε from data:** score the unchanged baseline 5 times with different seeds. If a metric moves more than its ε with no change at all, its ε is too small.
+1. **Score first:** run the detector with the dictionary *as it was before this month*, and count conforming
+   songs. This is a fair, no-peeking test.
+2. **Pick confident placements only:** inside a conforming song, with unexplained ≤ 0.30.
+3. **Nudge each atom's mean** toward the average patch of its confident placements:
+   `new = (1 − α)·old + α·avg`, with `α = n / (n + κ)`, capped at 0.5. An atom with few matches barely moves.
+   This is MAP adaptation from speaker recognition (Reynolds et al. 2000), which uses `κ = 16` per Gaussian. We start
+   at κ = 200 because one month gives thousands of placements.
+4. **Anchor:** skip the update if the new mean's cosine to the April 2023 mean falls below 0.7. This guards against
+   the "template update problem" from visual tracking, where a blindly updated template drifts into background
+   (Matthews, Ishikawa & Baker 2004). That drift is probably how atom 21 became a smear.
 
-## The loop
+The PCA components and the theme HMM stay fixed in version 1. Only the 35 means move.
 
-1. Check out the current dictionary from the registry into a staging copy.
-2. The LLM reads `describe()`: per-atom placements, residual, runner-up and gap, plus the current ScoreCard.
-3. The LLM picks **one** move and gives a one-line reason ("atom 21: 3x median placements, residual 0.41 → split").
-4. The tool runs on the staging copy, then re-places on train + dev and refines once.
-5. `validate()`, then score on dev, then `compare_scorecards`.
-6. **Accepted:** export as a new version and bump `current.json`. **Rejected:** throw away the staging copy and send the failure reasons back.
-7. Log one line to `runs.jsonl`. Stop after N rejections in a row or at the step budget.
+**Precedent.** Kilosort 2 (spike sorting) updates each template with a running average over batches of the
+recording, and starts in the middle and sweeps both ways, which is the same design.
 
-The LLM only picks moves. Tools compute, and the gate decides.
+**What it gives for free.** Each atom keeps its ID across 20 years, so we can plot how one sound changes
+(pitch, length) from year to year. That is the master plan's second aim, characterizing drift, which the
+per-season agent runs only give as counts of edits.
 
-## Log line (`runs.jsonl`)
+**When tracking isn't enough.** Song "revolutions" replace whole themes in about a year (Noad et al. 2000;
+Garland et al. 2011). Tracking can't invent a new sound. Signals to watch, each of which hands off to Uday's agent loop:
 
-```json
-{"season": "2023", "step": 12, "parent": "v0011", "move": "split",
- "args": {"motif_id": 21, "n_trials": 20, "seed": 0}, "reason": "atom 21: 3x median placements, residual 0.41",
- "before": {"coverage": 0.61, "mean_unexplained": 0.52, "median_runner_up_gap": 0.07},
- "after":  {"coverage": 0.61, "mean_unexplained": 0.50, "median_runner_up_gap": 0.09},
- "decision": "accept", "regressed": [], "improved": ["mean_unexplained", "median_runner_up_gap"], "version": "v0012"}
-```
+| Signal | Hand off to |
+|---|---|
+| An atom's confident placements fall to near 0 for a season | prune |
+| Loud song columns with no placement keep rising | add |
+| Two tracked atoms converge (shifted cosine ≥ 0.9) | merge |
+| An atom hits the anchor limit | split or re-seed |
 
-## What I'll build this week
+## 4. First experiment: frozen vs tracked (built, not run)
 
-These map to Yoav's to-dos `core-abstractions` (scorer + registry part) and `tests-and-smoke`.
+- **Script:** `analysis/dict_HMM/improve_scan_dictionary/track_dictionary.py`.
+- **Usage:** `python track_dictionary.py OUT_DIR 2023-11 2023-12 2024-01 ...`
+- **Checks already done on ensemble:**
+  - Exporting `scan_dictionary` and running the built `song_detector` on `SOCAL_H_73_HE_220322_081615` gives 14
+    conforming songs, the same as the scan.
+  - Patches cut by the Python front end (`spectro.py`) reproduce the detector's own unexplained values
+    (median |diff| 5.6e-7).
+- **Frozen baseline:** the scan's counts for the same files (`conforming_songs.csv`). The first month of each
+  chain uses the unchanged dictionary, so it must equal the scan. That re-checks the setup.
+- **Runs:**
+  - **Small (about 30 min):** forward, Nov 2023–Apr 2024. Compare with the frozen 427 songs that season.
+  - **Full (about 2 h on both GPUs):** forward to Apr 2026 and backward to Jan 2021.
+- **Success:** tracked finds clearly more conforming songs than frozen in 2023-24 and 2021-22, with no loss in
+  the training season.
+- **Caveat:** more songs could also mean looser matches. So check the extra songs' margins and order scores, and
+  look at a sample by eye.
 
-1. **`core/scorer.py`:** `MetricSpec`, `ScoreCard` and `compare_scorecards`, with unit tests for four cases: accept, one-metric regression, change within ε passes, floor broken.
-2. **`core/registry.py`:** versioned snapshots plus an atomic `current.json`. Tests for export and rollback.
-3. **Dictionary loader fix:** `scan_dictionary`'s `summary.json` lists `"motifs"`, but the loader (`dict_learning/code/cli.py:417`) wants `"atoms"`, and each mean is a separate `mean_NNN.npy`. Without a fix, the tools can't open the starting dictionary.
-4. **Scorer for one dictionary folder:** compute the six metrics above on dev from a dictionary folder + placements. Reuse the code in `refine_unnorm_vs_norm_10x.py` and `evaluation/core.py`.
-5. **Baseline = v0001:** score `scan_dictionary`, run the 5-seed noise check, and set ε.
-6. **Hand-run 3 moves through the gate** (one split, one merge, one add) before an LLM drives it.
+## 5. How it fits with the other plans
 
-**Done when:** tests pass, v0001 and its ScoreCard are in the registry, and 3 hand moves each have a logged accept/reject.
+| | Andrew | Uday | Surya | Sohan (this plan) |
+|---|---|---|---|---|
+| Element | motif dictionary | motif dictionary | **phrase** dictionary (2–20 s) | motif dictionary |
+| Main idea | LLM picks one move, keep if better | Same loop, backed by synthetic experiments F1–F7 | Matrix profile → phrase templates | Noise atoms + atoms that follow drift |
+| Scores | Not fixed yet | Full ScoreCard + guards | Phrase F1, false events/hour | Uses Uday's |
+| Noise | Score the quiet parts | Floor removal, background guard | Negative controls | **Explicit noise atoms + margin** |
+| Across years | — | Warm-start each season, rerun the loop | Later campaign | **Continuous monthly tracking; atom IDs kept** |
+| Status | Plan | Plan + synthetic experiments | Plan | Plan + verified experiment script |
 
-## Risks
+**Division of work.**
+- Uday's loop makes **structural** changes (split, merge, add, prune) and judges them.
+- This plan handles **noise** and **gradual drift** between those changes.
+- Surya's phrase model sits above both, reading a pinned dictionary version.
 
-- **Matching pursuit bug.** In global mode, `mp_step` subtracts the winning placement before the stopping check, so a step that should be rejected still changes the residual. Subspace MP always runs global, so this touches every re-placement. Fix it, or show it doesn't move the scores, before trusting small deltas.
-- **Split shape.** The `split` CLI makes rank-1 halves, but our atoms are 5-PC. Yoav's `split_motif` (median split in PC2–PC5) should be the version the agent uses. Uday's F3 shows the CLI's own test accepts bad splits.
-- **Overfitting dev.** The gate looks at dev hundreds of times. That's why test is separate and used once.
-- **Two agents, one dictionary.** If the phrase agent (Surya) reads the dictionary while this agent edits it, it should pin a version, not read `current.json`.
+## 6. Milestones
 
-## Questions for Yoav
+| | Deliverable | Done when |
+|---|---|---|
+| S1 | Frozen vs tracked, small run (2023-24) | Table of songs per month, frozen vs tracked, with margins |
+| S2 | Full run both directions | Songs per season 2021–2026, and a plot of atom drift (cosine to April 2023) per month |
+| S3 | Noise atoms + margin in `place.py` | Atom 21's placement share and `background_rate` on the 10 spans, before vs after |
+| S4 | Noise atoms in `song_detector.c` | Scan sample (5% of files per year) with noise atoms, songs per year vs the current scan |
+| S5 | Tracking + Uday's loop together | Tracking flags drive split/merge/add/prune proposals through his acceptance rule |
 
-1. Is the gate on dev only, or must a move also not hurt train?
-2. Should `background_fire_rate` be a gate metric?
-3. Which split of the 10 spans into train/dev/test do you want, or is splitting by recording fine?
-4. Who owns which to-do in `Generic_agent_plan.md`? I'd like the scorer, the registry and the tests.
+## 7. Questions for Yoav
+
+1. Is song count (conforming songs) an acceptable first success measure for tracking, or should it wait for Uday's
+   ScoreCard?
+2. Can noise atoms go into `song_detector.c` (placements dropped before the HMM)?
+3. Monthly steps, or per-deployment?
+4. Should the theme HMM be tracked the same way later (its `log_p` is also frozen at 2023)?
+
+## Sources
+
+- Payne & McVay 1971, *Songs of humpback whales*, Science 173:585.
+- Noad et al. 2000, Nature 408:537; Garland et al. 2011, Current Biology 21:687 (song revolutions).
+- Lewis 1995, *Fast normalized cross-correlation*: https://scribblethink.org/Work/nvisionInterface/nip.html
+- Reynolds, Quatieri & Dunn 2000, *Speaker verification using adapted GMMs*, DSP 10:19: https://doi.org/10.1006/dspr.1999.0361
+- Matthews, Ishikawa & Baker 2004, *The template update problem*, IEEE PAMI 26(6): https://www.ri.cmu.edu/publications/the-template-update-problem
+- Kilosort 2.0 template learning (`learnTemplates.m`): https://github.com/MouseLand/Kilosort
+- Lostanlen et al. 2019, *Per-channel energy normalization: why and how*, IEEE SPL 26(1): https://par.nsf.gov/servlets/purl/10313542
+- Mackevicius et al. 2019, *seqNMF*, eLife (row-shift significance test for atoms): https://elifesciences.org/articles/38471
+- Allen et al. 2017, JASA (one unit dictionary across 13 years of humpback song): https://research-repository.st-andrews.ac.uk/bitstream/10023/13109/1/Allen_2017_Self_organizing_JASA_AAM.pdf
