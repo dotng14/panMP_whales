@@ -82,7 +82,8 @@ Garland et al. 2011). Tracking can't invent a new sound. Signals to watch, each 
 
 ## 4. First experiment: frozen vs tracked (built, not run)
 
-- **Script:** `analysis/dict_HMM/improve_scan_dictionary/track_dictionary.py`.
+- **Script:** `analysis/dict_HMM/improve_scan_dictionary/track_dictionary.py`, on branch `sshingade_branch`
+  (experiments stay off main).
 - **Usage:** `python track_dictionary.py OUT_DIR 2023-11 2023-12 2024-01 ...`
 - **Checks already done on ensemble:**
   - Exporting `scan_dictionary` and running the built `song_detector` on `SOCAL_H_73_HE_220322_081615` gives 14
