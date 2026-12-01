@@ -8,7 +8,7 @@ and `ops.py`, and `run_all.sh` reproduces every number below in about 5 minutes 
 This is the **Improve motif dictionary** agent of the [master plan](master_plan.md): it splits atoms that cover
 more than one call, merges atoms that compete for the same calls, and adds atoms where coverage is low. It plugs
 into the staging/scorer/registry loop of the [generic agent plan](Generic_agent_plan.md). Short motifs
-(0.5–4 s) only. Phrases are covered by [surya_motif_improvement_plan.md](surya_motif_improvement_plan.md).
+(0.5–4 s) only.
 
 ## 1. Goal
 
