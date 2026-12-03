@@ -18,7 +18,8 @@ const PLAYHEAD_TICK_MS = 250;
 const MAX_HIRES_SPAN_SEC = 600;
 /** Prefetch covers this many seconds of audio at the current scroll/playback speed. */
 const LOOKAHEAD_SEC = 4;
-const MIN_AHEAD_TILES = 2;
+/** Disk-backed tiles make ahead fetches cheap — keep more warm so scroll never blanks. */
+const MIN_AHEAD_TILES = 4;
 const MAX_AHEAD_TILES = 12;
 /** Treat scroll as stopped after this many ms without movement (drops lookahead to minimum). */
 const IDLE_AFTER_MS = 400;
@@ -92,7 +93,11 @@ interface Props {
   containerHeight?: number;
   /** CSS height in px the canvas is stretched to before being clipped by containerHeight (frequency zoom); defaults to containerHeight */
   displayHeight?: number;
-  /** Job id + audio duration: when panel.bin is decimated (>0.25 s/col), fetch full-res slices for the visible range. */
+  /**
+   * Job id + audio duration: when the overview panel is coarser than full-res
+   * (>0.25 s/col), stream disk-cached / on-demand tiles over the base canvas.
+   * The overview magnitude stays painted underneath so scroll never shows blank.
+   */
   jobId?: string;
   audioDurationSec?: number;
   /** Audio element whose playhead drives the tiles to prefetch (T-1, T, T+1). */
@@ -213,8 +218,9 @@ export const SpectrogramCanvas = memo(function SpectrogramCanvas({
 
   const overlayCssW = Math.max(1, Math.min(scrollRef ? viewWidth : cssWidth, MAX_CANVAS_CSS_W));
 
-  // When panel.bin is heavily decimated (e.g. 22h hybrid file at 1.35 s/col),
-  // fetch a full-resolution (0.123 s/col) slice covering the visible viewport.
+  // Coarse overview (hybrid slim panel) stays on the base canvas; full-res tiles
+  // paint on top. Threshold 0.25 s/col ≈ 2× native hop so short files with a
+  // full-res overview skip the overlay.
   const isDecimated = Boolean(
     jobId && audioDurationSec && timeCols > 0 && audioDurationSec / timeCols > 0.25,
   );
@@ -277,6 +283,8 @@ export const SpectrogramCanvas = memo(function SpectrogramCanvas({
 
       const ctx = c.getContext('2d');
       if (!ctx) return;
+      // Clear only the overlay; the base overview canvas underneath stays put so
+      // missing/failed tiles never leave a blank hole while scrolling.
       ctx.clearRect(0, 0, w, freqBins);
 
       const visStart = Math.max(0, (curLeft / cssWidth) * audioDurationSec);
@@ -292,6 +300,7 @@ export const SpectrogramCanvas = memo(function SpectrogramCanvas({
       ctx.imageSmoothingQuality = 'high';
       for (let k = firstTile; k <= lastTile; k++) {
         const tile = cache.get(k);
+        // Skip gaps: overview remains visible through the transparent overlay.
         if (!tile) continue;
         // Touch LRU
         cache.delete(k);
@@ -377,6 +386,7 @@ export const SpectrogramCanvas = memo(function SpectrogramCanvas({
           .then(async res => {
             inFlight.delete(tileIdx);
             if (!res.ok) {
+              // Leave overview showing; only stop retrying hard 404s.
               if (res.status === 404) failed.add(tileIdx);
               return;
             }
@@ -403,6 +413,7 @@ export const SpectrogramCanvas = memo(function SpectrogramCanvas({
             }
           })
           .catch(() => {
+            // Abort / network errors: overview stays; tile may be retried later.
             inFlight.delete(tileIdx);
           });
       }

@@ -160,14 +160,22 @@ def get_spectrogram_slice(
     startSec: float = Query(..., ge=0.0),
     endSec: float = Query(..., gt=0.0),
 ) -> Response:
-    """Compute a full-resolution (0.123 s/col) whitened spectrogram slice on demand."""
-    from app.services.hybrid_song_service import render_highres_slice  # noqa: PLC0415
+    """Compute a full-resolution (0.123 s/col) whitened spectrogram slice on demand.
+
+    Tiles are disk-cached under ``output/spec_tiles/`` so revisits stay fast.
+    """
+    from app.services.hybrid_song_service import render_highres_slice, spec_tiles_dir  # noqa: PLC0415
 
     job = _require_job(job_id)
     wav_path = _source_wav(job)
     if not wav_path.is_file():
         raise HTTPException(status_code=404, detail="Source WAV not found")
-    result = render_highres_slice(wav_path, startSec, endSec)
+    result = render_highres_slice(
+        wav_path,
+        startSec,
+        endSec,
+        cache_dir=spec_tiles_dir(job.job_dir / "output"),
+    )
     if result is None:
         raise HTTPException(status_code=404, detail="High-resolution slice unavailable for this WAV")
     raw_bytes, freq_bins, time_cols, actual_start, actual_end = result
@@ -247,10 +255,14 @@ def get_repeats(job_id: str, dictionaryId: int | None = Query(None)) -> dict:
 
     job = _require_job(job_id)
     if dictionaryId is None:
-        hybrid = build_hybrid_repeats(job.job_dir / "output", job.filename)
+        wav_path = _source_wav(job)
+        hybrid = build_hybrid_repeats(
+            job.job_dir / "output",
+            job.filename,
+            wav_path=wav_path if wav_path.is_file() else None,
+        )
         if hybrid is None:
             raise HTTPException(status_code=404, detail="No repeated matches available for this recording")
-        wav_path = _source_wav(job)
         if wav_path.is_file():
             from app.services.hybrid_song_service import prewarm_hybrid_repeat_strips  # noqa: PLC0415
 

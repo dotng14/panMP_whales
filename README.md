@@ -220,6 +220,12 @@ python -m database register --db catalog.sqlite runs/build_a my.motif_segments.c
 The web viewer's backend does the same scan on `POST /api/catalog/reindex`.
 Details: [`database/README.md`](database/README.md).
 
+The spectrogram UI for hybrid (GPU) jobs paints a slim overview immediately and
+streams disk-cached full-res tiles on top so scrolling never blanks — see
+[`frontend/spectrogram-loading.md`](frontend/spectrogram-loading.md) and
+[`backend/README.md`](backend/README.md). C `song_detector --save-spec` is
+optional/offline only; the web path does not use it.
+
 ### Tests
 
 ```bash
