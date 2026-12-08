@@ -27,7 +27,8 @@ def main() -> None:
     out = HERE / "results"
     out.mkdir(exist_ok=True)
     dictionary = place.load_dictionary()
-    rows = place.place_span(WAV, WAV2_OFFSET_SEC, 60, dictionary)
+    # Classic limited_overlap scan_dictionary is unnormalized.
+    rows = place.place_span(WAV, WAV2_OFFSET_SEC, 60, dictionary, normalize=False)
     placements = out / "reference_placements.txt"
     with open(placements, "w") as handle:
         for motif_id, begin, end, _unexplained in rows:

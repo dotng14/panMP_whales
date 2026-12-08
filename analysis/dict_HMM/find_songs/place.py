@@ -67,8 +67,19 @@ def load_dictionary(n_rows: int = N_ROWS) -> Dictionary:
     )
 
 
-def explain(window: np.ndarray, dictionary: Dictionary) -> tuple[np.ndarray, np.ndarray]:
-    """Explained fraction and explained energy, shape (n_motifs, n_time). Invalid starts are -inf."""
+def explain(
+    window: np.ndarray,
+    dictionary: Dictionary,
+    *,
+    normalize: bool = True,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Explained fraction and explained energy, shape (n_motifs, n_time).
+
+    Invalid starts are -inf. ``normalize=True`` (default) unit-normalizes each
+    candidate patch before scoring — required for dictionaries trained with
+    per-patch normalization. Pass ``normalize=False`` for classic unnormalized
+    ``scan_dictionary`` atoms.
+    """
     spec = cp.asarray(window)
     n_time = spec.shape[1]
     transform = cp.fft.rfft(spec, n=NFFT, axis=1)  # (row, omega)
@@ -82,12 +93,23 @@ def explain(window: np.ndarray, dictionary: Dictionary) -> tuple[np.ndarray, np.
     for index, width in enumerate(dictionary.widths):
         n_valid = n_time - int(width) + 1
         energy = column[int(width) : int(width) + n_valid] - column[:n_valid]
-        centered = energy + dictionary.mean_energy[index] - 2.0 * dots[index, 0, :n_valid]
-        projected = cp.sum((dots[index, 1:, :n_valid] - dictionary.mean_coeff[index][:, None]) ** 2, axis=0)
-        residual = cp.maximum(centered - projected, 0.0)
-        gain = energy - residual
-        explained[index, :n_valid] = gain
-        fraction[index, :n_valid] = cp.where(energy > 0.0, gain / cp.maximum(energy, 1e-300), -cp.inf)
+        if normalize:
+            scale = 1.0 / cp.sqrt(cp.maximum(energy, 1e-300))
+            mean_dots = dots[index, 0, :n_valid] * scale
+            comp_dots = dots[index, 1:, :n_valid] * scale
+            centered = 1.0 + dictionary.mean_energy[index] - 2.0 * mean_dots
+            projected = cp.sum((comp_dots - dictionary.mean_coeff[index][:, None]) ** 2, axis=0)
+            residual = cp.maximum(centered - projected, 0.0)
+            gain = 1.0 - residual
+            explained[index, :n_valid] = gain
+            fraction[index, :n_valid] = cp.where(energy > 0.0, gain, -cp.inf)
+        else:
+            centered = energy + dictionary.mean_energy[index] - 2.0 * dots[index, 0, :n_valid]
+            projected = cp.sum((dots[index, 1:, :n_valid] - dictionary.mean_coeff[index][:, None]) ** 2, axis=0)
+            residual = cp.maximum(centered - projected, 0.0)
+            gain = energy - residual
+            explained[index, :n_valid] = gain
+            fraction[index, :n_valid] = cp.where(energy > 0.0, gain / cp.maximum(energy, 1e-300), -cp.inf)
     return cp.asnumpy(fraction), cp.asnumpy(explained)
 
 
@@ -108,11 +130,16 @@ def greedy(fraction: np.ndarray, explained: np.ndarray, widths: np.ndarray) -> l
             score[other, max(0, start - int(width) + 1) : end] = -np.inf
 
 
-def place_chunk(windows: list[np.ndarray], dictionary: Dictionary) -> list[tuple[int, int, int, float]]:
+def place_chunk(
+    windows: list[np.ndarray],
+    dictionary: Dictionary,
+    *,
+    normalize: bool = True,
+) -> list[tuple[int, int, int, float]]:
     """Kept placements of one pursuit: (window index, motif id, start column, unexplained)."""
     candidates = []
     for index, window in enumerate(windows):
-        fraction, explained = explain(window, dictionary)
+        fraction, explained = explain(window, dictionary, normalize=normalize)
         for score, energy, motif, start in greedy(fraction, explained, dictionary.widths):
             candidates.append((score, energy, index, motif, start))
     candidates.sort(key=lambda row: -row[0])
@@ -128,7 +155,14 @@ def place_chunk(windows: list[np.ndarray], dictionary: Dictionary) -> list[tuple
     return kept
 
 
-def place_span(wav: Path, start_sec: float, n_windows: int, dictionary: Dictionary):
+def place_span(
+    wav: Path,
+    start_sec: float,
+    n_windows: int,
+    dictionary: Dictionary,
+    *,
+    normalize: bool = True,
+):
     """Rows (motif id, start seconds from the file start, end seconds, unexplained)."""
     rows = []
     for first in range(0, n_windows, CHUNK_WINDOWS):
@@ -140,7 +174,9 @@ def place_span(wav: Path, start_sec: float, n_windows: int, dictionary: Dictiona
             spectro.window_spectrogram(audio[i * size : (i + 1) * size], N_ROWS)
             for i in range(audio.size // size)
         ]
-        for index, motif_id, column, unexplained in place_chunk(windows, dictionary):
+        for index, motif_id, column, unexplained in place_chunk(
+            windows, dictionary, normalize=normalize
+        ):
             begin = chunk_start + index * spectro.WINDOW_SEC + column * spectro.HOP_SEC
             width = int(dictionary.widths[dictionary.ids.index(motif_id)])
             rows.append((motif_id, begin, begin + width * spectro.HOP_SEC, unexplained))

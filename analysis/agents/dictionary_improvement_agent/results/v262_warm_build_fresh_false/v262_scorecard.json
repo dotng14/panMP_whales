@@ -1,0 +1,78 @@
+{
+  "metrics": {
+    "coverage": 0.4696223316912972,
+    "mean_unexplained": 0.26212553727811244,
+    "median_runner_up_gap": 0.12192999410192062,
+    "effective_atoms": 4.0,
+    "n_atoms": 4.0,
+    "min_window_coverage": 0.4696223316912972,
+    "max_min_coverage_ratio": 13.418803418803419
+  },
+  "diagnostics": {
+    "source": "gpu_run_placement",
+    "gap_definition": "explained_winner - explained_runner_up (near placement col)",
+    "median_runner_up_gap_aggregation": "min_of_per_atom_median_gap",
+    "n_placements": 1009,
+    "per_span": [
+      {
+        "span_id": 0,
+        "n_placements": 1009,
+        "coverage": 0.4696223316912972,
+        "mean_unexplained": 0.26212553727811244,
+        "median_unexplained": 0.25792543939469503
+      }
+    ],
+    "per_motif": [
+      {
+        "motif_id": 0,
+        "width": 11,
+        "n_placements": 71,
+        "covered_cols": 781,
+        "coverage_frac": 0.03562306148513045,
+        "mean_unexplained": 0.1795215140575434,
+        "mean_gap": 0.4399330583502193,
+        "median_gap": 0.5127272486352605,
+        "top_runner_up": 8,
+        "top_runner_up_frac": 0.9014084507042254
+      },
+      {
+        "motif_id": 8,
+        "width": 10,
+        "n_placements": 785,
+        "covered_cols": 7850,
+        "coverage_frac": 0.3580550994344098,
+        "mean_unexplained": 0.2828156134163682,
+        "mean_gap": 0.16996809041081914,
+        "median_gap": 0.12192999410192062,
+        "top_runner_up": 120,
+        "top_runner_up_frac": 0.9987261146496815
+      },
+      {
+        "motif_id": 105,
+        "width": 10,
+        "n_placements": 108,
+        "covered_cols": 1080,
+        "coverage_frac": 0.04926108374384237,
+        "mean_unexplained": 0.14075044407884643,
+        "mean_gap": 0.35349735418570344,
+        "median_gap": 0.37971670852816514,
+        "top_runner_up": 8,
+        "top_runner_up_frac": 0.6666666666666666
+      },
+      {
+        "motif_id": 120,
+        "width": 13,
+        "n_placements": 45,
+        "covered_cols": 585,
+        "coverage_frac": 0.026683087027914613,
+        "mean_unexplained": 0.3228296694036758,
+        "mean_gap": 0.36215686014955717,
+        "median_gap": 0.37906269040570517,
+        "top_runner_up": 8,
+        "top_runner_up_frac": 1.0
+      }
+    ],
+    "runner_shift": 3
+  },
+  "eval_dataset_id": "eb9727ed53de"
+}

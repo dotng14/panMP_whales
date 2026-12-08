@@ -53,7 +53,7 @@ def main() -> None:
         fracs = []
         candidates = []
         for wi, w in enumerate(wins):
-            frac, expl = place.explain(w, gpu_dict)
+            frac, expl = place.explain(w, gpu_dict, normalize=True)
             fracs.append(frac)
             for score, energy, motif, start in place.greedy(frac, expl, gpu_dict.widths):
                 candidates.append((score, energy, wi, motif, start))

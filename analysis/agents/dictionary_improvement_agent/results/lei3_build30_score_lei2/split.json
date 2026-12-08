@@ -1,0 +1,37 @@
+{
+  "season": "2023",
+  "year": 2023,
+  "sample_size": 2,
+  "n_train": 1,
+  "n_test": 1,
+  "energy_threshold": 0.0,
+  "seed": 0,
+  "dataset_id": "ae72ecaccb92",
+  "source_csv": "lei_scan_segments",
+  "window_start": "2023-04-27 01:11:15",
+  "window_end": "2023-04-27 02:26:15",
+  "train": [
+    {
+      "span_id": 3,
+      "wav_path": "/mnt/sdb/SiteH/SOCAL_H_76/SOCAL_H_76_disk01_df20/SOCAL_H_76_230426_054845_df20.x.wav",
+      "file": "SOCAL_H_76_230426_054845_df20",
+      "start_sec": 72000.0,
+      "n_songs": 0,
+      "song_sec_in_span": 0.0,
+      "span_start_utc": "2023-04-27 01:48:45",
+      "mean_energy": null
+    }
+  ],
+  "test": [
+    {
+      "span_id": 2,
+      "wav_path": "/mnt/sdb/SiteH/SOCAL_H_76/SOCAL_H_76_disk01_df20/SOCAL_H_76_230426_054845_df20.x.wav",
+      "file": "SOCAL_H_76_230426_054845_df20",
+      "start_sec": 69750.0,
+      "n_songs": 0,
+      "song_sec_in_span": 0.0,
+      "span_start_utc": "2023-04-27 01:11:15",
+      "mean_energy": null
+    }
+  ]
+}

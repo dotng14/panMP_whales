@@ -26,7 +26,8 @@ def main() -> None:
         began = time.time()
         _rate, _offset, n_samples = spectro.wav_layout(wav)
         n_windows = n_samples // (spectro.WINDOW_SEC * spectro.SOURCE_RATE)
-        rows = place.place_span(wav, 0.0, n_windows, dictionary)
+        # Classic limited_overlap scan_dictionary is unnormalized.
+        rows = place.place_span(wav, 0.0, n_windows, dictionary, normalize=False)
         with open(target, "w") as handle:
             handle.write("motif,start_sec,end_sec,unexplained\n")
             for motif_id, begin, end, unexplained in rows:

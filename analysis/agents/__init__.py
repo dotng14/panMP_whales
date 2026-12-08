@@ -1,1 +1,1 @@
-"""Autonomous agent framework and tool wrappers for panMP_whales."""
+"""Agent packages: generic_agent, simple_agent, dictionary_improvement_agent."""

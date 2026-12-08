@@ -1,0 +1,42 @@
+Starting dictionary_improvement_agent year=2023 n_train=10 n_test=10 energy_threshold=0.15 provider=anthropic max_steps=100
+store=/tmp/dict_improv_sonnet_20261204_102957
+audit=/tmp/dict_improv_sonnet_20261204_102957/runs/dictionary_improvement/2023/runs.jsonl
+
+=== LLM ===
+→ tool configure_data({"year": 2023, "n_train": 10, "n_test": 10, "energy_threshold": 0.15, "seed": 0})
+← configure_data ok=True {}
+
+=== LLM ===
+→ tool build({"method": "pan_build", "n_atoms": 10})
+← build ok=True {"mutated": true, "n_new": 10, "method": "pan_build", "note": "requested method=pan_build; applied expand_from_uncovered (n_new=10) as in-loop build stand-in", "metrics": {"coverage": 0.1, "mean_unexplained": 1.0, "median_runner_up_gap": 0.0, "effective_atoms": 10.0, "n_atoms": 12.0, "min_window_coverage": 0.1, "max_min_coverage_ratio": 1.0}}
+
+=== LLM ===
+→ tool refine({"n_iters": 5})
+[refine] Iter  0: placements=    0, cov=0.0000, mean_unexp=nan, n_atoms=1, dropped=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] (1.7s)
+[refine] Iter  1: placements=    0, cov=0.0000, mean_unexp=nan, n_atoms=1 (0.5s)
+[refine] Iter  2: placements=    0, cov=0.0000, mean_unexp=nan, n_atoms=1 (0.5s)
+[refine] Iter  3: placements=    0, cov=0.0000, mean_unexp=nan, n_atoms=1 (0.5s)
+[refine] Iter  4: placements=    0, cov=0.0000, mean_unexp=nan, n_atoms=1 (0.5s)
+[refine] Iter  5: placements=    0, cov=0.0000, mean_unexp=nan, n_atoms=1 (0.5s)
+← refine ok=True {"mutated": true, "n_iters": 5, "note": "recorded refine_iters=5", "dropped": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "gpu_refine": {"ok": true, "n_iters": 5, "min_placements": 10, "n_atoms_before": 12, "n_atoms": 1, "dropped_ids": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "history_len": 7}, "metrics": {"coverage": 0.125, "mean_unexplained": 0.99, "median_runner_up_gap": 0.0, "effective_atoms": 10.0, "n_atoms": 12.0, "min_window_coverage": 0.1, "max_min_coverage_ratio": 1.0}}
+
+=== LLM ===
+→ tool build({"method": "randomized_build", "n_atoms": 20})
+← build ok=True {"mutated": true, "n_new": 20, "method": "randomized_build", "note": "requested method=randomized_build; applied expand_from_uncovered (n_new=20) as in-loop build stand-in", "metrics": {"coverage": 0.325, "mean_unexplained": 0.99, "median_runner_up_gap": 0.0, "effective_atoms": 30.0, "n_atoms": 21.0, "min_window_coverage": 0.30000000000000004, "max_min_coverage_ratio": 1.0}}
+
+=== LLM ===
+→ tool refine({"n_iters": 5, "min_placements": 5})
+[refine] Iter  0: placements=    0, cov=0.0000, mean_unexp=nan, n_atoms=1, dropped=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] (2.4s)
+[refine] Iter  1: placements=    0, cov=0.0000, mean_unexp=nan, n_atoms=1 (0.5s)
+[refine] Iter  2: placements=    0, cov=0.0000, mean_unexp=nan, n_atoms=1 (0.5s)
+[refine] Iter  3: placements=    0, cov=0.0000, mean_unexp=nan, n_atoms=1 (0.5s)
+[refine] Iter  4: placements=    0, cov=0.0000, mean_unexp=nan, n_atoms=1 (0.5s)
+[refine] Iter  5: placements=    0, cov=0.0000, mean_unexp=nan, n_atoms=1 (0.5s)
+← refine ok=True {"mutated": true, "n_iters": 5, "note": "recorded refine_iters=5", "dropped": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "gpu_refine": {"ok": true, "n_iters": 5, "min_placements": 5, "n_atoms_before": 21, "n_atoms": 1, "dropped_ids": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "history_len": 7}, "metrics": {"coverage": 0.35000000000000003, "mean_unexplained": 0.98, "median_runner_up_gap": 0.0, "effective_atoms": 30.0, "n_atoms": 21.0, "min_window_coverage": 0.30000000000000004, "max_min_coverage_ratio": 1.0}}
+
+=== LLM ===
+→ tool build({"method": "expand", "n_atoms": 24})
+→ tool refine({"n_iters": 5, "min_placements": 0})
+← build ok=True {"mutated": true, "n_new": 24, "method": "expand", "metrics": {"coverage": 0.5900000000000001, "mean_unexplained": 0.98, "median_runner_up_gap": 0.0, "effective_atoms": 54.0, "n_atoms": 25.0, "min_window_coverage": 0.54, "max_min_coverage_ratio": 1.0}}
+[refine] Iter  0: placements=    0, cov=0.0000, mean_unexp=nan, n_atoms=25 (2.6s)
+[refine] Iter  1: placements=    0, cov=0.0000, mean_unexp=nan, n_atoms=25 (2.6s)

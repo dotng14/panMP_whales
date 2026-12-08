@@ -208,16 +208,47 @@ def rebuild_motif(patches: np.ndarray, n_components: int) -> tuple[np.ndarray, n
     return mean, comp_arr.reshape(n_components, n_freq, width)
 
 
-def run_placement(all_windows: list[list[np.ndarray]], gpu_dict: place.Dictionary):
-    """Run place_chunk on each 45-min span (36 windows)."""
+def explain_gpu(
+    window: np.ndarray,
+    dictionary: place.Dictionary,
+    *,
+    normalize: bool = True,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Per-motif explained-energy maps; delegates to ``place.explain``."""
+    return place.explain(window, dictionary, normalize=normalize)
+
+
+def place_chunk(
+    windows: list[np.ndarray],
+    dictionary: place.Dictionary,
+    *,
+    normalize: bool = True,
+) -> list[tuple[int, int, int, float]]:
+    """Greedy limited-overlap placement on one span's windows."""
+    return place.place_chunk(windows, dictionary, normalize=normalize)
+
+
+def run_placement(
+    all_windows: list[list[np.ndarray]],
+    gpu_dict: place.Dictionary,
+    *,
+    normalize: bool = True,
+):
+    """Run placement on each span.
+
+    ``normalize=True`` (default) uses per-patch unit normalization — required for
+    dictionaries trained with normalized limited-overlap learning (e.g.
+    ``norm_expanded_20``). Pass ``normalize=False`` for classic unnormalized
+    ``scan_dictionary`` atoms.
+    """
     per_span = []
     all_placements = []  # (span_id, w_idx, motif_idx, col, unexplained)
     total_cols = 0
     covered_cols = 0
+    id_to_idx = {mid: i for i, mid in enumerate(gpu_dict.ids)}
     for span_id, wins in enumerate(all_windows):
-        rows = place.place_chunk(wins, gpu_dict)
+        rows = place_chunk(wins, gpu_dict, normalize=normalize)
         # rows: list of (window_idx, motif_id, col, unexplained)
-        id_to_idx = {mid: i for i, mid in enumerate(gpu_dict.ids)}
         span_unexp = []
         span_cov = sum(int(gpu_dict.widths[id_to_idx[mid]]) for _, mid, _, _ in rows)
         span_tot = sum(w.shape[1] for w in wins)
@@ -236,7 +267,8 @@ def run_placement(all_windows: list[list[np.ndarray]], gpu_dict: place.Dictionar
                 "median_unexplained": float(np.median(span_unexp)) if span_unexp else float("nan"),
             }
         )
-    return all_placements, per_span, covered_cols / total_cols
+    cov = covered_cols / total_cols if total_cols else 0.0
+    return all_placements, per_span, cov
 
 
 def main() -> None:

@@ -1,13 +1,10 @@
 """Fast GPU hybrid song-detector pipeline (2023 dictionary + HMM theme model).
 
 Runs ``analysis/dict_HMM/find_songs/c/song_detector`` (~1-2 s per 22h 10 kHz WAV)
-and writes:
-  - ``panel.bin`` — slim coarse overview (pooled, not C ``--save-spec`` stride)
-  - ``spec_tiles/`` — disk cache of full-res 610-frame tiles (filled on demand / pre-warm)
-  - ``song_structure.json``, ``decoded_songs.csv``, ``placements_<stem>.csv``
-
-The web viewer always paints the overview (never blank on scroll) and overlays
-full-res tiles from ``/spectrogram-slice`` as they arrive.
+with ``--save-spec`` to produce:
+  - ``panel.bin`` (whitened spectrogram in the viewer's native binary format)
+  - ``song_structure.json`` (motif placements + decoded themes + conforming songs)
+  - ``decoded_songs.csv`` and ``placements_<stem>.csv``
 """
 from __future__ import annotations
 
@@ -16,7 +13,6 @@ import bisect
 import csv
 import functools
 import json
-import os
 import re
 import struct
 import subprocess
@@ -45,20 +41,6 @@ HYBRID_MODEL_BIN = HYBRID_DIR / "build" / "song_model.bin"
 
 SOURCE_RATE = 10000
 _STAMP_RE = re.compile(r"_(\d{6})_(\d{6})")
-
-# Coarse overview for the base canvas (well under browser canvas limits).
-MAX_OVERVIEW_COLS = int(os.environ.get("HYBRID_MAX_OVERVIEW_COLS", "16384"))
-# How many leading full-res tiles to compute right after a hybrid job.
-PREWARM_TILE_COUNT = int(os.environ.get("HYBRID_PREWARM_TILES", "8"))
-
-# Full-res tile grid (matches frontend SpectrogramCanvas TILE_SEC).
-_SLICE_MAX_SPAN_SEC = 600.0
-_SLICE_N_ROWS = 736
-TILE_FRAMES = 610  # 74.9568 s; a multiple of 5 so 10 kHz tile starts are integers
-CONTEXT_FRAMES = 20  # multiple of 5 for the same reason
-DISPLAY_VMIN = 0.35
-DISPLAY_VMAX = 1.85
-_MODEL_HOP_SEC = 1536.0 / 12500.0
 
 
 def _read_wav_fmt(path: Path) -> tuple[int, int, int, int] | None:
@@ -107,112 +89,42 @@ def _wav_start_unix(name: str) -> float:
         return 0.0
 
 
-def _wav_n_samples(wav_path: Path) -> int:
-    from analysis.dict_HMM.find_songs import spectro  # noqa: PLC0415
+def _write_panel_from_spec_bin(spec_path: Path, output_dir: Path, title: str) -> Path:
+    with spec_path.open("rb") as f:
+        magic = f.read(8)
+        if magic != b"SPEC0001":
+            raise ValueError(f"Unexpected spec header: {magic!r}")
+        n_rows, n_cols, _stride, _n_windows, source_rate = struct.unpack("<5i", f.read(20))
+        (total_samples,) = struct.unpack("<q", f.read(8))
+        freq_lo, freq_hi = struct.unpack("<2d", f.read(16))
+        raw = np.fromfile(f, dtype=np.float32, count=n_rows * n_cols).reshape((n_rows, n_cols))
 
-    _rate, _offset, n_total = spectro.wav_layout(wav_path)
-    return int(n_total)
-
-
-def _wav_duration_sec(wav_path: Path) -> float:
-    return float(_wav_n_samples(wav_path)) / float(SOURCE_RATE)
-
-
-def _total_frames(wav_path: Path) -> int:
-    from analysis.dict_HMM.find_songs import spectro  # noqa: PLC0415
-
-    return max(1, (_wav_n_samples(wav_path) * 5) // 4 // spectro.STEP)
-
-
-def _overview_strided_magnitudes(wav_path: Path, stride: int) -> np.ndarray:
-    """Magnitudes ``(_SLICE_N_ROWS+1, n_cols)`` at frames ``0, stride, 2*stride, ...``.
-
-    Computes only the overview columns (not every full-res frame), so a 22 h
-    file at 16 k overview cols stays interactive at job time.
-    """
-    from scipy.signal import resample_poly  # noqa: PLC0415
-
-    from analysis.dict_HMM.find_songs import spectro  # noqa: PLC0415
-
-    total_frames = _total_frames(wav_path)
-    frame_ids = np.arange(0, total_frames, stride, dtype=np.int64)
-    n_cols = int(frame_ids.size)
-    out = np.zeros((_SLICE_N_ROWS + 1, n_cols), dtype=np.float64)
-    if n_cols == 0:
-        return out
-
-    ham = np.hamming(spectro.FFTL)
-    batch = 512
-    for start in range(0, n_cols, batch):
-        ids = frame_ids[start : start + batch]
-        samp0 = _frame_to_sample_10k(int(ids[0]))
-        need_12k = (int(ids[-1]) - int(ids[0])) * spectro.STEP + spectro.FFTL
-        count_10k = -(-need_12k * 4 // 5) + 16
-        x = _read_10k_samples(wav_path, samp0, count_10k)
-        audio = resample_poly(x, 5, 4)
-        base = int(ids[0])
-        for j, fid in enumerate(ids):
-            off = (int(fid) - base) * spectro.STEP
-            if off < 0 or off + spectro.FFTL > audio.size:
-                continue
-            spectrum = np.abs(np.fft.rfft(audio[off : off + spectro.FFTL] * ham))
-            out[:, start + j] = spectrum[spectro.FIRST_BIN : spectro.FIRST_BIN + _SLICE_N_ROWS + 1]
-    return out
-
-
-def _write_hybrid_overview_panel(wav_path: Path, output_dir: Path, title: str) -> Path:
-    """Write a slim ``panel.bin`` overview by pooling strided full-band frames.
-
-    Uses the same whitening/display scale as full-res tiles so the base canvas
-    matches the overlay when tiles load. Not the C ``--save-spec`` subsample.
-    """
-    from analysis.dict_HMM.find_songs import spectro  # noqa: PLC0415
-
-    total_frames = _total_frames(wav_path)
-    stride = max(1, -(-total_frames // MAX_OVERVIEW_COLS))
-    mag = _overview_strided_magnitudes(wav_path, stride)  # (N+1, n_cols)
-    n_cols = int(mag.shape[1])
-    if n_cols < 1:
-        mag = np.zeros((_SLICE_N_ROWS + 1, 1), dtype=np.float64)
-        n_cols = 1
-
-    # Whitening floors over overview columns that fall in each tile-sized block.
-    white = np.zeros((_SLICE_N_ROWS, n_cols), dtype=np.float64)
-    cols_per_block = max(1, TILE_FRAMES // stride)
-    for c0 in range(0, n_cols, cols_per_block):
-        c1 = min(n_cols, c0 + cols_per_block)
-        block = mag[:, c0:c1]
-        mu = np.maximum(spectro.shortest_half_mean(block), 1e-12)[:, None]
-        white[:, c0:c1] = _whiten_with_floor(block, np.broadcast_to(mu, block.shape))
-
-    display = display_from_spwhiten(white)
-    display = gaussian_filter(display, sigma=(1.2, 0.7))
-
-    magnitude_u8 = np.clip(
-        (display - DISPLAY_VMIN) / (DISPLAY_VMAX - DISPLAY_VMIN) * 255.0, 0, 255
-    ).astype(np.uint8)
+    clipped, _, _ = clip_intensity_percentile(raw, hi_percentile=_MAGNITUDE_PERCENTILE)
+    display = display_from_spwhiten(clipped)
 
     energy_raw = display.sum(axis=0).astype(np.float32)
     energy_smooth = gaussian_filter1d(energy_raw, sigma=3).astype(np.float32)
     cutoffs = argrelmin(energy_smooth, order=5)[0].tolist()
 
-    audio_duration_sec = _wav_duration_sec(wav_path)
-    freq_lo = float(spectro.FIRST_BIN) * float(spectro.RATE) / float(spectro.FFTL)
-    freq_hi = float(spectro.FIRST_BIN + _SLICE_N_ROWS - 1) * float(spectro.RATE) / float(spectro.FFTL)
+    # Gentle floor (0.35) + adaptive p99.9 ceiling (floor 1.85) keeps both
+    # loud and quieter songs smooth-blue with bright red calls.
+    vmin = 0.35
+    norm_max = max(float(np.percentile(display, _MAGNITUDE_PERCENTILE)), 1.85)
+    magnitude_u8 = np.clip((display - vmin) / (norm_max - vmin) * 255.0, 0, 255).astype(np.uint8)
 
+    audio_duration_sec = float(total_samples) / float(source_rate)
     header = {
         "panelVersion": PANEL_VERSION,
-        "freqBins": int(_SLICE_N_ROWS),
+        "freqBins": int(n_rows),
         "timeCols": int(n_cols),
         "cutoffs": cutoffs,
         "title": title,
         "colormap": "jet",
         "brightness": 1.0,
-        "normMax": float(DISPLAY_VMAX),
+        "normMax": norm_max,
         "audioDurationSec": audio_duration_sec,
-        "freqLo": freq_lo,
-        "freqHi": freq_hi,
-        "overviewStride": int(stride),
+        "freqLo": float(freq_lo),
+        "freqHi": float(freq_hi),
         "arrays": [
             {"name": "magnitude", "dtype": "uint8", "length": int(magnitude_u8.size)},
             {"name": "energyRaw", "dtype": "float32", "length": int(energy_raw.size)},
@@ -347,26 +259,31 @@ def load_or_rebuild_song_structure(output_dir: Path, wav_name: str) -> dict[str,
 
 
 def run_hybrid_pipeline(wav_path: Path, output_dir: Path, title: str) -> dict[str, Any]:
-    """Run ``song_detector`` (2023 dictionary + HMM) and write overview ``panel.bin`` + structure."""
+    """Run ``song_detector`` (2023 dictionary + HMM) and write ``panel.bin`` + ``song_structure.json``."""
     output_dir.mkdir(parents=True, exist_ok=True)
-    proc = subprocess.run(
-        [
-            str(HYBRID_DETECTOR_BIN),
-            str(HYBRID_MODEL_BIN),
-            str(output_dir),
-            str(wav_path),
-        ],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if proc.returncode != 0:
-        err = (proc.stderr or proc.stdout or f"exit {proc.returncode}").strip()
-        raise RuntimeError(f"song_detector failed: {err}")
+    spec_path = output_dir / "spec.bin"
+    try:
+        proc = subprocess.run(
+            [
+                str(HYBRID_DETECTOR_BIN),
+                "--save-spec",
+                str(spec_path),
+                str(HYBRID_MODEL_BIN),
+                str(output_dir),
+                str(wav_path),
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode != 0:
+            err = (proc.stderr or proc.stdout or f"exit {proc.returncode}").strip()
+            raise RuntimeError(f"song_detector failed: {err}")
 
-    _write_hybrid_overview_panel(wav_path, output_dir, title)
-    _build_song_structure_json(output_dir, wav_path.name)
-    prewarm_hybrid_spec_tiles(wav_path, output_dir, n_tiles=PREWARM_TILE_COUNT)
+        _write_panel_from_spec_bin(spec_path, output_dir, title)
+        _build_song_structure_json(output_dir, wav_path.name)
+    finally:
+        spec_path.unlink(missing_ok=True)
 
     return {"jobId": title, "windows": {}, "source": "hybrid_2023"}
 
@@ -381,6 +298,13 @@ def run_hybrid_pipeline(wav_path: Path, output_dir: Path, title: str) -> dict[st
 #   * the colour scale is fixed (no per-tile percentile);
 #   * resampling, whitening and smoothing run on a context of CONTEXT_FRAMES
 #     on each side, which is then cropped away.
+
+_SLICE_MAX_SPAN_SEC = 600.0
+_SLICE_N_ROWS = 736
+TILE_FRAMES = 610  # 74.9568 s; a multiple of 5 so 10 kHz tile starts are integers
+CONTEXT_FRAMES = 20  # multiple of 5 for the same reason
+DISPLAY_VMIN = 0.35
+DISPLAY_VMAX = 1.85
 
 
 @functools.lru_cache(maxsize=64)
@@ -478,8 +402,10 @@ def _whiten_with_floor(mag: np.ndarray, mu: np.ndarray) -> np.ndarray:
 
 
 @functools.lru_cache(maxsize=160)
-def _tile_u8_compute(wav_str: str, tile: int) -> bytes:
+def _tile_u8(wav_str: str, tile: int) -> bytes:
     """Colour-mapped uint8 bytes (N, TILE_FRAMES) of one tile, row 0 = lowest frequency."""
+    from scipy.ndimage import gaussian_filter  # noqa: PLC0415
+
     wav_path = Path(wav_str)
     first = tile * TILE_FRAMES - CONTEXT_FRAMES
     n = TILE_FRAMES + 2 * CONTEXT_FRAMES
@@ -493,100 +419,15 @@ def _tile_u8_compute(wav_str: str, tile: int) -> bytes:
     return np.ascontiguousarray(cropped).tobytes()
 
 
-def spec_tiles_dir(output_dir: Path) -> Path:
-    return output_dir / "spec_tiles"
-
-
-def _tile_cache_path(cache_dir: Path, tile: int) -> Path:
-    return cache_dir / f"tile_{tile}.u8"
-
-
-def _load_or_compute_tile(wav_str: str, tile: int, cache_dir: Path | None) -> bytes:
-    """Return one tile, reading ``spec_tiles/tile_{k}.u8`` when present."""
-    expected = _SLICE_N_ROWS * TILE_FRAMES
-    if cache_dir is not None:
-        path = _tile_cache_path(cache_dir, tile)
-        try:
-            if path.is_file():
-                data = path.read_bytes()
-                if len(data) == expected:
-                    return data
-        except OSError:
-            pass
-
-    raw = _tile_u8_compute(wav_str, tile)
-
-    if cache_dir is not None:
-        try:
-            cache_dir.mkdir(parents=True, exist_ok=True)
-            path = _tile_cache_path(cache_dir, tile)
-            tmp = path.with_suffix(".u8.tmp")
-            tmp.write_bytes(raw)
-            tmp.replace(path)
-        except OSError:
-            pass
-    return raw
-
-
-# Back-compat alias used by repeat-strip stitching.
-def _tile_u8(wav_str: str, tile: int) -> bytes:
-    return _tile_u8_compute(wav_str, tile)
-
-
-_TILE_PREWARM_IN_FLIGHT: set[str] = set()
-_TILE_PREWARM_LOCK = threading.Lock()
-
-
-def prewarm_hybrid_spec_tiles(
-    wav_path: Path,
-    output_dir: Path,
-    *,
-    n_tiles: int = PREWARM_TILE_COUNT,
-) -> None:
-    """Pre-compute the first ``n_tiles`` full-res tiles into ``output/spec_tiles/``."""
-    if n_tiles <= 0:
-        return
-    key = str(output_dir)
-    with _TILE_PREWARM_LOCK:
-        if key in _TILE_PREWARM_IN_FLIGHT:
-            return
-        _TILE_PREWARM_IN_FLIGHT.add(key)
-
-    cache_dir = spec_tiles_dir(output_dir)
-    wav_str = str(wav_path)
-
-    def _worker() -> None:
-        try:
-            fmt = _read_wav_fmt_cached(wav_str)
-            if fmt is None:
-                return
-            rate, channels, audio_fmt, bits = fmt
-            if rate != SOURCE_RATE or channels != 1 or audio_fmt != 1 or bits != 16:
-                return
-            max_tile = max(0, _n_blocks(wav_path) - 1)
-            for k in range(min(n_tiles, max_tile + 1)):
-                _load_or_compute_tile(wav_str, k, cache_dir)
-        finally:
-            with _TILE_PREWARM_LOCK:
-                _TILE_PREWARM_IN_FLIGHT.discard(key)
-
-    threading.Thread(
-        target=_worker, name=f"prewarm-tiles-{Path(wav_path).stem}", daemon=True
-    ).start()
-
-
 def render_highres_slice(
     wav_path: Path,
     start_sec: float,
     end_sec: float,
-    *,
-    cache_dir: Path | None = None,
 ) -> tuple[bytes, int, int, float, float] | None:
     """Return full-res (0.123 s/col) uint8 spectrogram slice for [start_sec, end_sec].
 
     Returns ``(raw_u8_bytes, freq_bins, time_cols, actual_start_sec, actual_end_sec)``
     or ``None`` if the WAV is not a readable 10 kHz mono PCM16 file.
-    When ``cache_dir`` is set, tiles are read/written under that directory.
     """
     from analysis.dict_HMM.find_songs import spectro  # noqa: PLC0415
 
@@ -606,10 +447,7 @@ def render_highres_slice(
     k0 = g0 // TILE_FRAMES
     k1 = (g1 - 1) // TILE_FRAMES
     tiles = [
-        np.frombuffer(
-            _load_or_compute_tile(wav_str, k, cache_dir),
-            dtype=np.uint8,
-        ).reshape(_SLICE_N_ROWS, TILE_FRAMES)
+        np.frombuffer(_tile_u8(wav_str, k), dtype=np.uint8).reshape(_SLICE_N_ROWS, TILE_FRAMES)
         for k in range(k0, k1 + 1)
     ]
     full = np.concatenate(tiles, axis=1)
@@ -620,6 +458,7 @@ def render_highres_slice(
 
 # ── Repeated Matches from 2023 motif dictionary (matching-pursuit placements) ─
 
+_MODEL_HOP_SEC = 1536.0 / 12500.0
 _HYBRID_REPEATS_MAX_PER_MOTIF = 200
 _HYBRID_REPEATS_VERSION = 7
 
@@ -662,13 +501,8 @@ def build_hybrid_repeats(
     wav_name: str,
     *,
     max_per_motif: int = _HYBRID_REPEATS_MAX_PER_MOTIF,
-    wav_path: Path | None = None,
 ) -> dict[str, Any] | None:
-    """Build a ``RepeatMatches`` payload from ``placements_*.csv`` + 2023 ``song_model.bin``.
-
-    Uses slim overview ``panel.bin`` header for sec↔col mapping when present;
-    falls back to WAV duration so repeats still work without a monolithic panel.
-    """
+    """Build a ``RepeatMatches`` payload from ``placements_*.csv`` + 2023 ``song_model.bin``."""
     stem = Path(wav_name).stem
     placements_csv = output_dir / f"placements_{stem}.csv"
     if not placements_csv.is_file():
@@ -677,24 +511,12 @@ def build_hybrid_repeats(
             return None
         placements_csv = candidates[0]
 
-    time_cols = 0
-    audio_duration_sec = 0.0
     panel_path = output_dir / "panel.bin"
-    if panel_path.is_file():
-        header = read_panel_header(panel_path) or {}
-        time_cols = int(header.get("timeCols", 0) or 0)
-        audio_duration_sec = float(header.get("audioDurationSec", 0.0) or 0.0)
-
-    if audio_duration_sec <= 0.0 and wav_path is not None and wav_path.is_file():
-        try:
-            audio_duration_sec = _wav_duration_sec(wav_path)
-        except (OSError, ValueError):
-            audio_duration_sec = 0.0
-    if time_cols <= 0 and audio_duration_sec > 0.0:
-        # Virtual overview columns when panel meta is missing.
-        total_frames = max(1, int(round(audio_duration_sec / _MODEL_HOP_SEC)))
-        stride = max(1, -(-total_frames // MAX_OVERVIEW_COLS))
-        time_cols = max(1, -(-total_frames // stride))
+    if not panel_path.is_file():
+        return None
+    header = read_panel_header(panel_path)
+    time_cols = int(header.get("timeCols", 0))
+    audio_duration_sec = float(header.get("audioDurationSec", 0.0))
     if time_cols <= 0 or audio_duration_sec <= 0.0:
         return None
 
@@ -875,7 +697,6 @@ def render_hybrid_repeat_strip(
     patches: list[np.ndarray] = []
     widths: list[int] = []
     tile_arrays: dict[int, np.ndarray] = {}
-    cache_dir = spec_tiles_dir(output_dir)
 
     for _unexp, s0, s1 in rows:
         g0 = max(0, int(round(s0 / hop)))
@@ -886,10 +707,7 @@ def render_hybrid_repeat_strip(
         for k in range(k0, k1 + 1):
             arr = tile_arrays.get(k)
             if arr is None:
-                arr = np.frombuffer(
-                    _load_or_compute_tile(wav_str, k, cache_dir),
-                    dtype=np.uint8,
-                ).reshape(_SLICE_N_ROWS, TILE_FRAMES)
+                arr = np.frombuffer(_tile_u8(wav_str, k), dtype=np.uint8).reshape(_SLICE_N_ROWS, TILE_FRAMES)
                 tile_arrays[k] = arr
             lo = max(0, g0 - k * TILE_FRAMES)
             hi = min(TILE_FRAMES, g1 - k * TILE_FRAMES)

@@ -4,6 +4,8 @@ __pycache__/
 backend/tmp/
 analysis/HMM/work/
 analysis/dict_learning/runs/
+analysis/agents/store/
+analysis/agents/simple_agent/results/
 .coverage
 .coverage.*
 backend/data/catalog.sqlite*

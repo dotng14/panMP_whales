@@ -1,0 +1,169 @@
+{
+  "command": "limited-overlap",
+  "gpl_dir": "/home/yfreund/whale_processing/result/LeiData/SOCAL_H_76_230427_014845.x.gpl/output",
+  "stop_reason": "no_survivors",
+  "coverage": 0.734975369458128,
+  "n_bins_covered": 13428,
+  "n_bins_total": 18270,
+  "n_motifs": 11,
+  "n_placements": 1293,
+  "max_count": 1,
+  "knobs": {
+    "k": 1,
+    "eps": 0.01,
+    "w_min": 10,
+    "w_max": 40,
+    "m": 32,
+    "n_min": 10,
+    "refine_iters": 2,
+    "tau": 0.4,
+    "max_outer": 50,
+    "min_coverage": 0.95,
+    "n_components": 5,
+    "normalize_patches": true,
+    "seed": 0,
+    "n_windows": null,
+    "window_offset": 0
+  },
+  "passes": [
+    {
+      "outer": 1,
+      "n_sampled": 32,
+      "n_motifs": 9,
+      "n_placements": 1252,
+      "coverage": 0.7113300492610838
+    },
+    {
+      "outer": 2,
+      "n_sampled": 26,
+      "n_motifs": 1,
+      "n_placements": 19,
+      "coverage": 0.7217296113847838
+    },
+    {
+      "outer": 3,
+      "n_sampled": 18,
+      "n_motifs": 1,
+      "n_placements": 22,
+      "coverage": 0.734975369458128
+    },
+    {
+      "outer": 4,
+      "n_sampled": 15,
+      "n_motifs": 0,
+      "n_placements": 0
+    }
+  ],
+  "motifs": [
+    {
+      "motif_id": 2,
+      "width": 17,
+      "n_freq": 1637,
+      "n_components": 5,
+      "n_placements": 14,
+      "seed_window_id": "spwhiten_SOCAL_H_76_230427_014845.x_w000009_s120000001_e135000000",
+      "seed_t_start": 323,
+      "path": "atoms/template_002.npy"
+    },
+    {
+      "motif_id": 3,
+      "width": 10,
+      "n_freq": 1637,
+      "n_components": 5,
+      "n_placements": 25,
+      "seed_window_id": "spwhiten_SOCAL_H_76_230427_014845.x_w000003_s030000001_e045000000",
+      "seed_t_start": 35,
+      "path": "atoms/template_003.npy"
+    },
+    {
+      "motif_id": 5,
+      "width": 12,
+      "n_freq": 1637,
+      "n_components": 5,
+      "n_placements": 21,
+      "seed_window_id": "spwhiten_SOCAL_H_76_230427_014845.x_w000021_s300000001_e315000000",
+      "seed_t_start": 215,
+      "path": "atoms/template_005.npy"
+    },
+    {
+      "motif_id": 9,
+      "width": 14,
+      "n_freq": 1637,
+      "n_components": 5,
+      "n_placements": 26,
+      "seed_window_id": "spwhiten_SOCAL_H_76_230427_014845.x_w000027_s390000001_e405000000",
+      "seed_t_start": 399,
+      "path": "atoms/template_009.npy"
+    },
+    {
+      "motif_id": 15,
+      "width": 13,
+      "n_freq": 1637,
+      "n_components": 5,
+      "n_placements": 24,
+      "seed_window_id": "spwhiten_SOCAL_H_76_230427_014845.x_w000009_s120000001_e135000000",
+      "seed_t_start": 478,
+      "path": "atoms/template_015.npy"
+    },
+    {
+      "motif_id": 21,
+      "width": 11,
+      "n_freq": 1637,
+      "n_components": 5,
+      "n_placements": 30,
+      "seed_window_id": "spwhiten_SOCAL_H_76_230427_014845.x_w000022_s315000001_e330000000",
+      "seed_t_start": 346,
+      "path": "atoms/template_021.npy"
+    },
+    {
+      "motif_id": 22,
+      "width": 13,
+      "n_freq": 1637,
+      "n_components": 5,
+      "n_placements": 18,
+      "seed_window_id": "spwhiten_SOCAL_H_76_230427_014845.x_w000025_s360000001_e375000000",
+      "seed_t_start": 96,
+      "path": "atoms/template_022.npy"
+    },
+    {
+      "motif_id": 26,
+      "width": 14,
+      "n_freq": 1637,
+      "n_components": 5,
+      "n_placements": 19,
+      "seed_window_id": "spwhiten_SOCAL_H_76_230427_014845.x_w000007_s090000001_e105000000",
+      "seed_t_start": 114,
+      "path": "atoms/template_026.npy"
+    },
+    {
+      "motif_id": 27,
+      "width": 10,
+      "n_freq": 1637,
+      "n_components": 5,
+      "n_placements": 1075,
+      "seed_window_id": "spwhiten_SOCAL_H_76_230427_014845.x_w000007_s090000001_e105000000",
+      "seed_t_start": 400,
+      "path": "atoms/template_027.npy"
+    },
+    {
+      "motif_id": 56,
+      "width": 10,
+      "n_freq": 1637,
+      "n_components": 5,
+      "n_placements": 19,
+      "seed_window_id": "spwhiten_SOCAL_H_76_230427_014845.x_w000018_s255000001_e270000000",
+      "seed_t_start": 253,
+      "path": "atoms/template_056.npy"
+    },
+    {
+      "motif_id": 72,
+      "width": 11,
+      "n_freq": 1637,
+      "n_components": 5,
+      "n_placements": 22,
+      "seed_window_id": "spwhiten_SOCAL_H_76_230427_014845.x_w000003_s030000001_e045000000",
+      "seed_t_start": 291,
+      "path": "atoms/template_072.npy"
+    }
+  ]
+}

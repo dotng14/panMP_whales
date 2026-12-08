@@ -1,0 +1,70 @@
+{
+  "train": "Lei3 GPL hi-rate (SOCAL_H_76_230427_014845.x)",
+  "gpl_dir": "/home/yfreund/whale_processing/result/LeiData/SOCAL_H_76_230427_014845.x.gpl/output",
+  "normalize_patches": true,
+  "knobs": {
+    "k": 1,
+    "eps": 0.01,
+    "w_min": 10,
+    "w_max": 40,
+    "m": 32,
+    "n_min": 10,
+    "refine_iters": 2,
+    "tau": 0.4,
+    "max_outer": 50,
+    "min_coverage": 0.95,
+    "n_components": 5,
+    "normalize_patches": true,
+    "seed": 0,
+    "n_windows": null,
+    "window_offset": 0
+  },
+  "hirate_coverage": 0.734975369458128,
+  "hirate_n_motifs": 11,
+  "hirate_n_placements": 1293,
+  "stop_reason": "no_survivors",
+  "passes": [
+    {
+      "outer": 1,
+      "n_sampled": 32,
+      "n_motifs": 9,
+      "n_placements": 1252,
+      "coverage": 0.7113300492610838
+    },
+    {
+      "outer": 2,
+      "n_sampled": 26,
+      "n_motifs": 1,
+      "n_placements": 19,
+      "coverage": 0.7217296113847838
+    },
+    {
+      "outer": 3,
+      "n_sampled": 18,
+      "n_motifs": 1,
+      "n_placements": 22,
+      "coverage": 0.734975369458128
+    },
+    {
+      "outer": 4,
+      "n_sampled": 15,
+      "n_motifs": 0,
+      "n_placements": 0
+    }
+  ],
+  "motif_ids": [
+    2,
+    3,
+    5,
+    9,
+    15,
+    21,
+    22,
+    26,
+    27,
+    56,
+    72
+  ],
+  "n_rows_10kHz": 736,
+  "adaptation": "truncate to 736 rows + QR reorthonormalize"
+}

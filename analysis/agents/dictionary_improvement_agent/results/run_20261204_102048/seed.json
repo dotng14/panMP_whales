@@ -1,0 +1,39 @@
+{
+  "model_type": "motif_dictionary",
+  "season": "2023",
+  "version": 1,
+  "path": "/tmp/dict_improv_sonnet_20261204_102048/motif_dictionary/2023/v0001/model",
+  "scorecard": {
+    "metrics": {
+      "coverage": 0.0,
+      "mean_unexplained": 1.0,
+      "median_runner_up_gap": 0.0,
+      "effective_atoms": 0.0,
+      "n_atoms": 2.0,
+      "min_window_coverage": 0.0,
+      "max_min_coverage_ratio": 1.0
+    },
+    "diagnostics": {
+      "source": "gpu_run_placement",
+      "n_placements": 0,
+      "per_span": [
+        {
+          "span_id": 0,
+          "n_placements": 0,
+          "coverage": 0.0,
+          "mean_unexplained": NaN,
+          "median_unexplained": NaN
+        }
+      ]
+    },
+    "eval_dataset_id": "153fe093fe07"
+  },
+  "manifest": {
+    "model_type": "motif_dictionary",
+    "season": "2023",
+    "version": 1,
+    "parent_version": null,
+    "created_at": "2026-12-04T15:20:50.118315+00:00",
+    "rationale": "seed"
+  }
+}

@@ -43,7 +43,6 @@ OUT_DIR = HERE / "results" / "unnorm_vs_norm_10x"
 N_ROWS = place.N_ROWS  # 736
 N_COMPONENTS = 5
 TAU = place.TAU  # 0.4
-EPS = place.EPS  # 0.01
 N_REFINE = 10
 SPAN_SEC = r23.SPAN_SEC
 N_WINDOWS = r23.N_WINDOWS
@@ -102,55 +101,19 @@ def train_wav3(normalize: bool):
     return ids, means, comps, meta
 
 
-def explain_gpu(window: np.ndarray, dictionary: place.Dictionary, normalize: bool) -> tuple[np.ndarray, np.ndarray]:
-    if not normalize:
-        return place.explain(window, dictionary)
-    spec = cp.asarray(window)
-    n_time = spec.shape[1]
-    transform = cp.fft.rfft(spec, n=place.NFFT, axis=1)
-    product = cp.matmul(dictionary.spectra, transform.T[:, :, None])[:, :, 0]
-    dots = cp.fft.irfft(product.T, n=place.NFFT, axis=1)[:, :n_time]
-    per = 1 + dictionary.n_components
-    dots = dots.reshape(len(dictionary.ids), per, n_time)
-    column = cp.concatenate([cp.zeros(1), cp.cumsum(cp.sum(spec * spec, axis=0))])
-    fraction = cp.full((len(dictionary.ids), n_time), -cp.inf)
-    explained = cp.zeros((len(dictionary.ids), n_time))
-    for index, width in enumerate(dictionary.widths):
-        n_valid = n_time - int(width) + 1
-        energy = column[int(width) : int(width) + n_valid] - column[:n_valid]
-        scale = 1.0 / cp.sqrt(cp.maximum(energy, 1e-300))
-        mean_dots = dots[index, 0, :n_valid] * scale
-        comp_dots = dots[index, 1:, :n_valid] * scale
-        centered = 1.0 + dictionary.mean_energy[index] - 2.0 * mean_dots
-        projected = cp.sum((comp_dots - dictionary.mean_coeff[index][:, None]) ** 2, axis=0)
-        residual = cp.maximum(centered - projected, 0.0)
-        gain = 1.0 - residual
-        explained[index, :n_valid] = gain
-        fraction[index, :n_valid] = cp.where(energy > 0.0, gain, -cp.inf)
-    return cp.asnumpy(fraction), cp.asnumpy(explained)
+def explain_gpu(window: np.ndarray, dictionary: place.Dictionary, normalize: bool = True) -> tuple[np.ndarray, np.ndarray]:
+    return place.explain(window, dictionary, normalize=normalize)
 
 
-def place_chunk_gpu(windows: list[np.ndarray], dictionary: place.Dictionary, normalize: bool):
-    candidates = []
-    for index, window in enumerate(windows):
-        fraction, explained = explain_gpu(window, dictionary, normalize)
-        for score, energy, motif, start in place.greedy(fraction, explained, dictionary.widths):
-            candidates.append((score, energy, index, motif, start))
-    candidates.sort(key=lambda row: -row[0])
-    kept = []
-    first_energy = None
-    for score, energy, index, motif, start in candidates:
-        if first_energy is None:
-            first_energy = energy
-        elif energy < EPS * first_energy:
-            break
-        unexplained = 1.0 - score
-        if unexplained <= TAU:
-            kept.append((index, int(dictionary.ids[motif]), int(start), float(unexplained)))
-    return kept
+def place_chunk_gpu(windows: list[np.ndarray], dictionary: place.Dictionary, normalize: bool = True):
+    return place.place_chunk(windows, dictionary, normalize=normalize)
 
 
-def run_placement(all_windows: list[list[np.ndarray]], gpu_dict: place.Dictionary, normalize: bool):
+def run_placement(
+    all_windows: list[list[np.ndarray]],
+    gpu_dict: place.Dictionary,
+    normalize: bool = True,
+):
     per_span = []
     all_placements = []  # (span_id, w_idx, m_idx, col, unexplained)
     total_cols = 0

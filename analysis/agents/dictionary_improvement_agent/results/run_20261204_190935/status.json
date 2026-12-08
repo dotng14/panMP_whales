@@ -1,0 +1,18 @@
+{
+  "store": "/tmp/dict_improv_haiku_20261204_190935",
+  "model": "motif_dictionary",
+  "year": 2023,
+  "versions": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "current": {
+    "model_type": "motif_dictionary",
+    "season": "2023",
+    "version": 4,
+    "path": "/tmp/dict_improv_haiku_20261204_190935/motif_dictionary/2023/v0004/model",
+    "updated_at": "2026-12-05T00:11:41.808260+00:00"
+  }
+}

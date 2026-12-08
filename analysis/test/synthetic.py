@@ -271,3 +271,98 @@ def planted_stack(
         data[w][:, c : c + width] += amplitudes[k] * motifs[k]
         copies.append((w, c, k))
     return PlantedStack({f"w{i}": d for i, d in enumerate(data)}, motifs, copies)
+
+
+@dataclass
+class VariantConcatStack:
+    """Concatenation of slight motif variants, tiled into fixed-width windows.
+
+    ``spectrogram`` is the full ``(F, T)`` concatenation (variants + gaps).
+    ``stack`` splits that strip into windows of ``window_cols`` columns for
+    dict-learning / agent ``build``. ``prototypes`` are the K clean base shapes;
+    each planted copy is a noisy / amplitude-scaled / time-jittered variant.
+    """
+
+    spectrogram: np.ndarray
+    stack: dict[str, np.ndarray]
+    prototypes: list[np.ndarray]
+    # (global_column, motif_type, variant_patch) for every planted copy.
+    copies: list[tuple[int, int, np.ndarray]]
+    k_types: int
+    width: int
+    gap: int
+    copies_per_type: int
+    seed: int
+
+
+def variant_concat_stack(
+    *,
+    k_types: int = 3,
+    copies_per_type: int = 10,
+    n_freq: int = 12,
+    width: int = 12,
+    gap: int = 6,
+    variant_noise: float = 0.08,
+    base_amplitude: float = 2.0,
+    amplitude_jitter: float = 0.2,
+    background: float = 0.01,
+    window_cols: int = 220,
+    seed: int = 0,
+) -> VariantConcatStack:
+    """Build a spectrogram by concatenating slight variants of ``k_types`` motifs.
+
+    Order of copies is shuffled. Between variants sit ``gap`` columns of weak
+    background noise. The strip is then tiled into ``window_cols``-wide windows
+    (zero-padded on the last tile if needed).
+
+    Defaults are sized so cold-start randomized ``build`` can recover every
+    prototype (see ``test_build_recovery``).
+    """
+    if k_types < 1:
+        raise ValueError("k_types must be >= 1")
+    if copies_per_type < 1:
+        raise ValueError("copies_per_type must be >= 1")
+    rng = np.random.default_rng(seed)
+    prototypes = motif_shapes(n_freq, width, k_types)
+    order = [t for _ in range(copies_per_type) for t in range(k_types)]
+    rng.shuffle(order)
+
+    pieces: list[np.ndarray] = []
+    copies: list[tuple[int, int, np.ndarray]] = []
+    col = 0
+    for t in order:
+        base = prototypes[t]
+        amp = float(base_amplitude) + float(amplitude_jitter) * float(rng.standard_normal())
+        variant = amp * base + float(variant_noise) * rng.standard_normal(base.shape)
+        shift = int(rng.integers(-1, 2))
+        if shift:
+            variant = np.roll(variant, shift, axis=1)
+        pieces.append(variant.astype(np.float64))
+        copies.append((col, int(t), variant.astype(np.float64).copy()))
+        col += width
+        if gap > 0:
+            pieces.append(float(background) * rng.standard_normal((n_freq, gap)))
+            col += gap
+
+    spectrogram = np.concatenate(pieces, axis=1)
+    stack: dict[str, np.ndarray] = {}
+    for i, start in enumerate(range(0, spectrogram.shape[1], window_cols)):
+        chunk = spectrogram[:, start : start + window_cols]
+        if chunk.shape[1] < width + 2:
+            break
+        if chunk.shape[1] < window_cols:
+            pad = np.zeros((n_freq, window_cols - chunk.shape[1]), dtype=np.float64)
+            chunk = np.concatenate([chunk, pad], axis=1)
+        stack[f"w{i}"] = chunk
+
+    return VariantConcatStack(
+        spectrogram=spectrogram,
+        stack=stack,
+        prototypes=prototypes,
+        copies=copies,
+        k_types=k_types,
+        width=width,
+        gap=gap,
+        copies_per_type=copies_per_type,
+        seed=seed,
+    )

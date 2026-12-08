@@ -1,0 +1,74 @@
+{
+  "seeded_from": "analysis/dict_HMM/improve_scan_dictionary/results/unnorm_vs_norm_10x/norm_expanded_20/atoms_final",
+  "nested_atoms": false,
+  "last_eliminate": {
+    "motif_id": 11
+  },
+  "last_merge": {
+    "motif_ids": [
+      103,
+      121
+    ],
+    "keep_id": 121,
+    "drop_ids": [
+      103
+    ],
+    "n_patches": 95,
+    "placement_counts": {
+      "103": 39,
+      "121": 56
+    },
+    "rebuild_source": "gpu_placements"
+  },
+  "last_refine_iters": 3,
+  "last_expand": {
+    "n_new": 2,
+    "start_id": 121
+  },
+  "last_split": {
+    "parent": 8,
+    "child": 125
+  },
+  "last_prune": {
+    "min_placements": 10,
+    "dropped": [
+      1,
+      3
+    ]
+  },
+  "gpu_refine": true,
+  "last_refine_min_placements": 10,
+  "last_refine_dropped": [
+    2
+  ],
+  "last_refine_n_atoms": 4,
+  "last_merge_dict": {
+    "path_a": "/tmp/dict_improv_haiku_20261206_131542/motif_dictionary/2023/v0261/model",
+    "path_b": "/tmp/dict_improv_haiku_20261206_131542/work/dictionary_improvement/2023/candidate",
+    "n_atoms_a": 4,
+    "n_atoms_b": 3,
+    "n_atoms": 7,
+    "remapped_b": []
+  },
+  "last_build": {
+    "n_atoms": 14,
+    "n_components": 5,
+    "normalized": true,
+    "motif_ids": [
+      0,
+      8,
+      105,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130
+    ]
+  }
+}

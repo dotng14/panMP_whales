@@ -1,116 +1,99 @@
 # Generic SModel Agent Architecture
 
-## Architecture Overview
+## Loop
 
-A single generic agent package (`analysis/agents/`) drives iterative improvement of any statistical model (`SModel`), starting with the normalized motif dictionary and extending to theme HMMs and future phrase models. Every mutation runs in a **staging copy**. The **Scorer** evaluates before vs. after on fixed held-out data and either **exports** the new version globally (updating a versioned registry pointer) or **rolls back** and sends structured failure diagnostics back to the LLM.
+The **LLM** chooses any **SModel** from the **repository** and how the **data selector** builds train/test splits. **Tools** take that starting SModel plus training data and produce a **new SModel**. The new model is **always scored** on held-out **test** data; the full `ScoreCard` feedback is returned to the LLM, and the new model is **always stored** in the repository as a new immutable version. The LLM may later **delete** versions it no longer needs. There is no accept/reject gate — lineage is free: any past version can be the next starting point.
 
 ```mermaid
 flowchart TB
-  registry["Global SModel Registry (season + element pointer)"]
-  workspace["Isolated Staging Copy (SModel candidate)"]
-  llm["LLM Adapter (Anthropic / OpenAI)"]
-  tools["Tool Registry (typed JSON-schema tools)"]
-  scorer["Scorer + Pareto Acceptance Gate"]
-  audit["Audit Log (runs.jsonl)"]
+  llm["LLM"]
+  repo["SModel repository"]
+  dataSel["Data selector<br/>year, n_train, n_test, energy_thr"]
+  train["Train data"]
+  test["Test data"]
+  tools["Tools"]
+  candidate["New SModel"]
+  scorer["Score on test data"]
 
-  registry -->|"checkout latest"| workspace
-  llm -->|"tool_call(name, args)"| tools
-  tools -->|"mutate candidate"| workspace
-  workspace -->|"evaluate candidate"| scorer
-  registry -->|"baseline ScoreCard"| scorer
-  scorer -->|"ACCEPTED: export + bump version"| registry
-  scorer -->|"REJECTED: delta + regression reasons"| llm
-  scorer -->|"record step"| audit
+  llm -->|"select any SModel / delete"| repo
+  llm -->|"set year / n_train / n_test / energy_thr"| dataSel
+  dataSel --> train
+  dataSel --> test
+  repo -->|"chosen SModel"| tools
+  train --> tools
+  tools -->|"mutate"| candidate
+  candidate --> scorer
+  test --> scorer
+  scorer -->|"always store + ScoreCard feedback"| repo
+  scorer -->|"ScoreCard feedback"| llm
 ```
 
-## Core Abstractions (`analysis/agents/core/`)
+1. **LLM configures the data selector** (`year`, `n_train`, `n_test`, `energy_threshold`, optional seed) → fixed **train** and **test** hour sets for this proposal (or for the run).
+2. **LLM selects any SModel** from the repository (or a seed / empty model) — not restricted to `current` or to a single linear progression.
+3. **Tools** operate on that chosen SModel using **training** data and produce a **new SModel**.
+4. **Score** the new SModel on **test** data → a `ScoreCard` of metrics (plus optional deltas / constraint warnings vs. the parent version).
+5. **Always store** the new SModel in the repository as a new immutable version (with parent lineage) and return the full ScoreCard feedback to the LLM.
+6. Optionally, the LLM **deletes** repository versions that are no longer useful.
 
-- **`SModel` protocol** ([analysis/agents/core/smodel.py](analysis/agents/core/smodel.py)):
-  - `model_type: str` (e.g., `"motif_dictionary"`, `"theme_hmm"`), `season: str`, `version: int`, `path: Path`.
-  - `clone_to(staging_dir: Path) -> SModel`: create an isolated mutable copy for one proposal cycle.
-  - `describe() -> dict`: compact JSON summary of current state (e.g., motif count, per-atom counts, runner-up gaps, HMM theme count) injected into the LLM prompt.
-  - `validate() -> list[str]`: cheap structural checks (file integrity, shapes, normalization invariants) before expensive scoring.
+Rejected candidates and Pareto gates are gone: every scored candidate that validates is kept until the LLM deletes it.
 
-- **`Tool` and `ToolRegistry`** ([analysis/agents/core/tools.py](analysis/agents/core/tools.py)):
-  - Each tool declares `name`, `description`, `input_schema` (JSON Schema), and `run(model: SModel, args: dict) -> ToolResult`.
-  - Tools operate **only on the staging `SModel`** and return a structured `ToolResult(ok, summary, artifacts, mutated: bool)`.
-  - Read-only inspection tools (`inspect_model`, `inspect_diagnostics`) have `mutated=False` and do not trigger a full scoring/export cycle.
-  - Mutation tools (`mutated=True`) mark the staging copy dirty; the LLM can chain one or more mutations and call `submit_for_scoring` (or auto-score after each mutation).
+## Core pieces
 
-- **`ScoreCard`, `MetricSpec`, and `Scorer`** ([analysis/agents/core/scorer.py](analysis/agents/core/scorer.py)):
-  - `MetricSpec(name: str, direction: Literal["higher", "lower"], epsilon: float, hard_floor: float | None = None)`: defines what counts as improvement vs. regression for each criterion.
-  - `ScoreCard(metrics: dict[str, float], diagnostics: dict[str, Any], eval_dataset_id: str)`: standardized JSON output matching item 1 of [plans/master_plan.md](plans/master_plan.md).
-  - **Pareto-with-tolerance acceptance rule** (`compare_scorecards(before, after, specs) -> Decision`):
-    - **Hard floors:** reject immediately if any metric violates its `hard_floor`.
-    - **No regression:** every metric must satisfy `delta >= -epsilon` (for `"higher"`) or `delta <= +epsilon` (for `"lower"`).
-    - **Strict improvement:** at least one metric must improve by strictly more than `epsilon`.
-    - **Structured feedback on rejection:** returns `Decision(accepted=False, regressed_metrics=[...], improved_metrics=[...], unchanged_metrics=[...], problem_summary="...")` so the LLM knows exactly which criteria failed, by how much, and relevant per-atom/per-span diagnostics.
+- **LLM**: chooses which repository SModel to start from and the data-selector settings; chooses which tool + args to run; may delete versions.
+- **Data selector**: builds train vs. test hour sets. Inputs:
+  - `year` — mating-season year label (e.g. `2023`)
+  - `n_train` — number of hours in the training set
+  - `n_test` — number of hours in the test set
+  - `energy_threshold` — default **0.15**; keep only hours whose **average** whitened 50–500 Hz energy fraction exceeds this
+  - optional `seed` for deterministic sampling
 
-- **Global `ModelRegistry` (Export & Rollback)** ([analysis/agents/core/registry.py](analysis/agents/core/registry.py)):
-  - Stores immutable snapshots under `<store_root>/<model_type>/<season>/v0001/`, `v0002/`, ... with `scorecard.json` and `manifest.json`.
-  - Maintains an atomic `current.json` pointer (write-temp + `os.replace`) so downstream consumers (scans, HMM trainers, viewer) always read a consistent global `SModel`.
-  - Optional hook to register accepted dictionaries into [database/catalog.py](database/catalog.py).
+  **Eligible window:** from **October of the previous year** through **the end of May of `year`** (e.g. for `year=2023`: 2022-10-01 … 2023-05-31).
 
-- **`LLMAdapter` and `AgentLoop`** ([analysis/agents/core/llm.py](analysis/agents/core/llm.py), [analysis/agents/core/loop.py](analysis/agents/core/loop.py)):
-  - Thin provider-agnostic interface (`complete_with_tools(messages, tools) -> LLMResponse`) with two adapters: Anthropic (`anthropic`) and OpenAI (`openai`), selected by config/env var (`AGENT_PROVIDER`, `AGENT_MODEL`).
-  - `AgentLoop.run(max_steps, max_consecutive_rejections)`:
-    1. Load baseline `SModel` and baseline `ScoreCard` from `ModelRegistry`.
-    2. Clone `SModel` into a fresh staging directory.
-    3. Send system prompt + `model.describe()` + baseline `ScoreCard` + available tools to the LLM.
-    4. Execute requested tool calls. When the LLM calls `evaluate_and_submit` (or after a mutating tool in single-step mode):
-       - Run `model.validate()`, then `scorer.score(candidate)`.
-       - Run `compare_scorecards(baseline, candidate_score, specs)`.
-       - **If accepted:** `registry.export(candidate, candidate_score, rationale)`, update baseline, start a fresh staging clone, and notify the LLM of the new baseline.
-       - **If rejected:** discard staging mutations (reset staging from baseline), append `Decision` + diagnostics to the conversation so the LLM can adjust its strategy, and log to `runs.jsonl`.
-    5. Stop when `max_steps` is reached, `max_consecutive_rejections` triggers, or the LLM calls `finish(summary)`.
+  **Energy gate:** among hours in that window, restrict to those with mean energy fraction > `energy_threshold` (same 0.15 hybrid gate used in the 20-year Site H scan). Then sample `n_train + n_test` eligible hours and split into disjoint train / test. Train feeds tools; test feeds the scorer only.
 
-## Concrete SModel Adapters
+- **`SModel`**: one versioned model (e.g. motif dictionary, theme HMM) with `describe()`, `validate()`, and a path on disk.
+- **Tools**: typed operations that take a chosen SModel + args, run on **training** data, and return a **new** SModel (plus a short summary).
+- **Scorer**: evaluates an SModel on fixed **test** data and returns a `ScoreCard`. Metric specs (direction, epsilon, hard floors/ceilings) are **guidance for the LLM** and appear as informational deltas / constraint warnings — they do **not** gate storage.
+- **Repository**: immutable versions (`v0001`, `v0002`, …) plus a `current` pointer (updated on each store). Every successful `score_and_store` appends a version with parent lineage. `delete_smodel` removes a version; if it was `current`, the pointer moves to the latest remaining version. The LLM may pick **any** remaining version as the next starting SModel.
 
-### 1. Motif Dictionary Adapter (First Implementation)
+## First adapters
 
-Location: `analysis/agents/models/motif_dictionary.py`
+### Motif dictionary
 
-- **Wraps existing code:**
-  - Normalized learner in [analysis/dictionary_learning_limited_overlap/learn.py](analysis/dictionary_learning_limited_overlap/learn.py)
-  - GPU placement and refinement in [analysis/dict_HMM/improve_scan_dictionary/refine_unnorm_vs_norm_10x.py](analysis/dict_HMM/improve_scan_dictionary/refine_unnorm_vs_norm_10x.py)
-  - Uncovered-segment expansion in [analysis/dict_HMM/improve_scan_dictionary/expand_norm_20x.py](analysis/dict_HMM/improve_scan_dictionary/expand_norm_20x.py)
-  - Splitting and mutual runner-up gap logic from `split_M008` and `NORM29_RUNNER_UP_GAPS.md`
-- **Tools exposed to the LLM:**
-  - `inspect_motifs`: per-motif placements, coverage, mean unexplained, runner-up gap, top runner-up, and uncovered-window energy stats.
-  - `refine_dictionary(n_iters: int)`: run `n_iters` of normalized GPU refinement.
-  - `split_motif(motif_id: int, n_trials: int = 20)`: best-of-N random median split in span(PC2–PC5) + rebuild.
-  - `merge_motifs(keep_id: int, drop_id: int)`: merge a close/mutual runner-up pair + refine.
-  - `expand_from_uncovered(n_new: int, n_trials: int = 20)`: add new normalized motifs from uncovered segments.
-  - `prune_small_motifs(min_placements: int)`: drop low-count motifs.
-- **Scorer metrics (Pareto-with-tolerance):**
-  - `coverage` (`higher`, `epsilon=0.003`, `hard_floor=0.50`)
-  - `mean_unexplained` (`lower`, `epsilon=0.002`)
-  - `median_runner_up_gap` (`higher`, `epsilon=0.005`)
-  - `effective_atoms` (`higher`, `epsilon=0.25`): prevents degenerate single-atom takeover
-  - `min_window_coverage` (`higher`, `epsilon=0.01`): guards against high-energy / low-motif blind spots
+Wraps normalized limited-overlap learning / refine / expand / split / merge code under `analysis/dictionary_learning_limited_overlap/` and `analysis/dict_HMM/improve_scan_dictionary/`.
 
-### 2. Theme HMM Adapter (Second Implementation / Interface Verification)
+**Tools (on train, from chosen → new):** `inspect_motifs`, `refine_dictionary`, `split_motif`, `merge_motifs`, `expand_from_uncovered`, `prune_small_motifs`.
 
-Location: `analysis/agents/models/theme_hmm.py`
+**Test metrics (guidance):** `coverage` (↑), `mean_unexplained` (↓), `median_runner_up_gap` (↑), `effective_atoms` (↓), `n_atoms` (↓), `min_window_coverage` (↑), `max_min_coverage_ratio` (↓).
 
-- **Wraps existing code:** [analysis/HMM/run_train.py](analysis/HMM/run_train.py), [analysis/HMM/hmm.py](analysis/HMM/hmm.py), and [analysis/HMM/write_report.py](analysis/HMM/write_report.py).
-- **Tools:** `fit_hmm(n_themes, params)`, `adjust_transitions(...)`, `inspect_decode(...)`.
-- **Scorer metrics:** `median_fit` (`higher`), `median_stability` (`higher`), `median_gap` (`higher`), `boundary_drop` (`higher`), matching [plans/master_plan.md](plans/master_plan.md).
+### Theme HMM (second)
 
-## CLI Entry Point & Testing
+Wraps `analysis/HMM/`. Tools: `fit_hmm`, `adjust_transitions`, `inspect_decode`. Metrics: fit / stability / gap / boundary_drop as in [master_plan.md](master_plan.md).
 
-- **CLI:** `python -m analysis.agents run --model motif_dictionary --season 2023 --provider anthropic --max-steps 10` ([analysis/agents/__main__.py](analysis/agents/__main__.py)), plus `score` and `status` subcommands for manual/reproducible checks.
-- **Dependencies:** add an optional `[project.optional-dependencies] agent = ["anthropic", "openai"]` group in [pyproject.toml](pyproject.toml) so core analysis stays lightweight.
-- **Unit & mock-LLM tests** (`analysis/test/unit/agents/`):
-  - Deterministic tests for `compare_scorecards` (accept, single-metric regression reject, within-epsilon noise pass, hard-floor reject).
-  - Atomic `ModelRegistry` export and rollback tests.
-  - End-to-end `AgentLoop` test with a scripted `MockLLMAdapter` verifying accept -> global export and reject -> rollback + error feedback loop without network or GPU.
+## CLI & tests (sketch)
 
-## Implementation To-Dos
+- `python -m analysis.agents run --model motif_dictionary --year 2023 --n-train 10 --n-test 10 --energy-threshold 0.15 --max-steps 10`
+- Mock LLM end-to-end: mutate → `score_and_store` → repo gains a version; `delete_smodel` removes one; `select_smodel` can start from any remaining version.
+- Unit tests for data selector (season window Oct→May, energy gate, train/test split), scorecard diff feedback, repository versioning + delete.
 
-- `core-abstractions`: Create core agent abstractions (SModel, Tool, ToolRegistry, ScoreCard, Pareto Scorer, ModelRegistry) under `analysis/agents/core/`.
-- `llm-and-loop`: Implement pluggable LLMAdapter (Anthropic, OpenAI, and MockLLMAdapter for tests) and AgentLoop with staging/export/rollback + `runs.jsonl` logging.
-- `motif-dict-adapter`: Extract shared GPU normalized dictionary operations into reusable functions and build MotifDictionaryAdapter (tools + held-out Pareto scorer).
-- `cli-and-deps`: Add CLI entry point (`python -m analysis.agents`) and optional agent dependency group in `pyproject.toml`.
-- `tests-and-smoke`: Add unit tests for Pareto scorer, atomic export/rollback, and end-to-end MockLLMAdapter loop, then run a live smoke run on 2023 spans.
-- `hmm-adapter-skeleton`: Build ThemeHMMAdapter skeleton against `analysis/HMM/` to validate that the generic SModel interface generalizes cleanly beyond dictionaries.
+## Implementation status
+
+Implemented under `analysis/agents/`:
+
+- Core: data selector, `SModel`, tools registry, `ScoreCard`, repository (store + delete), LLM loop.
+- LLM loop: Anthropic / OpenAI / Mock; control tools `configure_data`, `select_smodel`, `list_smodels`, `score_and_store`, `delete_smodel`, `finish`.
+- Motif dictionary adapter + tools + scorer (GPU live score when available; CPU/metrics fallback otherwise).
+- Theme HMM adapter skeleton.
+- CLI: `python -m analysis.agents {seed,status,score,run}` and optional `[project.optional-dependencies] agent`.
+- Unit tests in `analysis/test/unit/agents/`.
+
+**Data selector:** aligned to `year` / `n_train` / `n_test` / `energy_threshold=0.15`, Oct(prev)–May(year) window, and mean-energy gate when `energy_segments.csv` (or `--energy-csv`) has data. Legacy `sample_size` still works. Year-scoped dictionary loop: `python -m analysis.agents.dictionary_improvement_agent`.
+
+To run with Anthropic:
+
+```bash
+pip install -e '.[agent]'
+python -m analysis.agents seed --model motif_dictionary --season 2023
+# optional: --source /path/to/existing/dictionary
+python -m analysis.agents run --model motif_dictionary --year 2023 --n-train 10 --n-test 10 --energy-threshold 0.15 --provider anthropic --max-steps 10
+```

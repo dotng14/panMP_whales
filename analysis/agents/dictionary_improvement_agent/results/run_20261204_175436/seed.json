@@ -1,0 +1,80 @@
+{
+  "model_type": "motif_dictionary",
+  "season": "2023",
+  "version": 1,
+  "path": "/tmp/dict_improv_haiku_20261204_175436/motif_dictionary/2023/v0001/model",
+  "scorecard": {
+    "metrics": {
+      "coverage": 0.3437328954570334,
+      "mean_unexplained": 0.25493275143531663,
+      "median_runner_up_gap": 0.5008960408613002,
+      "effective_atoms": 3.0,
+      "n_atoms": 3.0,
+      "min_window_coverage": 0.3437328954570334,
+      "max_min_coverage_ratio": 1.9861111111111112
+    },
+    "diagnostics": {
+      "source": "gpu_run_placement",
+      "gap_definition": "explained_winner - explained_runner_up (near placement col)",
+      "median_runner_up_gap_aggregation": "min_of_per_atom_median_gap",
+      "n_placements": 248,
+      "per_span": [
+        {
+          "span_id": 0,
+          "n_placements": 248,
+          "coverage": 0.3437328954570334,
+          "mean_unexplained": 0.25493275143531663,
+          "median_unexplained": 0.24124863242704592
+        }
+      ],
+      "per_motif": [
+        {
+          "motif_id": 0,
+          "width": 33,
+          "n_placements": 72,
+          "covered_cols": 2376,
+          "coverage_frac": 0.10837438423645321,
+          "mean_unexplained": 0.2333074917908649,
+          "mean_gap": 0.4715137704311158,
+          "median_gap": 0.5008960408613002,
+          "top_runner_up": 2,
+          "top_runner_up_frac": 1.0
+        },
+        {
+          "motif_id": 1,
+          "width": 24,
+          "n_placements": 72,
+          "covered_cols": 1728,
+          "coverage_frac": 0.07881773399014778,
+          "mean_unexplained": 0.19461316845809215,
+          "mean_gap": 0.6830103030416156,
+          "median_gap": 0.7752412141791376,
+          "top_runner_up": 2,
+          "top_runner_up_frac": 1.0
+        },
+        {
+          "motif_id": 2,
+          "width": 33,
+          "n_placements": 104,
+          "covered_cols": 3432,
+          "coverage_frac": 0.15654077723043242,
+          "mean_unexplained": 0.3116637963272463,
+          "mean_gap": 0.9336348745978029,
+          "median_gap": 0.9448441046505407,
+          "top_runner_up": 1,
+          "top_runner_up_frac": 0.9038461538461539
+        }
+      ],
+      "runner_shift": 3
+    },
+    "eval_dataset_id": "eb9727ed53de"
+  },
+  "manifest": {
+    "model_type": "motif_dictionary",
+    "season": "2023",
+    "version": 1,
+    "parent_version": null,
+    "created_at": "2026-12-04T22:54:38.069027+00:00",
+    "rationale": "seed"
+  }
+}

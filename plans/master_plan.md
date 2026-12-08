@@ -40,9 +40,22 @@ flowchart TD
 
 Reference annotations on a real song:
 
-![Phrases](analysis/dict_HMM/find_songs/three_songs/Phrases2.jpg)
+![Phrases](../analysis/dict_HMM/find_songs/three_songs/Phrases2.jpg)
 
-![Motifs](analysis/dict_HMM/find_songs/three_songs/Motifs.jpg)
+![Motifs](../analysis/dict_HMM/find_songs/three_songs/Motifs.jpg)
+
+## Work Plan
+
+We currently have  
+* an energy based detector, 
+* a dictionary of motifs 
+* HMM that models theemes and songs
+
+We trained the model on data from 2023 and applied it to all of the years
+
+------------------
+* Train a dictionary and an HMM for each season (year)
+* Im
 
 ## Elements
 

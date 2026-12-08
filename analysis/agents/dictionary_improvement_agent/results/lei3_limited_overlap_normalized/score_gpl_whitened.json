@@ -1,0 +1,58 @@
+{
+  "lei3": {
+    "gpl_dir": "/home/yfreund/whale_processing/result/LeiData/SOCAL_H_76_230427_014845.x.gpl/output",
+    "n_windows": 30,
+    "n_placements_before_tau": 1405,
+    "n_placements": 1295,
+    "coverage": 0.7374931581828134,
+    "n_bins_covered": 13474,
+    "n_bins_total": 18270,
+    "normalize_patches": true,
+    "tau": 0.4,
+    "k": 1,
+    "eps": 0.01,
+    "per_motif_placements": {
+      "2": 16,
+      "3": 41,
+      "5": 20,
+      "9": 27,
+      "15": 27,
+      "21": 34,
+      "22": 22,
+      "26": 15,
+      "27": 1056,
+      "56": 14,
+      "72": 23
+    },
+    "mean_unexplained": 0.23251365488544287,
+    "median_unexplained": 0.21926648309876062
+  },
+  "lei2": {
+    "gpl_dir": "/home/yfreund/whale_processing/result/LeiData/SOCAL_H_76_230427_011115.x.gpl/output",
+    "n_windows": 30,
+    "n_placements_before_tau": 1426,
+    "n_placements": 995,
+    "coverage": 0.5665024630541872,
+    "n_bins_covered": 10350,
+    "n_bins_total": 18270,
+    "normalize_patches": true,
+    "tau": 0.4,
+    "k": 1,
+    "eps": 0.01,
+    "per_motif_placements": {
+      "2": 17,
+      "3": 50,
+      "5": 33,
+      "9": 21,
+      "15": 9,
+      "21": 24,
+      "22": 7,
+      "26": 8,
+      "27": 768,
+      "56": 31,
+      "72": 27
+    },
+    "mean_unexplained": 0.26805756439112227,
+    "median_unexplained": 0.2546445694985171
+  }
+}

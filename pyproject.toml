@@ -32,6 +32,10 @@ test = [
     "pytest-cov>=5",
     "httpx2>=2",          # starlette.testclient, for the API tests
 ]
+agent = [
+    "anthropic>=0.40",
+    "openai>=1.40",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["analysis", "database"]

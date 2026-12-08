@@ -8,18 +8,18 @@ The main corpus is Site H `df20` on `/mnt/sda/SiteH` (or `/mnt/sdb/SiteH`), inde
 
 ## Table of Contents
 
-1. [Pairs — `analysis.matrix_profile pan`](#1-pairs--analysis-matrix-profile-pan)
-2. [GPL — `analysis.GPL_Python.process_v4`](#2-gpl--analysis-gpl-python-process-v4)
-3. [Dictionary — `analysis.dict_learning` & `analysis.dictionary_learning_limited_overlap`](#3-dictionary--analysis-dict-learning--analysis-dictionary-learning-limited-overlap)
-   - [3.1 `randomized-build`](#31-randomized-build)
-   - [3.2 `pan-build`](#32-pan-build)
-   - [3.3 `matching-pursuit`](#33-matching-pursuit)
-   - [3.4 `split`](#34-split)
-   - [3.5 `analysis.dictionary_learning_limited_overlap`](#35-analysis-dictionary-learning-limited-overlap)
-4. [HMM — `analysis.HMM.run_train`, `refresh_metrics()`, `write_report`](#4-hmm--analysis-hmm-run-train-refresh-metrics-write-report)
-5. [Site H Energy — `energy_filter`, `minute_energy`, `minute_acf`, `hires_energy_ratio.py`](#5-site-h-energy--energy-filter-minute-energy-minute-acf-hires-energy-ratio-py)
-6. [Site H Songs — `song_detector` & `hybrid_run.py`](#6-site-h-songs--song-detector--hybrid-run-py)
-7. [Periodicity — `repeating_peaks` & Minute ACF CSVs](#7-periodicity--repeating-peaks--minute-acf-csvs)
+1. [Pairs —](#1-pairs--analysis-matrix-profile-pan) `analysis.matrix_profile pan`
+2. [GPL —](#2-gpl--analysis-gpl-python-process-v4) `analysis.GPL_Python.process_v4`
+3. [Dictionary —](#3-dictionary--analysis-dict-learning--analysis-dictionary-learning-limited-overlap) `analysis.dict_learning` [&](#3-dictionary--analysis-dict-learning--analysis-dictionary-learning-limited-overlap) `analysis.dictionary_learning_limited_overlap`
+   - [3.1](#31-randomized-build) `randomized-build`
+   - [3.2](#32-pan-build) `pan-build`
+   - [3.3](#33-matching-pursuit) `matching-pursuit`
+   - [3.4](#34-split) `split`
+   - [3.5](#35-analysis-dictionary-learning-limited-overlap) `analysis.dictionary_learning_limited_overlap`
+4. [HMM —](#4-hmm--analysis-hmm-run-train-refresh-metrics-write-report) `analysis.HMM.run_train`[,](#4-hmm--analysis-hmm-run-train-refresh-metrics-write-report) `refresh_metrics()`[,](#4-hmm--analysis-hmm-run-train-refresh-metrics-write-report) `write_report`
+5. [Site H Energy —](#5-site-h-energy--energy-filter-minute-energy-minute-acf-hires-energy-ratio-py) `energy_filter`[,](#5-site-h-energy--energy-filter-minute-energy-minute-acf-hires-energy-ratio-py) `minute_energy`[,](#5-site-h-energy--energy-filter-minute-energy-minute-acf-hires-energy-ratio-py) `minute_acf`[,](#5-site-h-energy--energy-filter-minute-energy-minute-acf-hires-energy-ratio-py) `hires_energy_ratio.py`
+6. [Site H Songs —](#6-site-h-songs--song-detector--hybrid-run-py) `song_detector` [&](#6-site-h-songs--song-detector--hybrid-run-py) `hybrid_run.py`
+7. [Periodicity —](#7-periodicity--repeating-peaks--minute-acf-csvs) `repeating_peaks` [& Minute ACF CSVs](#7-periodicity--repeating-peaks--minute-acf-csvs)
 
 ---
 

@@ -1,0 +1,49 @@
+Starting dictionary_improvement_agent year=2023 n_train=1 n_test=1 energy_threshold=0.15 provider=anthropic max_steps=1000 force_max_steps=True
+store=/tmp/dict_improv_haiku_20261206_131542
+audit=/tmp/dict_improv_haiku_20261206_131542/runs/dictionary_improvement/2023/runs.jsonl
+system_prompt=/home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/prompt.py chars=6088
+system_prompt_has_new_build=False
+Traceback (most recent call last):
+  File "/home/yfreund/projects/panMP_whales/analysis/agents/core/llm.py", line 120, in complete_with_tools
+    with urllib.request.urlopen(req, timeout=180) as resp:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/urllib/request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/urllib/request.py", line 495, in open
+    response = meth(req, response)
+  File "/opt/conda/lib/python3.13/urllib/request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/opt/conda/lib/python3.13/urllib/request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/conda/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/opt/conda/lib/python3.13/urllib/request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 400: Bad Request
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/__main__.py", line 258, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/__main__.py", line 254, in main
+    return int(args.func(args))
+               ~~~~~~~~~^^^^^^
+  File "/home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/__main__.py", line 184, in cmd_run
+    result = loop.run(max_steps=args.max_steps)
+  File "/home/yfreund/projects/panMP_whales/analysis/agents/core/loop.py", line 898, in run
+    response = self.llm.complete_with_tools(
+        messages,
+        self._tool_schemas(),
+        system=self.system_prompt,
+    )
+  File "/home/yfreund/projects/panMP_whales/analysis/agents/core/llm.py", line 124, in complete_with_tools
+    raise RuntimeError(f"Anthropic HTTP {exc.code}: {detail[:1000]}") from exc
+RuntimeError: Anthropic HTTP 400: {"type":"error","error":{"type":"invalid_request_error","message":"You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC."},"request_id":"req_011ChmWyVMjbv7uiLji3YHrK"}
+EXIT:0

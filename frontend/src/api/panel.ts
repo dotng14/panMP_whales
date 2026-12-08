@@ -39,11 +39,7 @@ function readArray(
 /**
  * Fetch and decode the binary panel for a job over HTTP.
  *
- * For hybrid jobs this is a slim coarse overview (always painted so scroll
- * never blanks); full-res detail comes from `/spectrogram-slice` tiles.
- * See `frontend/spectrogram-loading.md`.
- *
- * panel.bin layout (v2+):
+ * panel.bin layout (v2):
  *   [4 bytes uint32 LE: JSON header byte length]
  *   [N bytes: JSON header, UTF-8]
  *   [0–3 bytes: zero padding — blob offset is 4-byte aligned]

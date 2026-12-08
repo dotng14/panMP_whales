@@ -1,0 +1,130 @@
+{
+  "runner_shift": 3,
+  "definition": "explained_fraction_winner - max nearby explained_fraction of other atoms",
+  "lei2_median_gap_all": 0.051931447457449376,
+  "lei3_median_gap_all": 0.04945606628231758,
+  "lei2_per_motif": [
+    {
+      "motif_id": 2,
+      "width": 40,
+      "n_placements": 10,
+      "median_gap": 0.2561149672176312
+    },
+    {
+      "motif_id": 4,
+      "width": 22,
+      "n_placements": 238,
+      "median_gap": 0.04920790949282683
+    },
+    {
+      "motif_id": 6,
+      "width": 36,
+      "n_placements": 8,
+      "median_gap": 0.017745273484858437
+    },
+    {
+      "motif_id": 7,
+      "width": 23,
+      "n_placements": 20,
+      "median_gap": 0.186019370369371
+    },
+    {
+      "motif_id": 10,
+      "width": 31,
+      "n_placements": 2,
+      "median_gap": 0.5591684179367428
+    },
+    {
+      "motif_id": 13,
+      "width": 29,
+      "n_placements": 1,
+      "median_gap": 0.10844297248842572
+    },
+    {
+      "motif_id": 14,
+      "width": 40,
+      "n_placements": 0,
+      "median_gap": null
+    },
+    {
+      "motif_id": 22,
+      "width": 27,
+      "n_placements": 0,
+      "median_gap": null
+    },
+    {
+      "motif_id": 30,
+      "width": 40,
+      "n_placements": 5,
+      "median_gap": 0.007900109243537345
+    },
+    {
+      "motif_id": 33,
+      "width": 37,
+      "n_placements": 0,
+      "median_gap": null
+    }
+  ],
+  "lei3_per_motif": [
+    {
+      "motif_id": 2,
+      "width": 40,
+      "n_placements": 14,
+      "median_gap": 0.4867415493823334
+    },
+    {
+      "motif_id": 4,
+      "width": 22,
+      "n_placements": 277,
+      "median_gap": 0.045695394921584254
+    },
+    {
+      "motif_id": 6,
+      "width": 36,
+      "n_placements": 31,
+      "median_gap": 0.022050788417874223
+    },
+    {
+      "motif_id": 7,
+      "width": 23,
+      "n_placements": 34,
+      "median_gap": 0.218751262019724
+    },
+    {
+      "motif_id": 10,
+      "width": 31,
+      "n_placements": 11,
+      "median_gap": 0.2655330721029501
+    },
+    {
+      "motif_id": 13,
+      "width": 29,
+      "n_placements": 14,
+      "median_gap": 0.38340414906181464
+    },
+    {
+      "motif_id": 14,
+      "width": 40,
+      "n_placements": 14,
+      "median_gap": 0.1497012347043114
+    },
+    {
+      "motif_id": 22,
+      "width": 27,
+      "n_placements": 17,
+      "median_gap": 0.20429865384412838
+    },
+    {
+      "motif_id": 30,
+      "width": 40,
+      "n_placements": 54,
+      "median_gap": 0.009861313316468945
+    },
+    {
+      "motif_id": 33,
+      "width": 37,
+      "n_placements": 9,
+      "median_gap": 0.17819591896755127
+    }
+  ]
+}

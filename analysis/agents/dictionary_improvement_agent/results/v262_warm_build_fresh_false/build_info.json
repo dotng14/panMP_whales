@@ -1,0 +1,31 @@
+{
+  "n_new_requested": 5,
+  "n_new_added": 10,
+  "n_initial": 4,
+  "m_per_outer": 20,
+  "max_outer": 2,
+  "stop_reason": "n_new",
+  "n_outer_completed": 2,
+  "n_matchings": 2394,
+  "time_coverage_fraction": 0.911421273490239,
+  "normalized_motifs": true,
+  "unit_l2_seeds": true,
+  "n_atoms": 14,
+  "n_components": 5,
+  "motif_ids": [
+    0,
+    8,
+    105,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130
+  ]
+}

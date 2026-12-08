@@ -1,0 +1,3426 @@
+[
+  {
+    "motif_id": 2,
+    "window_id": "lei3_w008",
+    "t_start": 24,
+    "width": 40,
+    "amplitude": 0.3810639739625925,
+    "unexplained": 0.1283800966898621
+  },
+  {
+    "motif_id": 13,
+    "window_id": "lei3_w011",
+    "t_start": 376,
+    "width": 29,
+    "amplitude": 0.5353362881343575,
+    "unexplained": 0.14931617923153517
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w000",
+    "t_start": 0,
+    "width": 22,
+    "amplitude": 0.8831939104111352,
+    "unexplained": 0.19653926795206245
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w007",
+    "t_start": 360,
+    "width": 23,
+    "amplitude": 0.618274360480395,
+    "unexplained": 0.19646971514162156
+  },
+  {
+    "motif_id": 22,
+    "window_id": "lei3_w021",
+    "t_start": 192,
+    "width": 27,
+    "amplitude": 0.6509353427656921,
+    "unexplained": 0.1606864014930032
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w016",
+    "t_start": 40,
+    "width": 40,
+    "amplitude": 0.083728132819754,
+    "unexplained": 0.2292555962258232
+  },
+  {
+    "motif_id": 14,
+    "window_id": "lei3_w016",
+    "t_start": 432,
+    "width": 40,
+    "amplitude": 0.1802411930672302,
+    "unexplained": 0.24015121944801615
+  },
+  {
+    "motif_id": 10,
+    "window_id": "lei3_w017",
+    "t_start": 504,
+    "width": 31,
+    "amplitude": 0.4589202799519477,
+    "unexplained": 0.2943801076823637
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w007",
+    "t_start": 459,
+    "width": 23,
+    "amplitude": 0.5886124422219566,
+    "unexplained": 0.27490908311235346
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w016",
+    "t_start": 183,
+    "width": 40,
+    "amplitude": 0.07140004221011446,
+    "unexplained": 0.2190921145027461
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w016",
+    "t_start": 291,
+    "width": 40,
+    "amplitude": 0.07505238008873648,
+    "unexplained": 0.21555412787307537
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w016",
+    "t_start": 143,
+    "width": 40,
+    "amplitude": 0.07408438241313425,
+    "unexplained": 0.21624510503432084
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w016",
+    "t_start": 232,
+    "width": 40,
+    "amplitude": 0.07460012315459398,
+    "unexplained": 0.2118555161647799
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w004",
+    "t_start": 364,
+    "width": 40,
+    "amplitude": 0.07622315893530797,
+    "unexplained": 0.20240272128422734
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w015",
+    "t_start": 547,
+    "width": 40,
+    "amplitude": 0.06476382911523342,
+    "unexplained": 0.2145798788400342
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w016",
+    "t_start": 338,
+    "width": 40,
+    "amplitude": 0.06566388023628811,
+    "unexplained": 0.21626823466346112
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w001",
+    "t_start": 203,
+    "width": 22,
+    "amplitude": 0.7673265608773253,
+    "unexplained": 0.1787090486532063
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w015",
+    "t_start": 257,
+    "width": 40,
+    "amplitude": 0.06678955030730656,
+    "unexplained": 0.21618036871484106
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w000",
+    "t_start": 92,
+    "width": 22,
+    "amplitude": 0.7765850753080941,
+    "unexplained": 0.2344827823682493
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w015",
+    "t_start": 473,
+    "width": 40,
+    "amplitude": 0.08787610116344116,
+    "unexplained": 0.2124159535086908
+  },
+  {
+    "motif_id": 22,
+    "window_id": "lei3_w021",
+    "t_start": 415,
+    "width": 27,
+    "amplitude": 0.6913727017577301,
+    "unexplained": 0.15120813323085056
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w016",
+    "t_start": 86,
+    "width": 40,
+    "amplitude": 0.07818342829172323,
+    "unexplained": 0.22655744428023403
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w004",
+    "t_start": 97,
+    "width": 40,
+    "amplitude": 0.08037389144573666,
+    "unexplained": 0.21163699516465798
+  },
+  {
+    "motif_id": 14,
+    "window_id": "lei3_w016",
+    "t_start": 554,
+    "width": 40,
+    "amplitude": 0.15141224828840588,
+    "unexplained": 0.2538073788081392
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w017",
+    "t_start": 556,
+    "width": 40,
+    "amplitude": 0.07478760240914026,
+    "unexplained": 0.22327979152790461
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w004",
+    "t_start": 193,
+    "width": 40,
+    "amplitude": 0.06689651340626857,
+    "unexplained": 0.217089297174088
+  },
+  {
+    "motif_id": 22,
+    "window_id": "lei3_w021",
+    "t_start": 117,
+    "width": 27,
+    "amplitude": 0.5292045094383364,
+    "unexplained": 0.27218424222472043
+  },
+  {
+    "motif_id": 14,
+    "window_id": "lei3_w004",
+    "t_start": 437,
+    "width": 40,
+    "amplitude": 0.19713927127591563,
+    "unexplained": 0.23776226561854436
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w015",
+    "t_start": 429,
+    "width": 40,
+    "amplitude": 0.07470811273434792,
+    "unexplained": 0.21619934449907618
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w015",
+    "t_start": 137,
+    "width": 40,
+    "amplitude": 0.06843154121948669,
+    "unexplained": 0.22142153219732252
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w003",
+    "t_start": 471,
+    "width": 40,
+    "amplitude": 0.06509431256626208,
+    "unexplained": 0.21590348383579122
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w015",
+    "t_start": 298,
+    "width": 40,
+    "amplitude": 0.08054209158964871,
+    "unexplained": 0.2185347010755923
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w016",
+    "t_start": 473,
+    "width": 40,
+    "amplitude": 0.06030124055896142,
+    "unexplained": 0.21873807345946683
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w003",
+    "t_start": 561,
+    "width": 40,
+    "amplitude": 0.07498990468347572,
+    "unexplained": 0.21066590240204572
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w015",
+    "t_start": 202,
+    "width": 40,
+    "amplitude": 0.06589853925987534,
+    "unexplained": 0.21761993095380375
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w015",
+    "t_start": 372,
+    "width": 40,
+    "amplitude": 0.06624440626538639,
+    "unexplained": 0.2342487434410963
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w004",
+    "t_start": 477,
+    "width": 40,
+    "amplitude": 0.07894674180455362,
+    "unexplained": 0.21359732775654097
+  },
+  {
+    "motif_id": 2,
+    "window_id": "lei3_w007",
+    "t_start": 259,
+    "width": 40,
+    "amplitude": 0.5752842998297695,
+    "unexplained": 0.08694074939139677
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w017",
+    "t_start": 379,
+    "width": 40,
+    "amplitude": 0.08889450734519289,
+    "unexplained": 0.221832896621522
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w004",
+    "t_start": 10,
+    "width": 40,
+    "amplitude": 0.07484870066941034,
+    "unexplained": 0.2225786273013769
+  },
+  {
+    "motif_id": 2,
+    "window_id": "lei3_w028",
+    "t_start": 393,
+    "width": 40,
+    "amplitude": 0.3603727476624765,
+    "unexplained": 0.1441143946049616
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w003",
+    "t_start": 381,
+    "width": 40,
+    "amplitude": 0.06906878295090674,
+    "unexplained": 0.2239035094284867
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w018",
+    "t_start": 44,
+    "width": 40,
+    "amplitude": 0.06424925904486553,
+    "unexplained": 0.2349233844708912
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w005",
+    "t_start": 98,
+    "width": 40,
+    "amplitude": 0.08024972119526565,
+    "unexplained": 0.22291310027520023
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w023",
+    "t_start": 195,
+    "width": 40,
+    "amplitude": 0.07395170513080458,
+    "unexplained": 0.21958765042368264
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w017",
+    "t_start": 62,
+    "width": 36,
+    "amplitude": 0.07835181344226559,
+    "unexplained": 0.25522487926348036
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w023",
+    "t_start": 430,
+    "width": 40,
+    "amplitude": 0.059197868519686864,
+    "unexplained": 0.21908964807872142
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w003",
+    "t_start": 514,
+    "width": 36,
+    "amplitude": 0.11747271097311215,
+    "unexplained": 0.2408360610069508
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w017",
+    "t_start": 197,
+    "width": 40,
+    "amplitude": 0.05187462125526128,
+    "unexplained": 0.23443071704958374
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w004",
+    "t_start": 288,
+    "width": 40,
+    "amplitude": 0.0625634871100966,
+    "unexplained": 0.2441052086703775
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w005",
+    "t_start": 545,
+    "width": 40,
+    "amplitude": 0.05810082138273789,
+    "unexplained": 0.22833781148649776
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w016",
+    "t_start": 0,
+    "width": 40,
+    "amplitude": 0.08019797470021003,
+    "unexplained": 0.2367986381581245
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w005",
+    "t_start": 234,
+    "width": 40,
+    "amplitude": 0.05872733320938445,
+    "unexplained": 0.2234375457306242
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w005",
+    "t_start": 316,
+    "width": 36,
+    "amplitude": 0.0915670423670656,
+    "unexplained": 0.2744738766617148
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w015",
+    "t_start": 83,
+    "width": 40,
+    "amplitude": 0.06487577671127143,
+    "unexplained": 0.22231328547728957
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w023",
+    "t_start": 556,
+    "width": 40,
+    "amplitude": 0.047842592902424506,
+    "unexplained": 0.23306183458814378
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w022",
+    "t_start": 564,
+    "width": 40,
+    "amplitude": 0.07503189373235886,
+    "unexplained": 0.22653132501389134
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w005",
+    "t_start": 196,
+    "width": 36,
+    "amplitude": 0.09794461533075732,
+    "unexplained": 0.26798264547316586
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w027",
+    "t_start": 543,
+    "width": 23,
+    "amplitude": 0.5687344934397427,
+    "unexplained": 0.19508251291275533
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w016",
+    "t_start": 392,
+    "width": 40,
+    "amplitude": 0.06846080112827699,
+    "unexplained": 0.2395729783960054
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w015",
+    "t_start": 24,
+    "width": 40,
+    "amplitude": 0.07282187753811671,
+    "unexplained": 0.23324552205193758
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w023",
+    "t_start": 114,
+    "width": 40,
+    "amplitude": 0.06015415639536975,
+    "unexplained": 0.23034519052625912
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w018",
+    "t_start": 383,
+    "width": 40,
+    "amplitude": 0.061818207268262856,
+    "unexplained": 0.2390249203219358
+  },
+  {
+    "motif_id": 14,
+    "window_id": "lei3_w004",
+    "t_start": 57,
+    "width": 40,
+    "amplitude": 0.17903839858234194,
+    "unexplained": 0.25607058489014123
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w003",
+    "t_start": 271,
+    "width": 40,
+    "amplitude": 0.07226428873372309,
+    "unexplained": 0.2372104650065751
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w027",
+    "t_start": 448,
+    "width": 23,
+    "amplitude": 0.579113225243731,
+    "unexplained": 0.22283622241854673
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w016",
+    "t_start": 513,
+    "width": 40,
+    "amplitude": 0.05419969808495517,
+    "unexplained": 0.2456643516541825
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w018",
+    "t_start": 484,
+    "width": 40,
+    "amplitude": 0.04785277821622823,
+    "unexplained": 0.25138391860635473
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w003",
+    "t_start": 335,
+    "width": 40,
+    "amplitude": 0.0641300612506878,
+    "unexplained": 0.24101090421492627
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w023",
+    "t_start": 479,
+    "width": 36,
+    "amplitude": 0.12472206612945058,
+    "unexplained": 0.2354141411048846
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w019",
+    "t_start": 92,
+    "width": 40,
+    "amplitude": 0.05065137865600953,
+    "unexplained": 0.2425189956239281
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w017",
+    "t_start": 429,
+    "width": 40,
+    "amplitude": 0.06407591245678596,
+    "unexplained": 0.24763432812669978
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w014",
+    "t_start": 483,
+    "width": 40,
+    "amplitude": 0.05467529461338377,
+    "unexplained": 0.23823616138451054
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w023",
+    "t_start": 317,
+    "width": 40,
+    "amplitude": 0.08528637393673535,
+    "unexplained": 0.23160223900479268
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w012",
+    "t_start": 155,
+    "width": 40,
+    "amplitude": 0.06858439104332753,
+    "unexplained": 0.24601508976980355
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w017",
+    "t_start": 18,
+    "width": 40,
+    "amplitude": 0.08172621190606913,
+    "unexplained": 0.250388274338531
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w012",
+    "t_start": 360,
+    "width": 40,
+    "amplitude": 0.06014925164176974,
+    "unexplained": 0.24660634880078403
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w022",
+    "t_start": 523,
+    "width": 40,
+    "amplitude": 0.06128052648164136,
+    "unexplained": 0.23549987445686765
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w004",
+    "t_start": 569,
+    "width": 36,
+    "amplitude": 0.11260100964038451,
+    "unexplained": 0.2819614498123421
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w013",
+    "t_start": 185,
+    "width": 40,
+    "amplitude": 0.06583997668161042,
+    "unexplained": 0.2497733576356337
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w005",
+    "t_start": 43,
+    "width": 40,
+    "amplitude": 0.07632953881856318,
+    "unexplained": 0.2798685026614033
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w012",
+    "t_start": 316,
+    "width": 40,
+    "amplitude": 0.06519890728456289,
+    "unexplained": 0.24285809693609287
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w013",
+    "t_start": 411,
+    "width": 40,
+    "amplitude": 0.07759270854334198,
+    "unexplained": 0.24467136638870124
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w004",
+    "t_start": 248,
+    "width": 40,
+    "amplitude": 0.06562274774402642,
+    "unexplained": 0.2538632875117262
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w026",
+    "t_start": 330,
+    "width": 36,
+    "amplitude": 0.13960116305685516,
+    "unexplained": 0.22012946188676488
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w003",
+    "t_start": 223,
+    "width": 40,
+    "amplitude": 0.07378222573481201,
+    "unexplained": 0.25601896020312914
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w005",
+    "t_start": 411,
+    "width": 40,
+    "amplitude": 0.06133478568570935,
+    "unexplained": 0.2514886626828793
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w014",
+    "t_start": 371,
+    "width": 40,
+    "amplitude": 0.05813385350992142,
+    "unexplained": 0.25005022949288647
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w013",
+    "t_start": 2,
+    "width": 36,
+    "amplitude": 0.12489449333365665,
+    "unexplained": 0.2395328114909776
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w023",
+    "t_start": 357,
+    "width": 40,
+    "amplitude": 0.049918823236506975,
+    "unexplained": 0.24203924027361629
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w024",
+    "t_start": 0,
+    "width": 36,
+    "amplitude": 0.14834788407227867,
+    "unexplained": 0.23020664218183975
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w026",
+    "t_start": 143,
+    "width": 36,
+    "amplitude": 0.115154697538081,
+    "unexplained": 0.23442848793210533
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w005",
+    "t_start": 360,
+    "width": 40,
+    "amplitude": 0.0515890996004099,
+    "unexplained": 0.25253692136020567
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w014",
+    "t_start": 532,
+    "width": 40,
+    "amplitude": 0.05372874983221647,
+    "unexplained": 0.24604897634586795
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w006",
+    "t_start": 292,
+    "width": 40,
+    "amplitude": 0.041351808560364016,
+    "unexplained": 0.2682740443905213
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w020",
+    "t_start": 26,
+    "width": 36,
+    "amplitude": 0.13928023321934732,
+    "unexplained": 0.23850637030801186
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w022",
+    "t_start": 55,
+    "width": 40,
+    "amplitude": 0.10439859819050915,
+    "unexplained": 0.23664470315643046
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w008",
+    "t_start": 243,
+    "width": 40,
+    "amplitude": 0.05365140509831235,
+    "unexplained": 0.26234496310626687
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w010",
+    "t_start": 390,
+    "width": 36,
+    "amplitude": 0.11329560528930283,
+    "unexplained": 0.24069010106770802
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w023",
+    "t_start": 239,
+    "width": 40,
+    "amplitude": 0.06784880809095416,
+    "unexplained": 0.2580770656930232
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w017",
+    "t_start": 101,
+    "width": 40,
+    "amplitude": 0.11368617117598333,
+    "unexplained": 0.25302496157764637
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w006",
+    "t_start": 45,
+    "width": 40,
+    "amplitude": 0.05406640928648342,
+    "unexplained": 0.2666652638758358
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w027",
+    "t_start": 1,
+    "width": 36,
+    "amplitude": 0.11447303307308793,
+    "unexplained": 0.23137887122456086
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w022",
+    "t_start": 440,
+    "width": 36,
+    "amplitude": 0.1313464204502113,
+    "unexplained": 0.23852824335571612
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w018",
+    "t_start": 164,
+    "width": 40,
+    "amplitude": 0.05094838828762978,
+    "unexplained": 0.2686752670584623
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w012",
+    "t_start": 518,
+    "width": 40,
+    "amplitude": 0.08434087712071002,
+    "unexplained": 0.25516163613135073
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w006",
+    "t_start": 92,
+    "width": 40,
+    "amplitude": 0.04563742926761331,
+    "unexplained": 0.2706134653927523
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w012",
+    "t_start": 404,
+    "width": 36,
+    "amplitude": 0.14498902456958662,
+    "unexplained": 0.239270288581333
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w005",
+    "t_start": 1,
+    "width": 36,
+    "amplitude": 0.12230469857824723,
+    "unexplained": 0.254217971894812
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w006",
+    "t_start": 388,
+    "width": 40,
+    "amplitude": 0.06058020416228494,
+    "unexplained": 0.2792436012249271
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w023",
+    "t_start": 155,
+    "width": 36,
+    "amplitude": 0.10781406477360589,
+    "unexplained": 0.2671052885070083
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w019",
+    "t_start": 543,
+    "width": 36,
+    "amplitude": 0.11152209944443142,
+    "unexplained": 0.24489741938770967
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w022",
+    "t_start": 356,
+    "width": 40,
+    "amplitude": 0.07476604013912257,
+    "unexplained": 0.26142037152250525
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w026",
+    "t_start": 241,
+    "width": 36,
+    "amplitude": 0.11370721031358193,
+    "unexplained": 0.25037967307072595
+  },
+  {
+    "motif_id": 13,
+    "window_id": "lei3_w000",
+    "t_start": 512,
+    "width": 29,
+    "amplitude": 0.48357415298738543,
+    "unexplained": 0.21679861104459833
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w017",
+    "t_start": 311,
+    "width": 40,
+    "amplitude": 0.053902112586171336,
+    "unexplained": 0.2712732690051566
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w002",
+    "t_start": 562,
+    "width": 40,
+    "amplitude": 0.0892619591957942,
+    "unexplained": 0.2636526540481044
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w014",
+    "t_start": 573,
+    "width": 36,
+    "amplitude": 0.11685410677709065,
+    "unexplained": 0.2573501766877868
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w020",
+    "t_start": 506,
+    "width": 36,
+    "amplitude": 0.1022957783299566,
+    "unexplained": 0.25128998021022747
+  },
+  {
+    "motif_id": 2,
+    "window_id": "lei3_w009",
+    "t_start": 265,
+    "width": 40,
+    "amplitude": 0.41116301173096637,
+    "unexplained": 0.09611952743842482
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w004",
+    "t_start": 529,
+    "width": 40,
+    "amplitude": 0.06401511369464394,
+    "unexplained": 0.29540145716134714
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w012",
+    "t_start": 249,
+    "width": 40,
+    "amplitude": 0.0713191255986869,
+    "unexplained": 0.2687299214798737
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w026",
+    "t_start": 50,
+    "width": 36,
+    "amplitude": 0.12908087579426886,
+    "unexplained": 0.24450001961314974
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w022",
+    "t_start": 246,
+    "width": 40,
+    "amplitude": 0.07664751095033218,
+    "unexplained": 0.27319918270138366
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w025",
+    "t_start": 16,
+    "width": 40,
+    "amplitude": 0.051769663145665855,
+    "unexplained": 0.2910978218660962
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w023",
+    "t_start": 12,
+    "width": 40,
+    "amplitude": 0.05959860405467587,
+    "unexplained": 0.29313207797988305
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w022",
+    "t_start": 130,
+    "width": 36,
+    "amplitude": 0.1271185624508342,
+    "unexplained": 0.2643560257949024
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w026",
+    "t_start": 423,
+    "width": 36,
+    "amplitude": 0.15081217460080923,
+    "unexplained": 0.25487581809234433
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w002",
+    "t_start": 253,
+    "width": 36,
+    "amplitude": 0.12833891644839895,
+    "unexplained": 0.27469097291400607
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w012",
+    "t_start": 47,
+    "width": 40,
+    "amplitude": 0.06431681485220367,
+    "unexplained": 0.2860631272447149
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w003",
+    "t_start": 141,
+    "width": 40,
+    "amplitude": 0.06129318151444537,
+    "unexplained": 0.2911351903944412
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w003",
+    "t_start": 29,
+    "width": 40,
+    "amplitude": 0.05355277862287583,
+    "unexplained": 0.3085738151816278
+  },
+  {
+    "motif_id": 2,
+    "window_id": "lei3_w008",
+    "t_start": 116,
+    "width": 40,
+    "amplitude": 0.4903637208197748,
+    "unexplained": 0.11077452694898698
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w022",
+    "t_start": 480,
+    "width": 36,
+    "amplitude": 0.09470824454651999,
+    "unexplained": 0.28811773069123225
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w004",
+    "t_start": 139,
+    "width": 40,
+    "amplitude": 0.07858646503402472,
+    "unexplained": 0.3156575122867444
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w014",
+    "t_start": 441,
+    "width": 40,
+    "amplitude": 0.07079390773033609,
+    "unexplained": 0.2888960319704652
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w004",
+    "t_start": 328,
+    "width": 36,
+    "amplitude": 0.11871995248862234,
+    "unexplained": 0.2844574199166516
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w025",
+    "t_start": 101,
+    "width": 40,
+    "amplitude": 0.04114835375656521,
+    "unexplained": 0.3100331918703469
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w002",
+    "t_start": 522,
+    "width": 36,
+    "amplitude": 0.10480980172531525,
+    "unexplained": 0.29109020011037906
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w005",
+    "t_start": 280,
+    "width": 36,
+    "amplitude": 0.10155155618406742,
+    "unexplained": 0.31517769318421057
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w003",
+    "t_start": 421,
+    "width": 36,
+    "amplitude": 0.12231930167310807,
+    "unexplained": 0.2887100798900578
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w010",
+    "t_start": 482,
+    "width": 36,
+    "amplitude": 0.12868638489639914,
+    "unexplained": 0.2724400733534925
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w011",
+    "t_start": 61,
+    "width": 40,
+    "amplitude": 0.18752417523008685,
+    "unexplained": 0.2620565322571737
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w001",
+    "t_start": 135,
+    "width": 40,
+    "amplitude": 0.1900296242437358,
+    "unexplained": 0.26401739047807093
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w014",
+    "t_start": 322,
+    "width": 40,
+    "amplitude": 0.09325184163469383,
+    "unexplained": 0.3003237694877049
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w013",
+    "t_start": 39,
+    "width": 36,
+    "amplitude": 0.09126540021033756,
+    "unexplained": 0.2952960114802862
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w023",
+    "t_start": 515,
+    "width": 36,
+    "amplitude": 0.10920978639574935,
+    "unexplained": 0.2961517965402998
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w001",
+    "t_start": 104,
+    "width": 22,
+    "amplitude": 0.7805594399833677,
+    "unexplained": 0.20990224524516538
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w001",
+    "t_start": 40,
+    "width": 36,
+    "amplitude": 0.07761998215643791,
+    "unexplained": 0.2908119766987139
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w008",
+    "t_start": 434,
+    "width": 40,
+    "amplitude": 0.08590896354055078,
+    "unexplained": 0.30806013951141403
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w010",
+    "t_start": 361,
+    "width": 22,
+    "amplitude": 0.6168551249710157,
+    "unexplained": 0.3033900162615976
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w017",
+    "t_start": 141,
+    "width": 36,
+    "amplitude": 0.06218866471379506,
+    "unexplained": 0.3055947720487889
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w023",
+    "t_start": 281,
+    "width": 36,
+    "amplitude": 0.07550060454064861,
+    "unexplained": 0.30697229775543794
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w020",
+    "t_start": 117,
+    "width": 40,
+    "amplitude": 0.028765846488978647,
+    "unexplained": 0.3230806118648033
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w018",
+    "t_start": 84,
+    "width": 36,
+    "amplitude": 0.1893602408773658,
+    "unexplained": 0.2910023904933311
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w013",
+    "t_start": 311,
+    "width": 40,
+    "amplitude": 0.07686038771124547,
+    "unexplained": 0.3250342400527681
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w013",
+    "t_start": 76,
+    "width": 36,
+    "amplitude": 0.0961568368293704,
+    "unexplained": 0.3255952429048067
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w012",
+    "t_start": 573,
+    "width": 36,
+    "amplitude": 0.10086941232310472,
+    "unexplained": 0.3285624531391174
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w001",
+    "t_start": 231,
+    "width": 36,
+    "amplitude": 0.09646956658413199,
+    "unexplained": 0.31432510665418134
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w014",
+    "t_start": 215,
+    "width": 36,
+    "amplitude": 0.11680091211070993,
+    "unexplained": 0.3171283292555341
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w011",
+    "t_start": 250,
+    "width": 36,
+    "amplitude": 0.12647632905574183,
+    "unexplained": 0.2991674716225247
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w008",
+    "t_start": 529,
+    "width": 40,
+    "amplitude": 0.23186212836781694,
+    "unexplained": 0.2965166924143838
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w006",
+    "t_start": 173,
+    "width": 40,
+    "amplitude": 0.06647186700625407,
+    "unexplained": 0.34650309505272114
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w008",
+    "t_start": 156,
+    "width": 36,
+    "amplitude": 0.14933044175170773,
+    "unexplained": 0.3125529232094753
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w002",
+    "t_start": 460,
+    "width": 40,
+    "amplitude": 0.07530112160755213,
+    "unexplained": 0.34074936439256737
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w024",
+    "t_start": 75,
+    "width": 40,
+    "amplitude": 0.24555201843132826,
+    "unexplained": 0.29066435126228707
+  },
+  {
+    "motif_id": 14,
+    "window_id": "lei3_w011",
+    "t_start": 325,
+    "width": 40,
+    "amplitude": 0.20728205612104694,
+    "unexplained": 0.2943275831679023
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w002",
+    "t_start": 373,
+    "width": 40,
+    "amplitude": 0.04895820733507484,
+    "unexplained": 0.3466707767143996
+  },
+  {
+    "motif_id": 2,
+    "window_id": "lei3_w028",
+    "t_start": 488,
+    "width": 40,
+    "amplitude": 0.33077446916402886,
+    "unexplained": 0.16459017515159594
+  },
+  {
+    "motif_id": 14,
+    "window_id": "lei3_w010",
+    "t_start": 564,
+    "width": 40,
+    "amplitude": 0.21535745253991898,
+    "unexplained": 0.30748777920271597
+  },
+  {
+    "motif_id": 14,
+    "window_id": "lei3_w008",
+    "t_start": 341,
+    "width": 40,
+    "amplitude": 0.18058386372626675,
+    "unexplained": 0.34519377981606475
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w012",
+    "t_start": 108,
+    "width": 40,
+    "amplitude": 0.02425356053038094,
+    "unexplained": 0.3665056360766556
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w021",
+    "t_start": 54,
+    "width": 36,
+    "amplitude": 0.10290832409456999,
+    "unexplained": 0.33763302941548845
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w009",
+    "t_start": 13,
+    "width": 40,
+    "amplitude": 0.22737553685859968,
+    "unexplained": 0.3194798057485653
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w002",
+    "t_start": 19,
+    "width": 36,
+    "amplitude": 0.08825312172686874,
+    "unexplained": 0.3567114250151482
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w001",
+    "t_start": 522,
+    "width": 40,
+    "amplitude": 0.09630466210625702,
+    "unexplained": 0.3662834011237139
+  },
+  {
+    "motif_id": 14,
+    "window_id": "lei3_w029",
+    "t_start": 107,
+    "width": 40,
+    "amplitude": 0.19642857315106793,
+    "unexplained": 0.349039129610665
+  },
+  {
+    "motif_id": 22,
+    "window_id": "lei3_w021",
+    "t_start": 343,
+    "width": 27,
+    "amplitude": 0.4958252900477445,
+    "unexplained": 0.2326416235417903
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w012",
+    "t_start": 2,
+    "width": 40,
+    "amplitude": 0.15787338465709083,
+    "unexplained": 0.34813132410100783
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w011",
+    "t_start": 156,
+    "width": 40,
+    "amplitude": 0.22230588934059997,
+    "unexplained": 0.3071945015851839
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w010",
+    "t_start": 303,
+    "width": 36,
+    "amplitude": 0.23692937096822375,
+    "unexplained": 0.2859724267611765
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w013",
+    "t_start": 460,
+    "width": 40,
+    "amplitude": 0.2342640669682731,
+    "unexplained": 0.31114916837657125
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w000",
+    "t_start": 200,
+    "width": 36,
+    "amplitude": 0.22205590451675078,
+    "unexplained": 0.30401305513972815
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w002",
+    "t_start": 94,
+    "width": 40,
+    "amplitude": 0.2706427575784898,
+    "unexplained": 0.3018488887644988
+  },
+  {
+    "motif_id": 14,
+    "window_id": "lei3_w011",
+    "t_start": 538,
+    "width": 40,
+    "amplitude": 0.21803351736476403,
+    "unexplained": 0.3139479292611569
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w001",
+    "t_start": 567,
+    "width": 36,
+    "amplitude": 0.09804031906893129,
+    "unexplained": 0.372830312426136
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w018",
+    "t_start": 573,
+    "width": 36,
+    "amplitude": 0.08309726511976648,
+    "unexplained": 0.35553120687279205
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w002",
+    "t_start": 208,
+    "width": 40,
+    "amplitude": 0.07480537572078169,
+    "unexplained": 0.37412495586802347
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w021",
+    "t_start": 261,
+    "width": 22,
+    "amplitude": 0.6517601451926072,
+    "unexplained": 0.3086949750709022
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w010",
+    "t_start": 12,
+    "width": 40,
+    "amplitude": 0.10550312760522505,
+    "unexplained": 0.3963879001386426
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w028",
+    "t_start": 309,
+    "width": 23,
+    "amplitude": 0.5231680470628803,
+    "unexplained": 0.22231244766877728
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w012",
+    "t_start": 441,
+    "width": 36,
+    "amplitude": 0.10043260496182227,
+    "unexplained": 0.37231244306484346
+  },
+  {
+    "motif_id": 13,
+    "window_id": "lei3_w011",
+    "t_start": 107,
+    "width": 29,
+    "amplitude": 0.43692181217656134,
+    "unexplained": 0.260056789332902
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w010",
+    "t_start": 224,
+    "width": 36,
+    "amplitude": 0.1445313487974609,
+    "unexplained": 0.35012675589920217
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w011",
+    "t_start": 438,
+    "width": 36,
+    "amplitude": 0.13359142427318726,
+    "unexplained": 0.37741468647644666
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w018",
+    "t_start": 264,
+    "width": 36,
+    "amplitude": 0.31060662774142384,
+    "unexplained": 0.28020185971557876
+  },
+  {
+    "motif_id": 14,
+    "window_id": "lei3_w019",
+    "t_start": 252,
+    "width": 40,
+    "amplitude": 0.301641699990427,
+    "unexplained": 0.29572846635725175
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w018",
+    "t_start": 460,
+    "width": 23,
+    "amplitude": 0.4512043465628221,
+    "unexplained": 0.1941831046692057
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w001",
+    "t_start": 459,
+    "width": 36,
+    "amplitude": 0.08437997000432625,
+    "unexplained": 0.3920486791133745
+  },
+  {
+    "motif_id": 2,
+    "window_id": "lei3_w011",
+    "t_start": 17,
+    "width": 40,
+    "amplitude": 0.6550874405609309,
+    "unexplained": 0.12183360781606982
+  },
+  {
+    "motif_id": 14,
+    "window_id": "lei3_w022",
+    "t_start": 301,
+    "width": 40,
+    "amplitude": 0.2461493222003886,
+    "unexplained": 0.36779151230934437
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w010",
+    "t_start": 71,
+    "width": 36,
+    "amplitude": 0.33554901242003177,
+    "unexplained": 0.2752072412926964
+  },
+  {
+    "motif_id": 14,
+    "window_id": "lei3_w001",
+    "t_start": 413,
+    "width": 40,
+    "amplitude": 0.33799943230600177,
+    "unexplained": 0.2735888043714427
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w009",
+    "t_start": 198,
+    "width": 40,
+    "amplitude": 0.19568680929774274,
+    "unexplained": 0.3983678025161692
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w014",
+    "t_start": 92,
+    "width": 40,
+    "amplitude": 0.37928768635808785,
+    "unexplained": 0.2626822289662145
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w007",
+    "t_start": 484,
+    "width": 36,
+    "amplitude": 0.20373595808386968,
+    "unexplained": 0.355288119940385
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w010",
+    "t_start": 146,
+    "width": 36,
+    "amplitude": 0.2471307351279706,
+    "unexplained": 0.33332098894124096
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w028",
+    "t_start": 217,
+    "width": 23,
+    "amplitude": 0.49570543135691164,
+    "unexplained": 0.31664814573209743
+  },
+  {
+    "motif_id": 14,
+    "window_id": "lei3_w003",
+    "t_start": 72,
+    "width": 40,
+    "amplitude": 0.16655984713608868,
+    "unexplained": 0.3843346668212156
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w009",
+    "t_start": 105,
+    "width": 40,
+    "amplitude": 0.38016732646319373,
+    "unexplained": 0.30205938475812255
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w001",
+    "t_start": 321,
+    "width": 40,
+    "amplitude": 0.3693517697541676,
+    "unexplained": 0.28679964765428556
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w000",
+    "t_start": 376,
+    "width": 40,
+    "amplitude": 0.30553370481614117,
+    "unexplained": 0.3331126888779195
+  },
+  {
+    "motif_id": 2,
+    "window_id": "lei3_w029",
+    "t_start": 555,
+    "width": 40,
+    "amplitude": 0.3684964005417265,
+    "unexplained": 0.13130456015896272
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w013",
+    "t_start": 556,
+    "width": 40,
+    "amplitude": 0.27038840501487693,
+    "unexplained": 0.3834766881870729
+  },
+  {
+    "motif_id": 22,
+    "window_id": "lei3_w022",
+    "t_start": 26,
+    "width": 27,
+    "amplitude": 0.5186958752650339,
+    "unexplained": 0.19510822582563947
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w001",
+    "t_start": 10,
+    "width": 23,
+    "amplitude": 0.5167407003715512,
+    "unexplained": 0.26620929478601896
+  },
+  {
+    "motif_id": 22,
+    "window_id": "lei3_w011",
+    "t_start": 220,
+    "width": 27,
+    "amplitude": 0.5149970809042017,
+    "unexplained": 0.2834474869287539
+  },
+  {
+    "motif_id": 22,
+    "window_id": "lei3_w019",
+    "t_start": 134,
+    "width": 27,
+    "amplitude": 0.4669537149353869,
+    "unexplained": 0.31279060740213943
+  },
+  {
+    "motif_id": 14,
+    "window_id": "lei3_w000",
+    "t_start": 279,
+    "width": 40,
+    "amplitude": 0.5131615110767351,
+    "unexplained": 0.16752849346392318
+  },
+  {
+    "motif_id": 14,
+    "window_id": "lei3_w000",
+    "t_start": 548,
+    "width": 40,
+    "amplitude": 0.5357576098787739,
+    "unexplained": 0.15659694464452234
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w000",
+    "t_start": 439,
+    "width": 23,
+    "amplitude": 0.3476292277400026,
+    "unexplained": 0.3026575326344734
+  },
+  {
+    "motif_id": 13,
+    "window_id": "lei3_w000",
+    "t_start": 331,
+    "width": 29,
+    "amplitude": 0.45267805502083575,
+    "unexplained": 0.2936021840632828
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w013",
+    "t_start": 226,
+    "width": 40,
+    "amplitude": 0.3400327125578378,
+    "unexplained": 0.35137297338955514
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w012",
+    "t_start": 480,
+    "width": 36,
+    "amplitude": 0.4510325791149458,
+    "unexplained": 0.24897065011437186
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w014",
+    "t_start": 43,
+    "width": 40,
+    "amplitude": 0.5502315882454214,
+    "unexplained": 0.18841862854478397
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w013",
+    "t_start": 503,
+    "width": 40,
+    "amplitude": 0.48277012050413703,
+    "unexplained": 0.24096178087889883
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w024",
+    "t_start": 387,
+    "width": 40,
+    "amplitude": 0.5491206632789201,
+    "unexplained": 0.20070601602626417
+  },
+  {
+    "motif_id": 2,
+    "window_id": "lei3_w029",
+    "t_start": 401,
+    "width": 40,
+    "amplitude": 0.42149320767051235,
+    "unexplained": 0.11296678215726176
+  },
+  {
+    "motif_id": 14,
+    "window_id": "lei3_w002",
+    "t_start": 414,
+    "width": 40,
+    "amplitude": 0.3795783122987351,
+    "unexplained": 0.3422755148042901
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w012",
+    "t_start": 204,
+    "width": 40,
+    "amplitude": 0.46412423770508826,
+    "unexplained": 0.30107405818606714
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w021",
+    "t_start": 485,
+    "width": 22,
+    "amplitude": 0.6349204324993488,
+    "unexplained": 0.32913963342443925
+  },
+  {
+    "motif_id": 13,
+    "window_id": "lei3_w021",
+    "t_start": 20,
+    "width": 29,
+    "amplitude": 0.43515022916695917,
+    "unexplained": 0.18713107302018042
+  },
+  {
+    "motif_id": 2,
+    "window_id": "lei3_w029",
+    "t_start": 472,
+    "width": 40,
+    "amplitude": 0.44700064401383277,
+    "unexplained": 0.10540106039671755
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w021",
+    "t_start": 286,
+    "width": 36,
+    "amplitude": 0.3637995671174445,
+    "unexplained": 0.3910258799830905
+  },
+  {
+    "motif_id": 13,
+    "window_id": "lei3_w011",
+    "t_start": 291,
+    "width": 29,
+    "amplitude": 0.4255883864314578,
+    "unexplained": 0.35518543125650553
+  },
+  {
+    "motif_id": 14,
+    "window_id": "lei3_w024",
+    "t_start": 437,
+    "width": 40,
+    "amplitude": 0.46891207079305525,
+    "unexplained": 0.28034400115064895
+  },
+  {
+    "motif_id": 14,
+    "window_id": "lei3_w025",
+    "t_start": 397,
+    "width": 40,
+    "amplitude": 0.5006672485412498,
+    "unexplained": 0.29054517756110576
+  },
+  {
+    "motif_id": 14,
+    "window_id": "lei3_w025",
+    "t_start": 494,
+    "width": 40,
+    "amplitude": 0.5273347505004575,
+    "unexplained": 0.233158489317012
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w009",
+    "t_start": 485,
+    "width": 40,
+    "amplitude": 0.5448011571483312,
+    "unexplained": 0.31710258053118623
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w014",
+    "t_start": 1,
+    "width": 40,
+    "amplitude": 0.5888036852821371,
+    "unexplained": 0.22763181160838117
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w008",
+    "t_start": 64,
+    "width": 36,
+    "amplitude": 0.5180369017010715,
+    "unexplained": 0.2967357733450516
+  },
+  {
+    "motif_id": 13,
+    "window_id": "lei3_w010",
+    "t_start": 191,
+    "width": 29,
+    "amplitude": 0.3700198568017331,
+    "unexplained": 0.3091273065252971
+  },
+  {
+    "motif_id": 13,
+    "window_id": "lei3_w018",
+    "t_start": 205,
+    "width": 29,
+    "amplitude": 0.46325016844792827,
+    "unexplained": 0.2775307765574147
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w005",
+    "t_start": 451,
+    "width": 40,
+    "amplitude": 0.5726682513610994,
+    "unexplained": 0.31869994300468385
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w020",
+    "t_start": 0,
+    "width": 23,
+    "amplitude": 0.36829915463964935,
+    "unexplained": 0.34852301034899846
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w019",
+    "t_start": 355,
+    "width": 36,
+    "amplitude": 0.619753095219511,
+    "unexplained": 0.2049624780664012
+  },
+  {
+    "motif_id": 10,
+    "window_id": "lei3_w029",
+    "t_start": 518,
+    "width": 31,
+    "amplitude": 0.9287900786630167,
+    "unexplained": 0.06466608331558017
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w029",
+    "t_start": 274,
+    "width": 36,
+    "amplitude": 0.5887902323197499,
+    "unexplained": 0.28131522293314526
+  },
+  {
+    "motif_id": 14,
+    "window_id": "lei3_w025",
+    "t_start": 167,
+    "width": 40,
+    "amplitude": 0.5657324107130172,
+    "unexplained": 0.32226174231618027
+  },
+  {
+    "motif_id": 2,
+    "window_id": "lei3_w009",
+    "t_start": 394,
+    "width": 40,
+    "amplitude": 0.7448371824808764,
+    "unexplained": 0.03949350053738949
+  },
+  {
+    "motif_id": 10,
+    "window_id": "lei3_w015",
+    "t_start": 339,
+    "width": 31,
+    "amplitude": 0.3257832810890885,
+    "unexplained": 0.2587365544835823
+  },
+  {
+    "motif_id": 10,
+    "window_id": "lei3_w006",
+    "t_start": 353,
+    "width": 31,
+    "amplitude": 0.7878547005722686,
+    "unexplained": 0.04673445524111641
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w026",
+    "t_start": 523,
+    "width": 36,
+    "amplitude": 0.6272415873665848,
+    "unexplained": 0.2796757287356565
+  },
+  {
+    "motif_id": 10,
+    "window_id": "lei3_w004",
+    "t_start": 405,
+    "width": 31,
+    "amplitude": 0.3485847965431039,
+    "unexplained": 0.2425799228674092
+  },
+  {
+    "motif_id": 2,
+    "window_id": "lei3_w007",
+    "t_start": 560,
+    "width": 40,
+    "amplitude": 0.8080005605964049,
+    "unexplained": 0.024028158976582763
+  },
+  {
+    "motif_id": 2,
+    "window_id": "lei3_w029",
+    "t_start": 335,
+    "width": 40,
+    "amplitude": 0.5794006150486919,
+    "unexplained": 0.1347224607620509
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w027",
+    "t_start": 37,
+    "width": 23,
+    "amplitude": 0.4589459179294183,
+    "unexplained": 0.3439722504134547
+  },
+  {
+    "motif_id": 14,
+    "window_id": "lei3_w007",
+    "t_start": 385,
+    "width": 40,
+    "amplitude": 0.6721195763345338,
+    "unexplained": 0.20390343481175355
+  },
+  {
+    "motif_id": 13,
+    "window_id": "lei3_w000",
+    "t_start": 242,
+    "width": 29,
+    "amplitude": 0.6830735949939616,
+    "unexplained": 0.1707651507418141
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w002",
+    "t_start": 327,
+    "width": 36,
+    "amplitude": 0.6830429165220918,
+    "unexplained": 0.2846543096833745
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w027",
+    "t_start": 225,
+    "width": 23,
+    "amplitude": 0.7115186554861298,
+    "unexplained": 0.15643010898626597
+  },
+  {
+    "motif_id": 13,
+    "window_id": "lei3_w018",
+    "t_start": 234,
+    "width": 29,
+    "amplitude": 0.5658074207028524,
+    "unexplained": 0.36051980622075547
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w026",
+    "t_start": 460,
+    "width": 23,
+    "amplitude": 0.3192133902623764,
+    "unexplained": 0.37907822628670257
+  },
+  {
+    "motif_id": 14,
+    "window_id": "lei3_w007",
+    "t_start": 2,
+    "width": 40,
+    "amplitude": 0.7688764355485507,
+    "unexplained": 0.1621423114531943
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w027",
+    "t_start": 130,
+    "width": 23,
+    "amplitude": 0.6220063845354847,
+    "unexplained": 0.2174950816253648
+  },
+  {
+    "motif_id": 10,
+    "window_id": "lei3_w029",
+    "t_start": 220,
+    "width": 31,
+    "amplitude": 0.743531312125472,
+    "unexplained": 0.15175155525107217
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w027",
+    "t_start": 509,
+    "width": 23,
+    "amplitude": 0.4917899163342952,
+    "unexplained": 0.38889129588719346
+  },
+  {
+    "motif_id": 10,
+    "window_id": "lei3_w011",
+    "t_start": 407,
+    "width": 31,
+    "amplitude": 0.4801626176562301,
+    "unexplained": 0.2740435386221346
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w007",
+    "t_start": 299,
+    "width": 36,
+    "amplitude": 0.8179279086476993,
+    "unexplained": 0.24353278188763572
+  },
+  {
+    "motif_id": 10,
+    "window_id": "lei3_w002",
+    "t_start": 136,
+    "width": 31,
+    "amplitude": 0.42272351291779936,
+    "unexplained": 0.3646382112377374
+  },
+  {
+    "motif_id": 10,
+    "window_id": "lei3_w022",
+    "t_start": 99,
+    "width": 31,
+    "amplitude": 0.5035695058639917,
+    "unexplained": 0.3268326740865175
+  },
+  {
+    "motif_id": 10,
+    "window_id": "lei3_w029",
+    "t_start": 39,
+    "width": 31,
+    "amplitude": 0.6186641224555889,
+    "unexplained": 0.22367208655502835
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w008",
+    "t_start": 569,
+    "width": 36,
+    "amplitude": 0.7872883228970259,
+    "unexplained": 0.34960412910632377
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w027",
+    "t_start": 324,
+    "width": 23,
+    "amplitude": 0.6542652570279918,
+    "unexplained": 0.2364953574633818
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w000",
+    "t_start": 22,
+    "width": 22,
+    "amplitude": 0.10614397306339006,
+    "unexplained": 0.37188641343822887
+  },
+  {
+    "motif_id": 22,
+    "window_id": "lei3_w025",
+    "t_start": 313,
+    "width": 27,
+    "amplitude": 0.6460680292728556,
+    "unexplained": 0.31735031713062073
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w007",
+    "t_start": 193,
+    "width": 22,
+    "amplitude": 0.7465690988601575,
+    "unexplained": 0.3807176232619865
+  },
+  {
+    "motif_id": 10,
+    "window_id": "lei3_w029",
+    "t_start": 147,
+    "width": 31,
+    "amplitude": 0.768780629846678,
+    "unexplained": 0.030362780560532578
+  },
+  {
+    "motif_id": 22,
+    "window_id": "lei3_w017",
+    "t_start": 351,
+    "width": 27,
+    "amplitude": 0.3731123482666929,
+    "unexplained": 0.3307294346753772
+  },
+  {
+    "motif_id": 13,
+    "window_id": "lei3_w014",
+    "t_start": 412,
+    "width": 29,
+    "amplitude": 0.5484783189157115,
+    "unexplained": 0.32005651480939196
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w007",
+    "t_start": 223,
+    "width": 36,
+    "amplitude": 0.8901162622773718,
+    "unexplained": 0.2736894704151231
+  },
+  {
+    "motif_id": 10,
+    "window_id": "lei3_w029",
+    "t_start": 441,
+    "width": 31,
+    "amplitude": 0.8480057128324957,
+    "unexplained": 0.12402784603749517
+  },
+  {
+    "motif_id": 22,
+    "window_id": "lei3_w019",
+    "t_start": 579,
+    "width": 27,
+    "amplitude": 0.5790106402417438,
+    "unexplained": 0.317111317463162
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w022",
+    "t_start": 4,
+    "width": 22,
+    "amplitude": 0.5512870407116125,
+    "unexplained": 0.39025134995775523
+  },
+  {
+    "motif_id": 22,
+    "window_id": "lei3_w001",
+    "t_start": 495,
+    "width": 27,
+    "amplitude": 0.41387250487318095,
+    "unexplained": 0.39992253359577623
+  },
+  {
+    "motif_id": 22,
+    "window_id": "lei3_w024",
+    "t_start": 580,
+    "width": 27,
+    "amplitude": 0.570110097762403,
+    "unexplained": 0.38002647102179626
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w015",
+    "t_start": 587,
+    "width": 22,
+    "amplitude": 0.21865522949328253,
+    "unexplained": 0.22606221987227948
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w015",
+    "t_start": 1,
+    "width": 22,
+    "amplitude": 0.21963810498983322,
+    "unexplained": 0.24041615879952857
+  },
+  {
+    "motif_id": 22,
+    "window_id": "lei3_w021",
+    "t_start": 90,
+    "width": 27,
+    "amplitude": 0.8183348941524058,
+    "unexplained": 0.13626884222559257
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w005",
+    "t_start": 586,
+    "width": 23,
+    "amplitude": 0.49307791784946264,
+    "unexplained": 0.28178113474797817
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w015",
+    "t_start": 179,
+    "width": 23,
+    "amplitude": 0.504548370833539,
+    "unexplained": 0.26865632080909635
+  },
+  {
+    "motif_id": 13,
+    "window_id": "lei3_w020",
+    "t_start": 371,
+    "width": 29,
+    "amplitude": 0.8880551048754177,
+    "unexplained": 0.06288517086640366
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w020",
+    "t_start": 439,
+    "width": 22,
+    "amplitude": 0.2036706756805185,
+    "unexplained": 0.32490326319965745
+  },
+  {
+    "motif_id": 13,
+    "window_id": "lei3_w006",
+    "t_start": 461,
+    "width": 29,
+    "amplitude": 1.0309258361576075,
+    "unexplained": 0.007317262869252328
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w029",
+    "t_start": 251,
+    "width": 23,
+    "amplitude": 0.8089490690368935,
+    "unexplained": 0.18687682372340894
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w010",
+    "t_start": 339,
+    "width": 22,
+    "amplitude": 0.8069831410280056,
+    "unexplained": 0.39932691724497926
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w019",
+    "t_start": 0,
+    "width": 36,
+    "amplitude": 0.13907360338879465,
+    "unexplained": 0.2356657168575673
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w023",
+    "t_start": 72,
+    "width": 40,
+    "amplitude": 0.04691234430799088,
+    "unexplained": 0.2517850060337661
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w001",
+    "t_start": 295,
+    "width": 23,
+    "amplitude": 0.4214053821154733,
+    "unexplained": 0.25808373661706624
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w011",
+    "t_start": 496,
+    "width": 22,
+    "amplitude": 0.6245248395061659,
+    "unexplained": 0.2052701410532399
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w028",
+    "t_start": 63,
+    "width": 22,
+    "amplitude": 0.2357810814109574,
+    "unexplained": 0.2144521812033541
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w021",
+    "t_start": 146,
+    "width": 22,
+    "amplitude": 0.2471918677428947,
+    "unexplained": 0.21750076600170534
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w019",
+    "t_start": 495,
+    "width": 22,
+    "amplitude": 0.24732918437163773,
+    "unexplained": 0.2144161264275347
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w005",
+    "t_start": 170,
+    "width": 22,
+    "amplitude": 0.23875338472589605,
+    "unexplained": 0.2144283455899735
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w018",
+    "t_start": 310,
+    "width": 22,
+    "amplitude": 0.2437080503932524,
+    "unexplained": 0.21946604016746052
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w027",
+    "t_start": 580,
+    "width": 22,
+    "amplitude": 0.23446064070655587,
+    "unexplained": 0.21605218639910928
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w026",
+    "t_start": 565,
+    "width": 22,
+    "amplitude": 0.2464028688291341,
+    "unexplained": 0.21346538604374105
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w015",
+    "t_start": 525,
+    "width": 22,
+    "amplitude": 0.22862586235640567,
+    "unexplained": 0.22430632416243818
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w022",
+    "t_start": 167,
+    "width": 22,
+    "amplitude": 0.2394647819288671,
+    "unexplained": 0.23344233041396892
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w028",
+    "t_start": 157,
+    "width": 22,
+    "amplitude": 0.23744962360000194,
+    "unexplained": 0.21787950936456832
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w026",
+    "t_start": 95,
+    "width": 22,
+    "amplitude": 0.24500360830774764,
+    "unexplained": 0.22242959715008717
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w021",
+    "t_start": 370,
+    "width": 22,
+    "amplitude": 0.2430645553545334,
+    "unexplained": 0.21868180407267462
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w027",
+    "t_start": 486,
+    "width": 22,
+    "amplitude": 0.2444683485346678,
+    "unexplained": 0.22275796628556455
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w027",
+    "t_start": 298,
+    "width": 22,
+    "amplitude": 0.2468608598041631,
+    "unexplained": 0.23221692147184786
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w010",
+    "t_start": 453,
+    "width": 22,
+    "amplitude": 0.5824613173752222,
+    "unexplained": 0.24349626174570999
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w007",
+    "t_start": 532,
+    "width": 22,
+    "amplitude": 0.30964040480410543,
+    "unexplained": 0.2133067436972898
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w026",
+    "t_start": 285,
+    "width": 22,
+    "amplitude": 0.23882867740976527,
+    "unexplained": 0.22601447941435066
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w028",
+    "t_start": 440,
+    "width": 22,
+    "amplitude": 0.2471223940042944,
+    "unexplained": 0.23198292363603
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w007",
+    "t_start": 164,
+    "width": 23,
+    "amplitude": 0.5814394062173109,
+    "unexplained": 0.24123537984100102
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w023",
+    "t_start": 404,
+    "width": 22,
+    "amplitude": 0.24567939215052842,
+    "unexplained": 0.23510786374537673
+  },
+  {
+    "motif_id": 22,
+    "window_id": "lei3_w021",
+    "t_start": 558,
+    "width": 27,
+    "amplitude": 0.4386612342375623,
+    "unexplained": 0.23837269142461281
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w011",
+    "t_start": 583,
+    "width": 22,
+    "amplitude": 0.2399085104801721,
+    "unexplained": 0.23477590720044605
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w019",
+    "t_start": 396,
+    "width": 22,
+    "amplitude": 0.2279271403332182,
+    "unexplained": 0.231968869077953
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w028",
+    "t_start": 345,
+    "width": 22,
+    "amplitude": 0.23072938332080398,
+    "unexplained": 0.2366806085856008
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w000",
+    "t_start": 481,
+    "width": 22,
+    "amplitude": 0.22804256606561102,
+    "unexplained": 0.2574372995378185
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w017",
+    "t_start": 481,
+    "width": 22,
+    "amplitude": 0.21623742006792357,
+    "unexplained": 0.24452873376387965
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w021",
+    "t_start": 444,
+    "width": 22,
+    "amplitude": 0.24505385446537709,
+    "unexplained": 0.24347343219498
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w009",
+    "t_start": 311,
+    "width": 22,
+    "amplitude": 0.23598273613187035,
+    "unexplained": 0.23899941554736
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w020",
+    "t_start": 80,
+    "width": 22,
+    "amplitude": 0.2246349988501304,
+    "unexplained": 0.2404460549491175
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w026",
+    "t_start": 377,
+    "width": 22,
+    "amplitude": 0.2341917726682133,
+    "unexplained": 0.23656849481082268
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w021",
+    "t_start": 219,
+    "width": 22,
+    "amplitude": 0.2489923107736878,
+    "unexplained": 0.2468558781919463
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w028",
+    "t_start": 252,
+    "width": 22,
+    "amplitude": 0.233752236000055,
+    "unexplained": 0.2442819733019133
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w008",
+    "t_start": 492,
+    "width": 22,
+    "amplitude": 0.2614448690094232,
+    "unexplained": 0.2368858386112515
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w027",
+    "t_start": 201,
+    "width": 22,
+    "amplitude": 0.2303852134718079,
+    "unexplained": 0.24791326887753523
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w027",
+    "t_start": 415,
+    "width": 23,
+    "amplitude": 0.6244424727802196,
+    "unexplained": 0.2548671656582664
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w027",
+    "t_start": 391,
+    "width": 22,
+    "amplitude": 0.22547647194125112,
+    "unexplained": 0.2546698182123595
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w026",
+    "t_start": 3,
+    "width": 22,
+    "amplitude": 0.23979832816141464,
+    "unexplained": 0.2532864767636461
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w008",
+    "t_start": 207,
+    "width": 22,
+    "amplitude": 0.2862486523204817,
+    "unexplained": 0.22836803661177213
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w008",
+    "t_start": 398,
+    "width": 22,
+    "amplitude": 0.25201907869027157,
+    "unexplained": 0.24307483552264614
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w009",
+    "t_start": 159,
+    "width": 22,
+    "amplitude": 0.27740197541968,
+    "unexplained": 0.24844414182510807
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w020",
+    "t_start": 586,
+    "width": 22,
+    "amplitude": 0.1840559797054955,
+    "unexplained": 0.28911344097246333
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w019",
+    "t_start": 207,
+    "width": 22,
+    "amplitude": 0.20867691697541838,
+    "unexplained": 0.2624248920294855
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w025",
+    "t_start": 584,
+    "width": 22,
+    "amplitude": 0.20885958850281414,
+    "unexplained": 0.2707879877402187
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w021",
+    "t_start": 510,
+    "width": 22,
+    "amplitude": 0.205751968773436,
+    "unexplained": 0.27248496712720355
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w028",
+    "t_start": 27,
+    "width": 23,
+    "amplitude": 0.5128714258294352,
+    "unexplained": 0.29465963876588325
+  },
+  {
+    "motif_id": 14,
+    "window_id": "lei3_w019",
+    "t_start": 444,
+    "width": 40,
+    "amplitude": 0.39088312596478736,
+    "unexplained": 0.23315611387658636
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w028",
+    "t_start": 535,
+    "width": 22,
+    "amplitude": 0.2400906533165667,
+    "unexplained": 0.26048018480018514
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w028",
+    "t_start": 101,
+    "width": 22,
+    "amplitude": 0.21916012211042857,
+    "unexplained": 0.265975568955451
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w006",
+    "t_start": 540,
+    "width": 22,
+    "amplitude": 0.20970628260298904,
+    "unexplained": 0.28253047632571615
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w028",
+    "t_start": 195,
+    "width": 22,
+    "amplitude": 0.19449269213865522,
+    "unexplained": 0.2725909764431791
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w022",
+    "t_start": 224,
+    "width": 22,
+    "amplitude": 0.18031487091673534,
+    "unexplained": 0.293495343802603
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w006",
+    "t_start": 432,
+    "width": 23,
+    "amplitude": 0.45903339178746533,
+    "unexplained": 0.28663404568077966
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w009",
+    "t_start": 67,
+    "width": 22,
+    "amplitude": 0.3280944737390022,
+    "unexplained": 0.23845155006879631
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w029",
+    "t_start": 75,
+    "width": 23,
+    "amplitude": 0.5148102878440054,
+    "unexplained": 0.27049532814054705
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w008",
+    "t_start": 304,
+    "width": 22,
+    "amplitude": 0.3213745480066085,
+    "unexplained": 0.2551126738624566
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w028",
+    "t_start": 287,
+    "width": 22,
+    "amplitude": 0.18158388664773298,
+    "unexplained": 0.29089339524928176
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w022",
+    "t_start": 404,
+    "width": 22,
+    "amplitude": 0.21384679811921325,
+    "unexplained": 0.33618312674880235
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w014",
+    "t_start": 185,
+    "width": 22,
+    "amplitude": 0.2071378614363984,
+    "unexplained": 0.30162495195857303
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w014",
+    "t_start": 132,
+    "width": 40,
+    "amplitude": 0.4198735901537831,
+    "unexplained": 0.2717511711000599
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w000",
+    "t_start": 127,
+    "width": 22,
+    "amplitude": 0.17296208890359296,
+    "unexplained": 0.3249955560589546
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w002",
+    "t_start": 68,
+    "width": 22,
+    "amplitude": 0.21662780898937606,
+    "unexplained": 0.30174347958402264
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w002",
+    "t_start": 302,
+    "width": 22,
+    "amplitude": 0.19947879200925445,
+    "unexplained": 0.3161580620108121
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w014",
+    "t_start": 258,
+    "width": 23,
+    "amplitude": 0.4976096000174173,
+    "unexplained": 0.2929606195867999
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w009",
+    "t_start": 347,
+    "width": 22,
+    "amplitude": 0.3754812765337928,
+    "unexplained": 0.2293735107213767
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w001",
+    "t_start": 381,
+    "width": 22,
+    "amplitude": 0.6376148029632311,
+    "unexplained": 0.35607119084149746
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w006",
+    "t_start": 507,
+    "width": 22,
+    "amplitude": 0.14798052290753258,
+    "unexplained": 0.3330207079552046
+  },
+  {
+    "motif_id": 22,
+    "window_id": "lei3_w003",
+    "t_start": 194,
+    "width": 27,
+    "amplitude": 0.28730785254689256,
+    "unexplained": 0.3139081061604938
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w007",
+    "t_start": 437,
+    "width": 22,
+    "amplitude": 0.3754430172471053,
+    "unexplained": 0.25119876738593516
+  },
+  {
+    "motif_id": 6,
+    "window_id": "lei3_w025",
+    "t_start": 250,
+    "width": 36,
+    "amplitude": 0.39209947107688375,
+    "unexplained": 0.30758738924064727
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w024",
+    "t_start": 123,
+    "width": 22,
+    "amplitude": 0.1455737266395697,
+    "unexplained": 0.3425826473914437
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w024",
+    "t_start": 156,
+    "width": 22,
+    "amplitude": 0.19859874362274435,
+    "unexplained": 0.337788042611915
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w009",
+    "t_start": 545,
+    "width": 22,
+    "amplitude": 0.19354913501261245,
+    "unexplained": 0.3672786701691104
+  },
+  {
+    "motif_id": 14,
+    "window_id": "lei3_w029",
+    "t_start": 180,
+    "width": 40,
+    "amplitude": 0.5182955468966873,
+    "unexplained": 0.348062262007017
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w019",
+    "t_start": 322,
+    "width": 23,
+    "amplitude": 0.6698452110056204,
+    "unexplained": 0.12373298865092448
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w018",
+    "t_start": 357,
+    "width": 23,
+    "amplitude": 0.540571308283367,
+    "unexplained": 0.22224162009638634
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w000",
+    "t_start": 44,
+    "width": 22,
+    "amplitude": 0.18658050261832484,
+    "unexplained": 0.3513650065921021
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w027",
+    "t_start": 161,
+    "width": 23,
+    "amplitude": 0.6796373672119967,
+    "unexplained": 0.16670919869076922
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w027",
+    "t_start": 108,
+    "width": 22,
+    "amplitude": 0.18369058983307102,
+    "unexplained": 0.3558276798804158
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w018",
+    "t_start": 18,
+    "width": 22,
+    "amplitude": 0.18152500226836543,
+    "unexplained": 0.3567653467763458
+  },
+  {
+    "motif_id": 22,
+    "window_id": "lei3_w003",
+    "t_start": 113,
+    "width": 27,
+    "amplitude": 0.37913120315521337,
+    "unexplained": 0.39217327427002446
+  },
+  {
+    "motif_id": 10,
+    "window_id": "lei3_w019",
+    "t_start": 162,
+    "width": 31,
+    "amplitude": 0.4384661987571827,
+    "unexplained": 0.2559449147689965
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w006",
+    "t_start": 582,
+    "width": 22,
+    "amplitude": 0.5558183427944544,
+    "unexplained": 0.38137118137850146
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w025",
+    "t_start": 342,
+    "width": 22,
+    "amplitude": 0.1747271259371361,
+    "unexplained": 0.3729118061048327
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w027",
+    "t_start": 271,
+    "width": 22,
+    "amplitude": 0.1727648275721154,
+    "unexplained": 0.3765265122924918
+  },
+  {
+    "motif_id": 13,
+    "window_id": "lei3_w020",
+    "t_start": 554,
+    "width": 29,
+    "amplitude": 0.600455210569093,
+    "unexplained": 0.15849629544933294
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w018",
+    "t_start": 436,
+    "width": 23,
+    "amplitude": 0.47928650550515023,
+    "unexplained": 0.32340912773395153
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w013",
+    "t_start": 112,
+    "width": 23,
+    "amplitude": 0.43577118120523795,
+    "unexplained": 0.37366096394816195
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w020",
+    "t_start": 294,
+    "width": 23,
+    "amplitude": 0.528986993565581,
+    "unexplained": 0.30645838768920064
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w013",
+    "t_start": 163,
+    "width": 22,
+    "amplitude": 0.1684308956387884,
+    "unexplained": 0.399745989587737
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w021",
+    "t_start": 392,
+    "width": 22,
+    "amplitude": 0.5845455240925047,
+    "unexplained": 0.3623303089198008
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w020",
+    "t_start": 324,
+    "width": 23,
+    "amplitude": 0.637690785117998,
+    "unexplained": 0.2775253627927257
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w025",
+    "t_start": 536,
+    "width": 22,
+    "amplitude": 0.7355978776157985,
+    "unexplained": 0.3578835635318972
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w028",
+    "t_start": 571,
+    "width": 22,
+    "amplitude": 0.20495641886899937,
+    "unexplained": 0.38194791765584457
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w026",
+    "t_start": 208,
+    "width": 23,
+    "amplitude": 0.5880338360274062,
+    "unexplained": 0.24107050049171302
+  },
+  {
+    "motif_id": 14,
+    "window_id": "lei3_w007",
+    "t_start": 113,
+    "width": 40,
+    "amplitude": 0.8705779912096301,
+    "unexplained": 0.12016637809836772
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w028",
+    "t_start": 0,
+    "width": 23,
+    "amplitude": 0.6740496669482108,
+    "unexplained": 0.3014590843947083
+  },
+  {
+    "motif_id": 30,
+    "window_id": "lei3_w013",
+    "t_start": 356,
+    "width": 40,
+    "amplitude": 0.6688725506553689,
+    "unexplained": 0.20203886440134375
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w027",
+    "t_start": 352,
+    "width": 23,
+    "amplitude": 0.6744910680745416,
+    "unexplained": 0.19588145542219776
+  },
+  {
+    "motif_id": 13,
+    "window_id": "lei3_w022",
+    "t_start": 194,
+    "width": 29,
+    "amplitude": 0.6095423274416849,
+    "unexplained": 0.19543390944621286
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w007",
+    "t_start": 338,
+    "width": 22,
+    "amplitude": 0.4973654414292748,
+    "unexplained": 0.3421664533316028
+  },
+  {
+    "motif_id": 22,
+    "window_id": "lei3_w020",
+    "t_start": 194,
+    "width": 27,
+    "amplitude": 0.4442055915292898,
+    "unexplained": 0.3744906632881306
+  },
+  {
+    "motif_id": 22,
+    "window_id": "lei3_w009",
+    "t_start": 568,
+    "width": 27,
+    "amplitude": 0.45357097602864804,
+    "unexplained": 0.34274624053087194
+  },
+  {
+    "motif_id": 13,
+    "window_id": "lei3_w018",
+    "t_start": 526,
+    "width": 29,
+    "amplitude": 0.6344968682377705,
+    "unexplained": 0.19985216683584386
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w026",
+    "t_start": 490,
+    "width": 22,
+    "amplitude": 0.7404685769175734,
+    "unexplained": 0.3833345332929757
+  },
+  {
+    "motif_id": 22,
+    "window_id": "lei3_w020",
+    "t_start": 412,
+    "width": 27,
+    "amplitude": 0.5389763695024266,
+    "unexplained": 0.39174174346158075
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w000",
+    "t_start": 157,
+    "width": 22,
+    "amplitude": 0.8477442904342544,
+    "unexplained": 0.3348422846096999
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w026",
+    "t_start": 26,
+    "width": 22,
+    "amplitude": 0.9276604935784643,
+    "unexplained": 0.11793581408585044
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w020",
+    "t_start": 348,
+    "width": 23,
+    "amplitude": 0.5532468972640275,
+    "unexplained": 0.31192128021858445
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w026",
+    "t_start": 308,
+    "width": 22,
+    "amplitude": 0.9492735960620962,
+    "unexplained": 0.13490792643077576
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w019",
+    "t_start": 517,
+    "width": 23,
+    "amplitude": 0.5139451791045556,
+    "unexplained": 0.3822932207176795
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w026",
+    "t_start": 117,
+    "width": 22,
+    "amplitude": 0.8411097756978108,
+    "unexplained": 0.23175757318704643
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w010",
+    "t_start": 117,
+    "width": 23,
+    "amplitude": 0.8843961029682519,
+    "unexplained": 0.2177761108143966
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w000",
+    "t_start": 66,
+    "width": 22,
+    "amplitude": 0.9066568691262398,
+    "unexplained": 0.3095617478833538
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w026",
+    "t_start": 401,
+    "width": 22,
+    "amplitude": 0.9240008368680479,
+    "unexplained": 0.16165937708946554
+  },
+  {
+    "motif_id": 4,
+    "window_id": "lei3_w026",
+    "t_start": 587,
+    "width": 22,
+    "amplitude": 0.7792782135959232,
+    "unexplained": 0.3653159514924882
+  },
+  {
+    "motif_id": 7,
+    "window_id": "lei3_w019",
+    "t_start": 37,
+    "width": 23,
+    "amplitude": 0.7217931446048969,
+    "unexplained": 0.372348331353603
+  },
+  {
+    "motif_id": 22,
+    "window_id": "lei3_w001",
+    "t_start": 268,
+    "width": 27,
+    "amplitude": 0.8372119233168459,
+    "unexplained": 0.25886598513383646
+  },
+  {
+    "motif_id": 22,
+    "window_id": "lei3_w010",
+    "t_start": 426,
+    "width": 27,
+    "amplitude": 0.8281105001344411,
+    "unexplained": 0.27500609164747797
+  },
+  {
+    "motif_id": 33,
+    "window_id": "lei3_w017",
+    "t_start": 237,
+    "width": 37,
+    "amplitude": 0.21719268543010115,
+    "unexplained": 0.3781094293727461
+  },
+  {
+    "motif_id": 33,
+    "window_id": "lei3_w029",
+    "t_start": 2,
+    "width": 37,
+    "amplitude": 0.22284076435827097,
+    "unexplained": 0.3924287865953721
+  },
+  {
+    "motif_id": 33,
+    "window_id": "lei3_w024",
+    "t_start": 344,
+    "width": 37,
+    "amplitude": 0.413423774515202,
+    "unexplained": 0.3456786438810007
+  },
+  {
+    "motif_id": 33,
+    "window_id": "lei3_w020",
+    "t_start": 157,
+    "width": 37,
+    "amplitude": 0.7147141076199489,
+    "unexplained": 0.23331795727953109
+  },
+  {
+    "motif_id": 33,
+    "window_id": "lei3_w024",
+    "t_start": 230,
+    "width": 37,
+    "amplitude": 0.4157438588913942,
+    "unexplained": 0.3370475671840526
+  },
+  {
+    "motif_id": 33,
+    "window_id": "lei3_w024",
+    "t_start": 484,
+    "width": 37,
+    "amplitude": 0.4714708895810245,
+    "unexplained": 0.3323285008445144
+  },
+  {
+    "motif_id": 33,
+    "window_id": "lei3_w007",
+    "t_start": 66,
+    "width": 37,
+    "amplitude": 0.7760374541922284,
+    "unexplained": 0.14155202707055936
+  },
+  {
+    "motif_id": 33,
+    "window_id": "lei3_w002",
+    "t_start": 171,
+    "width": 37,
+    "amplitude": 0.8171996462629616,
+    "unexplained": 0.10424017558820296
+  },
+  {
+    "motif_id": 33,
+    "window_id": "lei3_w020",
+    "t_start": 469,
+    "width": 37,
+    "amplitude": 0.697806301441892,
+    "unexplained": 0.35053181972039843
+  },
+  {
+    "motif_id": 33,
+    "window_id": "lei3_w010",
+    "t_start": 266,
+    "width": 37,
+    "amplitude": 0.7199529630752405,
+    "unexplained": 0.32568729506359456
+  }
+]

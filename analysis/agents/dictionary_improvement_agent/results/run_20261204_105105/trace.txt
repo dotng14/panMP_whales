@@ -1,0 +1,25 @@
+Starting dictionary_improvement_agent year=2023 n_train=10 n_test=10 energy_threshold=0.15 provider=anthropic max_steps=100
+store=/tmp/dict_improv_sonnet_20261204_105105
+audit=/tmp/dict_improv_sonnet_20261204_105105/runs/dictionary_improvement/2023/runs.jsonl
+
+=== LLM ===
+→ tool configure_data({"year": 2023, "n_train": 2, "n_test": 2, "energy_threshold": 0.15, "seed": 0})
+← configure_data ok=True {}
+
+=== LLM ===
+→ tool build({"method": "randomized", "n_atoms": 10, "seed": 0})
+← build ok=True {"mutated": true, "n_new": 6, "method": "randomized", "note": "dict_learning randomized-build on train spans; unit-L2 normalized seeds; wrote mean+template atoms"}
+
+=== LLM ===
+→ tool refine({"n_iters": 5})
+[refine] Iter  0: placements=  288, cov=0.0741, mean_unexp=0.1433, n_atoms=6 (0.5s)
+[refine] Iter  1: placements=  233, cov=0.0572, mean_unexp=0.1673, n_atoms=3, dropped=[0, 1, 2] (0.4s)
+[refine] Iter  2: placements=  288, cov=0.0709, mean_unexp=0.1520, n_atoms=3 (0.3s)
+[refine] Iter  3: placements=  236, cov=0.0580, mean_unexp=0.1563, n_atoms=3 (0.3s)
+[refine] Iter  4: placements=  288, cov=0.0706, mean_unexp=0.1487, n_atoms=3 (0.3s)
+[refine] Iter  5: placements=  230, cov=0.0564, mean_unexp=0.1558, n_atoms=3 (0.3s)
+← refine ok=True {"mutated": true, "n_iters": 5, "note": "recorded refine_iters=5", "dropped": [0, 1, 2], "gpu_refine": {"ok": true, "n_iters": 5, "min_placements": 10, "n_atoms_before": 6, "n_atoms": 3, "dropped_ids": [0, 1, 2], "history_len": 7}, "metrics": {"coverage": 0.025, "mean_unexplained": 0.29, "median_runner_up_gap": 0.05, "effective_atoms": 6.0, "n_atoms": 6.0, "min_window_coverage": 0.0, "max_min_coverage_ratio": 1.0}}
+
+=== LLM ===
+Coverage is low; build more.
+→ tool build({"method": "pan", "n_atoms": 20, "seed": 1})

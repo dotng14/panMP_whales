@@ -1,0 +1,30 @@
+{
+  "metrics": {
+    "coverage": 0.7025405947819741,
+    "mean_unexplained": 0.23176319012988914,
+    "median_runner_up_gap": 0.776723820335595,
+    "effective_atoms": 24.0,
+    "min_window_coverage": 0.6748312351760628,
+    "max_min_coverage_ratio": 1000000000.0
+  },
+  "diagnostics": {
+    "source": "gpu_run_placement",
+    "n_placements": 2868,
+    "per_span": [
+      {
+        "span_id": 0,
+        "n_placements": 1497,
+        "coverage": 0.7302499543878854,
+        "mean_unexplained": 0.22375656594418897,
+        "median_unexplained": 0.21894294964760563
+      },
+      {
+        "span_id": 1,
+        "n_placements": 1371,
+        "coverage": 0.6748312351760628,
+        "mean_unexplained": 0.24050565286219633,
+        "median_unexplained": 0.2365184605259104
+      }
+    ]
+  }
+}
