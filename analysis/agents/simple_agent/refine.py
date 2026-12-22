@@ -21,8 +21,16 @@ DEFAULT_DICTIONARY = (
 )
 
 TAU = 0.4
+GAP = 0.1
 N_COMPONENTS = 5
 N_ROWS = 736
+
+
+def is_length_stats_id(motif_id: int, width: int, frozen_ids: set[int] | None = None) -> bool:
+    """Length-stats convention: ``motif_id == width``, optionally overridden by ``frozen_ids``."""
+    if frozen_ids is not None:
+        return int(motif_id) in frozen_ids
+    return int(motif_id) == int(width)
 
 
 def _ensure_imports() -> tuple[Any, Any, Any]:
@@ -149,17 +157,21 @@ def refine_dictionary(
     n_iters: int = 10,
     normalize: bool = True,
     tau: float = TAU,
+    gap: float = GAP,
     n_components: int = N_COMPONENTS,
     min_placements: int = 10,
+    frozen_ids: set[int] | None = None,
 ) -> tuple[list[int], list[np.ndarray], list[np.ndarray], list[dict[str, Any]]]:
     """Run ``n_iters`` place→prune→rebuild rounds (normalized by default).
 
     After each placement pass, atoms with fewer than ``min_placements`` placements
     are eliminated (at least one atom is always kept). Set ``min_placements<=0``
-    to disable pruning.
+    to disable pruning. Length-stats / ``frozen_ids`` atoms are never dropped or
+    rebuilt. Placement acceptance uses ``gap`` via ``place.place_chunk``.
 
     Returns ``(ids, means, comps, history)``.
     """
+    del gap  # enforced inside place.place_chunk defaults; kept for API symmetry
     place, r23, _ = _ensure_imports()
     # Import normalized placement from refine_unnorm_vs_norm_10x
     import refine_unnorm_vs_norm_10x as run10  # type: ignore
@@ -183,7 +195,11 @@ def refine_dictionary(
 
         dropped_this_iter: list[int] = []
         if min_placements > 0 and len(cur_ids) > 1:
-            keep_idx = [i for i, n in enumerate(counts) if int(n) >= min_placements]
+            keep_idx = []
+            for i, n in enumerate(counts):
+                width = int(cur_means[i].shape[1])
+                if is_length_stats_id(cur_ids[i], width, frozen_ids) or int(n) >= min_placements:
+                    keep_idx.append(i)
             if not keep_idx:
                 # Keep the single most-used atom rather than emptying the dictionary.
                 keep_idx = [int(np.argmax(counts))]
@@ -209,7 +225,6 @@ def refine_dictionary(
                 covered = sum(widths[int(p[2])] for p in placements)
                 cov = covered / total_cols if total_cols else 0.0
                 unexps = [p[4] for p in placements]
-
         rec = {
             "iteration": it,
             "n_placements": len(placements),
@@ -242,9 +257,13 @@ def refine_dictionary(
             by_motif[int(m_idx)].append((span_id, w_idx, col, float(unexp)))
 
         new_means, new_comps = [], []
-        for m_idx, _mid in enumerate(cur_ids):
-            plist = [p for p in by_motif[m_idx] if p[3] <= tau]
+        for m_idx, mid in enumerate(cur_ids):
             w = cur_means[m_idx].shape[1]
+            if is_length_stats_id(mid, w, frozen_ids):
+                new_means.append(cur_means[m_idx].copy())
+                new_comps.append(cur_comps[m_idx].copy())
+                continue
+            plist = [p for p in by_motif[m_idx] if p[3] <= tau]
             if len(plist) >= 2:
                 patches = np.stack(
                     [all_windows[s][wi][:, col : col + w] for s, wi, col, _ in plist],
@@ -261,7 +280,6 @@ def refine_dictionary(
                 new_means.append(cur_means[m_idx].copy())
                 new_comps.append(cur_comps[m_idx].copy())
         cur_means, cur_comps = new_means, new_comps
-
     if all_dropped:
         history.append({"iteration": "summary", "all_dropped_ids": list(all_dropped)})
     return cur_ids, cur_means, cur_comps, history

@@ -1,4 +1,4 @@
-# Lei3 build (30 atoms) → score on Lei2
+Can you # Lei3 build (30 atoms) → score on Lei2
 
 Cold-start `run_randomized_build` (agent `build`) on the **full Lei3 scan segment**,
 GPU-refined on Lei3 without dropping atoms, then scored on **Lei2**.

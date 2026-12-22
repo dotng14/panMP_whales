@@ -1,0 +1,35 @@
+Loading train49950 @ 49950s (2023-04-26 19:41:15) n_win=48...
+  shape (736, 609)
+Loading test53550 @ 53550s (2023-04-26 20:41:15) n_win=48...
+  shape (736, 609)
+Loading train57150 @ 57150s (2023-04-26 21:41:15) n_win=48...
+  shape (736, 609)
+Loading test60750 @ 60750s (2023-04-26 22:41:15) n_win=48...
+  shape (736, 609)
+energy detections: 3840
+Training learn_limited_overlap normalize=True gap=0.01 tau_bg=0.0 k=2 bg_per_width=True max_empty_passes=5 max_learned=30 on 96 train windows (test held out: 96)...
+train done 1147.5s stop=no_survivors total=54 learned=23 background=31 place=1314 cov=0.2723
+  pass {'outer': 1, 'n_sampled': 45, 'n_motifs': 2, 'n_placements': 276, 'coverage': 0.04448891625615763, 'seed_policy': 'residual_uncovered'}
+  pass {'outer': 2, 'n_sampled': 60, 'n_motifs': 7, 'n_placements': 430, 'coverage': 0.15188834154351397, 'seed_policy': 'residual_uncovered'}
+  pass {'outer': 3, 'n_sampled': 60, 'n_motifs': 6, 'n_placements': 240, 'coverage': 0.20797413793103448, 'seed_policy': 'residual_uncovered'}
+  pass {'outer': 4, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 1, 'seed_policy': 'residual_uncovered'}
+  pass {'outer': 5, 'n_sampled': 60, 'n_motifs': 1, 'n_placements': 20, 'coverage': 0.20968459222769567, 'seed_policy': 'residual_uncovered'}
+  pass {'outer': 6, 'n_sampled': 60, 'n_motifs': 3, 'n_placements': 180, 'coverage': 0.24782772304324027, 'seed_policy': 'residual_uncovered'}
+  pass {'outer': 7, 'n_sampled': 60, 'n_motifs': 3, 'n_placements': 136, 'coverage': 0.26412835249042144, 'seed_policy': 'residual_uncovered'}
+  pass {'outer': 8, 'n_sampled': 60, 'n_motifs': 1, 'n_placements': 32, 'coverage': 0.2723385331143952, 'seed_policy': 'residual_uncovered'}
+  pass {'outer': 9, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 1, 'seed_policy': 'residual_uncovered'}
+  pass {'outer': 10, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 2, 'seed_policy': 'residual_uncovered'}
+  pass {'outer': 11, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 3, 'seed_policy': 'residual_uncovered'}
+  pass {'outer': 12, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 4, 'seed_policy': 'residual_uncovered'}
+  pass {'outer': 13, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 5, 'seed_policy': 'residual_uncovered'}
+/home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/results/lei23_df20_2h_alt_normalized_bgap_m0p2/build_and_score.py:94: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "produced_utc": datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC"),
+eval train: explain+pursuit (54 motifs, 96 wins)...
+eval train: gate fails novelty=1271169 diversity=1260217 either=1279934
+eval train: cov=0.3564 place=1848 gap=0.07716892069683479 (307.6s)
+eval test: explain+pursuit (54 motifs, 96 wins)...
+eval test: gate fails novelty=1275168 diversity=1263764 either=1281497
+eval test: cov=0.3049 place=1650 gap=0.0 (298.2s)
+wrote /home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/results/lei23_df20_2h_alt_normalized_bgap_m0p2/GAP_VIOLATION_STATS.md
+wrote /home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/results/lei23_df20_2h_alt_normalized_bgap_m0p2/SUMMARY.md
+DONE

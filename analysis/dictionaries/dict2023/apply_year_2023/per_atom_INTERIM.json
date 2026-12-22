@@ -1,0 +1,155 @@
+[
+  {
+    "motif_id": 45,
+    "width": 31,
+    "is_length_stats": false,
+    "n_placements": 251651,
+    "coverage": 0.7004495307339456,
+    "median_gap": 0.0,
+    "median_diversity_gap": 0.09494472669562093
+  },
+  {
+    "motif_id": 47,
+    "width": 20,
+    "is_length_stats": false,
+    "n_placements": 7002,
+    "coverage": 0.01257385930207,
+    "median_gap": 0.0,
+    "median_diversity_gap": 0.11042498636589854
+  },
+  {
+    "motif_id": 153,
+    "width": 11,
+    "is_length_stats": false,
+    "n_placements": 3663,
+    "coverage": 0.0036178128595994465,
+    "median_gap": 0.0,
+    "median_diversity_gap": 0.10044171907827981
+  },
+  {
+    "motif_id": 55,
+    "width": 22,
+    "is_length_stats": false,
+    "n_placements": 1533,
+    "coverage": 0.0030281775122937217,
+    "median_gap": 0.0,
+    "median_diversity_gap": 0.11907230186237872
+  },
+  {
+    "motif_id": 54,
+    "width": 11,
+    "is_length_stats": false,
+    "n_placements": 3021,
+    "coverage": 0.0029837326368686674,
+    "median_gap": 0.03125500072557508,
+    "median_diversity_gap": 0.17843638081065005
+  },
+  {
+    "motif_id": 46,
+    "width": 10,
+    "is_length_stats": false,
+    "n_placements": 3232,
+    "coverage": 0.0029019361085611426,
+    "median_gap": 0.0,
+    "median_diversity_gap": 0.07381456911624845
+  },
+  {
+    "motif_id": 53,
+    "width": 24,
+    "is_length_stats": false,
+    "n_placements": 1321,
+    "coverage": 0.002846626930254408,
+    "median_gap": 0.0455430226798853,
+    "median_diversity_gap": 0.20114728684688
+  },
+  {
+    "motif_id": 52,
+    "width": 10,
+    "is_length_stats": false,
+    "n_placements": 2654,
+    "coverage": 0.0023829636237998985,
+    "median_gap": 0.0,
+    "median_diversity_gap": 0.12805456209218974
+  },
+  {
+    "motif_id": 42,
+    "width": 40,
+    "is_length_stats": false,
+    "n_placements": 135,
+    "coverage": 0.0004848531864551414,
+    "median_gap": 0.0,
+    "median_diversity_gap": 0.09095464712408086
+  },
+  {
+    "motif_id": 184,
+    "width": 40,
+    "is_length_stats": false,
+    "n_placements": 126,
+    "coverage": 0.0004525296406914653,
+    "median_gap": 0.0,
+    "median_diversity_gap": 0.040530552640369255
+  },
+  {
+    "motif_id": 50,
+    "width": 14,
+    "is_length_stats": false,
+    "n_placements": 303,
+    "coverage": 0.00038087911424864997,
+    "median_gap": 0.10566276461153423,
+    "median_diversity_gap": 0.20595979163560774
+  },
+  {
+    "motif_id": 41,
+    "width": 38,
+    "is_length_stats": false,
+    "n_placements": 86,
+    "coverage": 0.00029342596543248183,
+    "median_gap": 0.0516649444386888,
+    "median_diversity_gap": 0.09692457213787053
+  },
+  {
+    "motif_id": 43,
+    "width": 36,
+    "is_length_stats": false,
+    "n_placements": 57,
+    "coverage": 0.00018424421085295372,
+    "median_gap": 0.0,
+    "median_diversity_gap": 0.07456005639857999
+  },
+  {
+    "motif_id": 48,
+    "width": 24,
+    "is_length_stats": false,
+    "n_placements": 53,
+    "coverage": 0.0001142098616983222,
+    "median_gap": 0.0,
+    "median_diversity_gap": 0.06193463645233199
+  },
+  {
+    "motif_id": 457,
+    "width": 39,
+    "is_length_stats": false,
+    "n_placements": 17,
+    "coverage": 5.9529196781436807e-05,
+    "median_gap": 0.06555994341316318,
+    "median_diversity_gap": 0.1704617618677493
+  },
+  {
+    "motif_id": 49,
+    "width": 26,
+    "is_length_stats": false,
+    "n_placements": 10,
+    "coverage": 2.3344783051543843e-05,
+    "median_gap": 0.10465636402612805,
+    "median_diversity_gap": 0.31095345078886244
+  },
+  {
+    "motif_id": 51,
+    "width": 17,
+    "is_length_stats": false,
+    "n_placements": 15,
+    "coverage": 2.2895844915937233e-05,
+    "median_gap": 0.23743881138934697,
+    "median_diversity_gap": 0.23743881138934697
+  }
+]

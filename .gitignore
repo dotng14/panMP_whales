@@ -71,3 +71,5 @@ pre_processing/c/energy_filter
 # When adding new large artifacts, append them here and `git rm --cached` if tracked.)
 analysis/dict_HMM/find_songs/siteH_all_songs/energy_segments.csv
 analysis/matrix_profile/replicate_report/cache_193500/coeffs_10hz.npz
+analysis/dictionaries/dict2023/apply_year_2023/hours.jsonl
+analysis/dict_HMM/find_songs/c/build/song_model.bin

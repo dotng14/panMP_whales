@@ -1,0 +1,25 @@
+load train 2022-01-10 03:45:00 energy 0.370
+load test 2022-01-10 04:45:00 energy 0.408
+load train 2022-01-10 05:45:00 energy 0.404
+load test 2022-01-10 06:45:00 energy 0.340
+load train 2022-01-10 07:45:00 energy 0.348
+load test 2022-01-10 08:45:00 energy 0.349
+load train 2022-01-10 09:45:00 energy 0.378
+load test 2022-01-10 10:45:00 energy 0.389
+load train 2022-01-10 11:45:00 energy 0.376
+load test 2022-01-10 12:45:00 energy 0.408
+background 31 widths; warm atoms 17
+dict2023 as-is: train 0.4170 test 0.4387
+iter 1: refit 15/17 on 5862 placements → train cov 0.4615 (min step cos 0.6928383496647418)
+iter 2: refit 15/17 on 5503 placements → train cov 0.5031 (min step cos 0.9161948040095208)
+iter 3: refit 15/17 on 5800 placements → train cov 0.5312 (min step cos 0.9669150635484555)
+iter 4: refit 15/17 on 6227 placements → train cov 0.5467 (min step cos 0.9854260566528728)
+iter 5: refit 15/17 on 6588 placements → train cov 0.5647 (min step cos 0.9912405621335021)
+iter 6: refit 15/17 on 6957 placements → train cov 0.5755 (min step cos 0.9904585223590711)
+iter 7: refit 15/17 on 7183 placements → train cov 0.5771 (min step cos 0.9879104567665791)
+iter 8: refit 15/17 on 7193 placements → train cov 0.5810 (min step cos 0.9903160899907482)
+iter 9: refit 15/17 on 7241 placements → train cov 0.5856 (min step cos 0.9763830479871066)
+iter 10: refit 15/17 on 7311 placements → train cov 0.5898 (min step cos 0.9917535888664796)
+/home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/results/dict2022_adapt/build_and_score.py:415: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "produced_utc": datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC"),
+done in 234s → /home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/results/dict2022_adapt/SUMMARY.md

@@ -1,0 +1,17 @@
+{
+  "dictionary": "/home/yfreund/projects/panMP_whales/analysis/dictionaries/dict2023",
+  "name": "dict2023",
+  "year": 2023,
+  "wav_globs": [
+    "/mnt/sdb/SiteH/*/*_df20/*_df20.x.wav"
+  ],
+  "knobs": {
+    "k": 1,
+    "eps": 0.01,
+    "tau": 0.7,
+    "gap": 0.05,
+    "tau_bg": -0.12,
+    "runner_shift": 3
+  },
+  "n_blocks": 8341
+}

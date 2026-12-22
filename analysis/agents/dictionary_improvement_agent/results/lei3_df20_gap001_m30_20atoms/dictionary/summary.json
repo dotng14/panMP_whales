@@ -1,0 +1,497 @@
+{
+  "name": "lei3_df20_gap001_m30_20atoms",
+  "wav": "/mnt/sdb/SiteH/SOCAL_H_76/SOCAL_H_76_disk01_df20/SOCAL_H_76_230426_054845_df20.x.wav",
+  "train_blocks": [
+    49950.0,
+    64350.0
+  ],
+  "block_sec": 7200.0,
+  "score_train_segment": {
+    "label": "Lei3",
+    "start_sec": 72000.0,
+    "duration_sec": 2250.0
+  },
+  "score_test_segment": {
+    "label": "Lei2",
+    "start_sec": 69750.0,
+    "duration_sec": 2250.0
+  },
+  "stop_reason": "max_learned",
+  "coverage": 0.2683873836891078,
+  "n_motifs": 47,
+  "n_learned": 20,
+  "n_length_stats": 27,
+  "n_placements": 825,
+  "train_wall_sec": 2058.6024298667908,
+  "knobs": {
+    "k": 1,
+    "eps": 0.01,
+    "w_min": 10,
+    "w_max": 40,
+    "m": 30,
+    "n_min": 5,
+    "refine_iters": 2,
+    "tau": 0.4,
+    "gap": 0.01,
+    "runner_shift": 3,
+    "max_learned": 20,
+    "n_components": 5,
+    "normalize_patches": true,
+    "seed": 0
+  },
+  "passes": [
+    {
+      "outer": 1,
+      "n_sampled": 30,
+      "n_motifs": 10,
+      "n_placements": 359,
+      "coverage": 0.1437807881773399
+    },
+    {
+      "outer": 2,
+      "n_sampled": 30,
+      "n_motifs": 6,
+      "n_placements": 215,
+      "coverage": 0.2041341680350301
+    },
+    {
+      "outer": 3,
+      "n_sampled": 30,
+      "n_motifs": 3,
+      "n_placements": 69,
+      "coverage": 0.22515565134099616
+    },
+    {
+      "outer": 4,
+      "n_sampled": 30,
+      "n_motifs": 5,
+      "n_placements": 143,
+      "coverage": 0.2683873836891078
+    }
+  ],
+  "motifs": [
+    {
+      "motif_id": 14,
+      "width": 14,
+      "n_freq": 736,
+      "n_components": 4,
+      "n_placements": 29,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 15,
+      "width": 15,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 1,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 16,
+      "width": 16,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 2,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 17,
+      "width": 17,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 0,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 18,
+      "width": 18,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 4,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 19,
+      "width": 19,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 3,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 20,
+      "width": 20,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 1,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 21,
+      "width": 21,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 3,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 22,
+      "width": 22,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 1,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 23,
+      "width": 23,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 24,
+      "width": 24,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 22,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 25,
+      "width": 25,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 11,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 26,
+      "width": 26,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 9,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 27,
+      "width": 27,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 7,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 28,
+      "width": 28,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 28,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 29,
+      "width": 29,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 6,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 30,
+      "width": 30,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 31,
+      "width": 31,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 2,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 32,
+      "width": 32,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 4,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 33,
+      "width": 33,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 3,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 34,
+      "width": 34,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 2,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 35,
+      "width": 35,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 3,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 36,
+      "width": 36,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 9,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 37,
+      "width": 37,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 1,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 38,
+      "width": 38,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 0,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 39,
+      "width": 39,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 0,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 40,
+      "width": 40,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 3,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 43,
+      "width": 35,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 21,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 45,
+      "width": 34,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 21,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 47,
+      "width": 35,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 36,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 52,
+      "width": 37,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 76,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 53,
+      "width": 37,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 6,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 56,
+      "width": 35,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 55,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 60,
+      "width": 31,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 57,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 64,
+      "width": 40,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 23,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 68,
+      "width": 40,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 38,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 70,
+      "width": 33,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 26,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 71,
+      "width": 34,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 45,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 72,
+      "width": 37,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 25,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 74,
+      "width": 28,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 79,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 83,
+      "width": 35,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 13,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 97,
+      "width": 33,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 22,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 98,
+      "width": 39,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 31,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 101,
+      "width": 39,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 42,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 102,
+      "width": 30,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 17,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 112,
+      "width": 31,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 10,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 139,
+      "width": 40,
+      "n_freq": 736,
+      "n_components": 5,
+      "n_placements": 18,
+      "frozen": false,
+      "is_length_stats": false
+    }
+  ]
+}

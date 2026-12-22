@@ -1,0 +1,35 @@
+Loading train49950 @ 49950s (2023-04-26 19:41:15) n_win=48...
+  shape (736, 609)
+Loading test53550 @ 53550s (2023-04-26 20:41:15) n_win=48...
+  shape (736, 609)
+Loading train57150 @ 57150s (2023-04-26 21:41:15) n_win=48...
+  shape (736, 609)
+Loading test60750 @ 60750s (2023-04-26 22:41:15) n_win=48...
+  shape (736, 609)
+energy detections: 3840
+Training learn_limited_overlap normalize=True gap=0.05 tau_bg=-0.16 k=1 affinity_rho=0.85 bg_per_width=True max_empty_passes=10 max_learned=30 on 96 train windows (test held out: 96)...
+train done 1047.4s stop=no_survivors total=38 learned=7 background=31 place=947 cov=0.4411
+  pass {'outer': 1, 'n_sampled': 45, 'n_motifs': 4, 'n_placements': 846, 'coverage': 0.41924945265462504, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 45, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 45}, 'pruned_motif_ids': []}
+  pass {'outer': 2, 'n_sampled': 60, 'n_motifs': 1, 'n_placements': 80, 'coverage': 0.43430145046524354, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}, 'pruned_motif_ids': []}
+  pass {'outer': 3, 'n_sampled': 60, 'n_motifs': 2, 'n_placements': 21, 'coverage': 0.4411261631089217, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}, 'pruned_motif_ids': []}
+  pass {'outer': 4, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 1, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 5, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 2, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 6, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 3, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 7, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 4, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 8, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 5, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 9, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 6, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 10, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 7, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 11, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 8, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 12, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 9, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 13, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 10, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+/home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/results/lei23_df20_2h_alt_normalized_covsep_cplus4/build_and_score.py:96: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "produced_utc": datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC"),
+eval train: explain+pursuit (38 motifs, 96 wins)...
+eval train: gate fails novelty=197520 diversity=381083 either=385515
+eval train: cov=0.4846 place=1240 gap=0.0 (168.2s)
+eval test: explain+pursuit (38 motifs, 96 wins)...
+eval test: gate fails novelty=187730 diversity=382502 either=386159
+eval test: cov=0.5077 place=1240 gap=0.0 (167.6s)
+wrote /home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/results/lei23_df20_2h_alt_normalized_covsep_cplus4/GAP_VIOLATION_STATS.md
+wrote /home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/results/lei23_df20_2h_alt_normalized_covsep_cplus4/SUMMARY.md
+DONE

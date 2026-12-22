@@ -1,0 +1,118 @@
+=== 2023 arm 20: loading 20+20 hours ===
+  as-is: train 0.5978 test 0.6113
+  iter 1: train cov 0.3679 (refit 15)
+  iter 2: train cov 0.3956 (refit 15)
+  iter 3: train cov 0.3832 (refit 15)
+  iter 4: train cov 0.3885 (refit 15)
+  iter 5: train cov 0.3973 (refit 15)
+  iter 6: train cov 0.4062 (refit 15)
+  iter 7: train cov 0.4131 (refit 15)
+  iter 8: train cov 0.4190 (refit 15)
+  iter 9: train cov 0.4262 (refit 15)
+  iter 10: train cov 0.4290 (refit 15)
+  after: train 0.4290 test 0.3542
+=== 2022 arm 20: loading 20+20 hours ===
+  as-is: train 0.3472 test 0.3774
+  iter 1: train cov 0.3717 (refit 14)
+  iter 2: train cov 0.3802 (refit 14)
+  iter 3: train cov 0.3847 (refit 14)
+  iter 4: train cov 0.3869 (refit 14)
+  iter 5: train cov 0.3876 (refit 14)
+  iter 6: train cov 0.3879 (refit 14)
+  iter 7: train cov 0.3890 (refit 14)
+  iter 8: train cov 0.3902 (refit 14)
+  iter 9: train cov 0.3910 (refit 14)
+  iter 10: train cov 0.3909 (refit 14)
+  after: train 0.3909 test 0.3974
+=== 2021 arm 20: loading 20+20 hours ===
+  as-is: train 0.2726 test 0.2961
+  iter 1: train cov 0.3058 (refit 14)
+  iter 2: train cov 0.3109 (refit 14)
+  iter 3: train cov 0.3122 (refit 14)
+  iter 4: train cov 0.3123 (refit 14)
+  iter 5: train cov 0.3110 (refit 14)
+  iter 6: train cov 0.3110 (refit 14)
+  iter 7: train cov 0.3106 (refit 14)
+  iter 8: train cov 0.3106 (refit 14)
+  iter 9: train cov 0.3106 (refit 14)
+  iter 10: train cov 0.3104 (refit 14)
+  after: train 0.3104 test 0.3115
+=== 2020 arm 20: loading 20+20 hours ===
+  as-is: train 0.3178 test 0.2816
+  iter 1: train cov 0.3770 (refit 13)
+  iter 2: train cov 0.3889 (refit 13)
+  iter 3: train cov 0.3891 (refit 13)
+  iter 4: train cov 0.3882 (refit 13)
+  iter 5: train cov 0.3890 (refit 13)
+  iter 6: train cov 0.3900 (refit 13)
+  iter 7: train cov 0.3915 (refit 13)
+  iter 8: train cov 0.3916 (refit 13)
+  iter 9: train cov 0.3914 (refit 13)
+  iter 10: train cov 0.3912 (refit 13)
+  after: train 0.3912 test 0.3127
+=== 2019 arm 20: loading 20+20 hours ===
+  as-is: train 0.2479 test 0.2771
+  iter 1: train cov 0.2935 (refit 13)
+  iter 2: train cov 0.2980 (refit 13)
+  iter 3: train cov 0.2980 (refit 13)
+  iter 4: train cov 0.2975 (refit 13)
+  iter 5: train cov 0.2972 (refit 13)
+  iter 6: train cov 0.2971 (refit 13)
+  iter 7: train cov 0.2972 (refit 13)
+  iter 8: train cov 0.2975 (refit 13)
+  iter 9: train cov 0.2976 (refit 13)
+  iter 10: train cov 0.2980 (refit 13)
+  after: train 0.2980 test 0.3018
+=== 2018 arm 20: loading 20+20 hours ===
+  as-is: train 0.3748 test 0.3866
+  iter 1: train cov 0.3957 (refit 12)
+  iter 2: train cov 0.4205 (refit 12)
+  iter 3: train cov 0.4414 (refit 12)
+  iter 4: train cov 0.4466 (refit 12)
+  iter 5: train cov 0.4453 (refit 12)
+  iter 6: train cov 0.4473 (refit 12)
+  iter 7: train cov 0.4500 (refit 12)
+  iter 8: train cov 0.4532 (refit 12)
+  iter 9: train cov 0.4545 (refit 12)
+  iter 10: train cov 0.4557 (refit 12)
+  after: train 0.4557 test 0.4413
+=== 2024 arm 20: loading 20+20 hours ===
+  as-is: train 0.3246 test 0.2713
+  iter 1: train cov 0.3598 (refit 13)
+  iter 2: train cov 0.3721 (refit 13)
+  iter 3: train cov 0.3746 (refit 13)
+  iter 4: train cov 0.3772 (refit 13)
+  iter 5: train cov 0.3780 (refit 13)
+  iter 6: train cov 0.3760 (refit 13)
+  iter 7: train cov 0.3762 (refit 13)
+  iter 8: train cov 0.3753 (refit 13)
+  iter 9: train cov 0.3749 (refit 13)
+  iter 10: train cov 0.3750 (refit 13)
+  after: train 0.3750 test 0.2975
+=== 2025 arm 20: loading 20+20 hours ===
+  as-is: train 0.3163 test 0.3839
+  iter 1: train cov 0.3369 (refit 15)
+  iter 2: train cov 0.3432 (refit 15)
+  iter 3: train cov 0.3448 (refit 15)
+  iter 4: train cov 0.3468 (refit 15)
+  iter 5: train cov 0.3476 (refit 15)
+  iter 6: train cov 0.3458 (refit 15)
+  iter 7: train cov 0.3430 (refit 15)
+  iter 8: train cov 0.3407 (refit 15)
+  iter 9: train cov 0.3395 (refit 15)
+  iter 10: train cov 0.3388 (refit 15)
+  after: train 0.3388 test 0.3879
+=== 2026 arm 20: loading 20+20 hours ===
+  as-is: train 0.3509 test 0.3428
+  iter 1: train cov 0.3735 (refit 13)
+  iter 2: train cov 0.3777 (refit 13)
+  iter 3: train cov 0.3796 (refit 13)
+  iter 4: train cov 0.3794 (refit 13)
+  iter 5: train cov 0.3819 (refit 13)
+  iter 6: train cov 0.3839 (refit 13)
+  iter 7: train cov 0.3855 (refit 13)
+  iter 8: train cov 0.3848 (refit 13)
+  iter 9: train cov 0.3858 (refit 13)
+  iter 10: train cov 0.3860 (refit 13)
+  after: train 0.3860 test 0.3540
+arm 20 done

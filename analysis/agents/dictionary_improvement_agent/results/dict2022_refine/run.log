@@ -1,0 +1,55 @@
+Loading train0_43200 SOCAL_H_73_HE_220405_221615_df20.x.wav @ 43200s (2022-04-06 10:16:15) n_win=48...
+  shape (736, 609)
+Loading test1_33360 SOCAL_H_73_HE_220118_070230_df20.x.wav @ 33360s (2022-01-18 16:18:30) n_win=48...
+  shape (736, 609)
+Loading train2_74880 SOCAL_H_73_HE_220325_234615_df20.x.wav @ 74880s (2022-03-26 20:34:15) n_win=48...
+  shape (736, 609)
+Loading test3_57900 SOCAL_H_73_HE_220307_022115_df20.x.wav @ 57900s (2022-03-07 18:26:15) n_win=48...
+  shape (736, 609)
+energy detections: 3840
+warm-start from dict2023: 17 learned atoms
+Training learn_limited_overlap normalize=True gap=0.05 tau_bg=-0.12 k=1 max_learned=45 on 96 train / 96 test windows...
+train done 1793.4s stop=no_survivors total=53 learned=22 background=31 place=2036 cov=0.4642
+  pass {'outer': 0, 'n_sampled': 0, 'n_motifs': 17, 'n_placements': 1934, 'coverage': 0.4503797208538588, 'seed_policy': 'warm_start'}
+  pass {'outer': 1, 'n_sampled': 45, 'n_motifs': 7, 'n_placements': 312, 'coverage': 0.4330357142857143, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 45, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 45}, 'pruned_motif_ids': [41, 44, 55, 56]}
+  pass {'outer': 2, 'n_sampled': 60, 'n_motifs': 2, 'n_placements': 106, 'coverage': 0.45118363437328957, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}, 'pruned_motif_ids': [42, 54]}
+  pass {'outer': 3, 'n_sampled': 60, 'n_motifs': 1, 'n_placements': 40, 'coverage': 0.4587096332785988, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}, 'pruned_motif_ids': []}
+  pass {'outer': 4, 'n_sampled': 60, 'n_motifs': 1, 'n_placements': 29, 'coverage': 0.464165982484948, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}, 'pruned_motif_ids': []}
+  pass {'outer': 5, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 1, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 6, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 2, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 7, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 3, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 8, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 4, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 9, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 5, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 10, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 6, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 11, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 7, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 12, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 8, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 13, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 9, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 14, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 10, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+/home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/results/dict2022_refine/build_and_score.py:82: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "produced_utc": datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC"),
+eval train: explain+pursuit (53 motifs, 96 wins)...
+eval train: cov=0.5775 place=2368 div_gap=0.16792313237277517 (337.1s)
+eval test: explain+pursuit (53 motifs, 96 wins)...
+eval test: cov=0.4942 place=2301 div_gap=0.12230172553982177 (373.4s)
+# Dictionary **dict2022** — refine dict2023 on 2022 (energy > 0.2)
+
+Warm-start from **dict2023** (17 learned atoms), continue `learn_limited_overlap`
+on **2h train + 2h test** from SOCAL_H_73_HE 2022 hours with 60-min mean
+`average_ratio` > **0.2**.
+
+## Block layout
+
+| role | wav | start_sec | UTC start | mean energy | windows |
+| --- | --- | ---: | --- | ---: | ---: |
+| train | `SOCAL_H_73_HE_220405_221615_df20.x.wav` | 43200 | 2022-04-06 10:16:15 | 0.614 | 48 |
+| test | `SOCAL_H_73_HE_220118_070230_df20.x.wav` | 33360 | 2022-01-18 16:18:30 | 0.570 | 48 |
+| train | `SOCAL_H_73_HE_220325_234615_df20.x.wav` | 74880 | 2022-03-26 20:34:15 | 0.531 | 48 |
+| test | `SOCAL_H_73_HE_220307_022115_df20.x.wav` | 57900 | 2022-03-07 18:26:15 | 0.521 | 48 |
+
+## Train (build)
+
+| field | value |
+| --- | -
+/home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/results/dict2022_refine/build_and_score.py:382: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "stored_utc": datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC"),
+froze → /home/yfreund/projects/panMP_whales/analysis/dictionaries/dict2022

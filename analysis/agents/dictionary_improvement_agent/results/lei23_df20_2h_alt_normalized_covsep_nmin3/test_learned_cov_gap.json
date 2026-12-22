@@ -1,0 +1,107 @@
+[
+  {
+    "motif_id": 223,
+    "width": 33,
+    "n_placements": 212,
+    "coverage": 0.11966338259441708,
+    "median_gap": 0.0
+  },
+  {
+    "motif_id": 76,
+    "width": 27,
+    "n_placements": 232,
+    "coverage": 0.10714285714285714,
+    "median_gap": 0.0
+  },
+  {
+    "motif_id": 197,
+    "width": 37,
+    "n_placements": 101,
+    "coverage": 0.0639196770662288,
+    "median_gap": 0.0
+  },
+  {
+    "motif_id": 189,
+    "width": 39,
+    "n_placements": 75,
+    "coverage": 0.0500307881773399,
+    "median_gap": 0.0
+  },
+  {
+    "motif_id": 201,
+    "width": 35,
+    "n_placements": 83,
+    "coverage": 0.049688697318007666,
+    "median_gap": 0.0
+  },
+  {
+    "motif_id": 776,
+    "width": 40,
+    "n_placements": 52,
+    "coverage": 0.03557744937055282,
+    "median_gap": 0.0
+  },
+  {
+    "motif_id": 233,
+    "width": 40,
+    "n_placements": 40,
+    "coverage": 0.02736726874657909,
+    "median_gap": 0.006946400113772011
+  },
+  {
+    "motif_id": 109,
+    "width": 40,
+    "n_placements": 20,
+    "coverage": 0.013683634373289545,
+    "median_gap": 0.0
+  },
+  {
+    "motif_id": 81,
+    "width": 38,
+    "n_placements": 14,
+    "coverage": 0.009099616858237548,
+    "median_gap": 0.0
+  },
+  {
+    "motif_id": 100,
+    "width": 40,
+    "n_placements": 6,
+    "coverage": 0.004105090311986864,
+    "median_gap": 0.01715759543730233
+  },
+  {
+    "motif_id": 735,
+    "width": 40,
+    "n_placements": 4,
+    "coverage": 0.002736726874657909,
+    "median_gap": 0.0
+  },
+  {
+    "motif_id": 1222,
+    "width": 34,
+    "n_placements": 3,
+    "coverage": 0.0017446633825944171,
+    "median_gap": 0.0
+  },
+  {
+    "motif_id": 797,
+    "width": 16,
+    "n_placements": 6,
+    "coverage": 0.0016420361247947454,
+    "median_gap": 0.34122642736003816
+  },
+  {
+    "motif_id": 550,
+    "width": 22,
+    "n_placements": 3,
+    "coverage": 0.0011288998357963874,
+    "median_gap": 0.17954268142260976
+  },
+  {
+    "motif_id": 1036,
+    "width": 16,
+    "n_placements": 0,
+    "coverage": 0.0,
+    "median_gap": null
+  }
+]

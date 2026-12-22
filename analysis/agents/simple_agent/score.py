@@ -9,7 +9,7 @@ import numpy as np
 
 from analysis.agents.core.scorer import max_min_coverage_ratio
 
-from .refine import TAU, _ensure_imports
+from .refine import GAP, TAU, _ensure_imports
 
 
 def score_dictionary(
@@ -21,11 +21,13 @@ def score_dictionary(
     normalize: bool = True,
     min_placements: int = 10,
     runner_shift: int = 3,
+    gap: float = GAP,
 ) -> dict[str, Any]:
     """Return aggregate, per-hour, and per-motif metrics (coverage + runner-up gaps).
 
     Runner-up gap at a placement: ``explained_winner - explained_runner`` near the
     placement column (same definition as ``second_best_pairs`` / NORM29 gaps).
+    Placements are kept only when unexplained ≤ TAU and gap ≥ ``gap``.
     """
     place, r23, _ = _ensure_imports()
     import refine_unnorm_vs_norm_10x as run10  # type: ignore
@@ -66,8 +68,15 @@ def score_dictionary(
             unexplained = 1.0 - score
             if unexplained > TAU:
                 continue
+            frac = fracs[wi]
+            lo = max(0, col - runner_shift)
+            hi = min(frac.shape[1], col + runner_shift + 1)
+            local_best = np.max(frac[:, lo:hi], axis=1).astype(np.float64)
+            local_best[m_idx] = -np.inf
+            ru_score = float(np.max(local_best)) if local_best.size else float("-inf")
+            if np.isfinite(ru_score) and (score - ru_score) < gap:
+                continue
             kept.append((score, wi, m_idx, col))
-
         span_cov = 0
         span_tot = sum(w.shape[1] for w in wins)
         span_unexp: list[float] = []
@@ -160,6 +169,7 @@ def score_dictionary(
         "placements": placements,
         "motif_counts": {str(int(mid)): int(n_placements[i]) for i, mid in enumerate(ids)},
         "tau": float(TAU),
+        "gap": float(gap),
         "normalize": bool(normalize),
         "runner_shift": int(runner_shift),
     }

@@ -1,0 +1,548 @@
+{
+  "train": {
+    "gap": 0.01,
+    "tau_bg": 0.0,
+    "runner_shift": 3,
+    "mode": "novelty_vs_bg_plus_diversity_vs_learned",
+    "n_finite_learned_scores": 1287168,
+    "n_novelty_failures": 1271169,
+    "n_diversity_failures": 1260217,
+    "n_either_failures": 1279934,
+    "novelty_share_of_either": 0.9931519906495179,
+    "diversity_share_of_either": 0.9845952994451277,
+    "counts": {
+      "learned_blocked_by_background": 1271169,
+      "learned_blocked_by_learned": 1260217
+    },
+    "top_learned_runners_blocking_learned": [
+      {
+        "motif_id": 174,
+        "n": 400493
+      },
+      {
+        "motif_id": 434,
+        "n": 211488
+      },
+      {
+        "motif_id": 366,
+        "n": 103064
+      },
+      {
+        "motif_id": 425,
+        "n": 69886
+      },
+      {
+        "motif_id": 81,
+        "n": 66563
+      },
+      {
+        "motif_id": 351,
+        "n": 64793
+      },
+      {
+        "motif_id": 130,
+        "n": 60446
+      },
+      {
+        "motif_id": 179,
+        "n": 58918
+      },
+      {
+        "motif_id": 501,
+        "n": 42570
+      },
+      {
+        "motif_id": 135,
+        "n": 35958
+      },
+      {
+        "motif_id": 122,
+        "n": 34508
+      },
+      {
+        "motif_id": 196,
+        "n": 23949
+      },
+      {
+        "motif_id": 202,
+        "n": 23435
+      },
+      {
+        "motif_id": 200,
+        "n": 14337
+      },
+      {
+        "motif_id": 110,
+        "n": 10082
+      },
+      {
+        "motif_id": 383,
+        "n": 8558
+      },
+      {
+        "motif_id": 144,
+        "n": 8414
+      },
+      {
+        "motif_id": 108,
+        "n": 7400
+      },
+      {
+        "motif_id": 47,
+        "n": 6057
+      },
+      {
+        "motif_id": 303,
+        "n": 4497
+      },
+      {
+        "motif_id": 185,
+        "n": 1812
+      },
+      {
+        "motif_id": 428,
+        "n": 1601
+      },
+      {
+        "motif_id": 125,
+        "n": 1388
+      }
+    ],
+    "per_learned_candidate": [
+      {
+        "motif_id": 47,
+        "n_finite": 55296,
+        "blocked_novelty": 54827,
+        "blocked_diversity": 55223,
+        "blocked_either": 55231
+      },
+      {
+        "motif_id": 81,
+        "n_finite": 56928,
+        "blocked_novelty": 55657,
+        "blocked_diversity": 55915,
+        "blocked_either": 56399
+      },
+      {
+        "motif_id": 108,
+        "n_finite": 55488,
+        "blocked_novelty": 55063,
+        "blocked_diversity": 55327,
+        "blocked_either": 55338
+      },
+      {
+        "motif_id": 110,
+        "n_finite": 54720,
+        "blocked_novelty": 54295,
+        "blocked_diversity": 54564,
+        "blocked_either": 54592
+      },
+      {
+        "motif_id": 122,
+        "n_finite": 55296,
+        "blocked_novelty": 54398,
+        "blocked_diversity": 54795,
+        "blocked_either": 54882
+      },
+      {
+        "motif_id": 125,
+        "n_finite": 54816,
+        "blocked_novelty": 54662,
+        "blocked_diversity": 54800,
+        "blocked_either": 54800
+      },
+      {
+        "motif_id": 130,
+        "n_finite": 56928,
+        "blocked_novelty": 55682,
+        "blocked_diversity": 55308,
+        "blocked_either": 55834
+      },
+      {
+        "motif_id": 135,
+        "n_finite": 55296,
+        "blocked_novelty": 54462,
+        "blocked_diversity": 54606,
+        "blocked_either": 54718
+      },
+      {
+        "motif_id": 144,
+        "n_finite": 54720,
+        "blocked_novelty": 54379,
+        "blocked_diversity": 54651,
+        "blocked_either": 54683
+      },
+      {
+        "motif_id": 174,
+        "n_finite": 55680,
+        "blocked_novelty": 54534,
+        "blocked_diversity": 43459,
+        "blocked_either": 55049
+      },
+      {
+        "motif_id": 179,
+        "n_finite": 56256,
+        "blocked_novelty": 55422,
+        "blocked_diversity": 55598,
+        "blocked_either": 56057
+      },
+      {
+        "motif_id": 185,
+        "n_finite": 56352,
+        "blocked_novelty": 56216,
+        "blocked_diversity": 56334,
+        "blocked_either": 56334
+      },
+      {
+        "motif_id": 196,
+        "n_finite": 56640,
+        "blocked_novelty": 56003,
+        "blocked_diversity": 56180,
+        "blocked_either": 56309
+      },
+      {
+        "motif_id": 200,
+        "n_finite": 54720,
+        "blocked_novelty": 53975,
+        "blocked_diversity": 54504,
+        "blocked_either": 54554
+      },
+      {
+        "motif_id": 202,
+        "n_finite": 56256,
+        "blocked_novelty": 55161,
+        "blocked_diversity": 55950,
+        "blocked_either": 56053
+      },
+      {
+        "motif_id": 303,
+        "n_finite": 57600,
+        "blocked_novelty": 57479,
+        "blocked_diversity": 57528,
+        "blocked_either": 57534
+      },
+      {
+        "motif_id": 351,
+        "n_finite": 56064,
+        "blocked_novelty": 54911,
+        "blocked_diversity": 55028,
+        "blocked_either": 55467
+      },
+      {
+        "motif_id": 366,
+        "n_finite": 56640,
+        "blocked_novelty": 55607,
+        "blocked_diversity": 55333,
+        "blocked_either": 56194
+      },
+      {
+        "motif_id": 383,
+        "n_finite": 55584,
+        "blocked_novelty": 55008,
+        "blocked_diversity": 55492,
+        "blocked_either": 55497
+      },
+      {
+        "motif_id": 425,
+        "n_finite": 57120,
+        "blocked_novelty": 56181,
+        "blocked_diversity": 56229,
+        "blocked_either": 56554
+      },
+      {
+        "motif_id": 428,
+        "n_finite": 55488,
+        "blocked_novelty": 55464,
+        "blocked_diversity": 55478,
+        "blocked_either": 55478
+      },
+      {
+        "motif_id": 434,
+        "n_finite": 57600,
+        "blocked_novelty": 56552,
+        "blocked_diversity": 53000,
+        "blocked_either": 56996
+      },
+      {
+        "motif_id": 501,
+        "n_finite": 55680,
+        "blocked_novelty": 55231,
+        "blocked_diversity": 54915,
+        "blocked_either": 55381
+      }
+    ]
+  },
+  "test": {
+    "gap": 0.01,
+    "tau_bg": 0.0,
+    "runner_shift": 3,
+    "mode": "novelty_vs_bg_plus_diversity_vs_learned",
+    "n_finite_learned_scores": 1287168,
+    "n_novelty_failures": 1275168,
+    "n_diversity_failures": 1263764,
+    "n_either_failures": 1281497,
+    "novelty_share_of_either": 0.9950612447785676,
+    "diversity_share_of_either": 0.9861622773990106,
+    "counts": {
+      "learned_blocked_by_background": 1275168,
+      "learned_blocked_by_learned": 1263764
+    },
+    "top_learned_runners_blocking_learned": [
+      {
+        "motif_id": 174,
+        "n": 423430
+      },
+      {
+        "motif_id": 434,
+        "n": 231805
+      },
+      {
+        "motif_id": 366,
+        "n": 145600
+      },
+      {
+        "motif_id": 81,
+        "n": 70350
+      },
+      {
+        "motif_id": 179,
+        "n": 57888
+      },
+      {
+        "motif_id": 351,
+        "n": 57845
+      },
+      {
+        "motif_id": 130,
+        "n": 54712
+      },
+      {
+        "motif_id": 425,
+        "n": 36564
+      },
+      {
+        "motif_id": 135,
+        "n": 32306
+      },
+      {
+        "motif_id": 122,
+        "n": 31930
+      },
+      {
+        "motif_id": 202,
+        "n": 30339
+      },
+      {
+        "motif_id": 196,
+        "n": 26734
+      },
+      {
+        "motif_id": 501,
+        "n": 20491
+      },
+      {
+        "motif_id": 200,
+        "n": 12412
+      },
+      {
+        "motif_id": 144,
+        "n": 6955
+      },
+      {
+        "motif_id": 383,
+        "n": 5547
+      },
+      {
+        "motif_id": 108,
+        "n": 4748
+      },
+      {
+        "motif_id": 47,
+        "n": 4717
+      },
+      {
+        "motif_id": 110,
+        "n": 4046
+      },
+      {
+        "motif_id": 303,
+        "n": 3264
+      },
+      {
+        "motif_id": 185,
+        "n": 1657
+      },
+      {
+        "motif_id": 125,
+        "n": 267
+      },
+      {
+        "motif_id": 428,
+        "n": 157
+      }
+    ],
+    "per_learned_candidate": [
+      {
+        "motif_id": 47,
+        "n_finite": 55296,
+        "blocked_novelty": 54968,
+        "blocked_diversity": 55226,
+        "blocked_either": 55233
+      },
+      {
+        "motif_id": 81,
+        "n_finite": 56928,
+        "blocked_novelty": 56018,
+        "blocked_diversity": 55984,
+        "blocked_either": 56571
+      },
+      {
+        "motif_id": 108,
+        "n_finite": 55488,
+        "blocked_novelty": 55264,
+        "blocked_diversity": 55390,
+        "blocked_either": 55399
+      },
+      {
+        "motif_id": 110,
+        "n_finite": 54720,
+        "blocked_novelty": 54544,
+        "blocked_diversity": 54666,
+        "blocked_either": 54676
+      },
+      {
+        "motif_id": 122,
+        "n_finite": 55296,
+        "blocked_novelty": 54600,
+        "blocked_diversity": 54840,
+        "blocked_either": 54919
+      },
+      {
+        "motif_id": 125,
+        "n_finite": 54816,
+        "blocked_novelty": 54755,
+        "blocked_diversity": 54815,
+        "blocked_either": 54815
+      },
+      {
+        "motif_id": 130,
+        "n_finite": 56928,
+        "blocked_novelty": 55960,
+        "blocked_diversity": 55513,
+        "blocked_either": 56030
+      },
+      {
+        "motif_id": 135,
+        "n_finite": 55296,
+        "blocked_novelty": 54671,
+        "blocked_diversity": 54735,
+        "blocked_either": 54853
+      },
+      {
+        "motif_id": 144,
+        "n_finite": 54720,
+        "blocked_novelty": 54505,
+        "blocked_diversity": 54673,
+        "blocked_either": 54707
+      },
+      {
+        "motif_id": 174,
+        "n_finite": 55680,
+        "blocked_novelty": 54415,
+        "blocked_diversity": 45567,
+        "blocked_either": 54939
+      },
+      {
+        "motif_id": 179,
+        "n_finite": 56256,
+        "blocked_novelty": 55722,
+        "blocked_diversity": 55824,
+        "blocked_either": 56141
+      },
+      {
+        "motif_id": 185,
+        "n_finite": 56352,
+        "blocked_novelty": 56223,
+        "blocked_diversity": 56341,
+        "blocked_either": 56341
+      },
+      {
+        "motif_id": 196,
+        "n_finite": 56640,
+        "blocked_novelty": 56085,
+        "blocked_diversity": 56104,
+        "blocked_either": 56315
+      },
+      {
+        "motif_id": 200,
+        "n_finite": 54720,
+        "blocked_novelty": 54187,
+        "blocked_diversity": 54559,
+        "blocked_either": 54576
+      },
+      {
+        "motif_id": 202,
+        "n_finite": 56256,
+        "blocked_novelty": 55353,
+        "blocked_diversity": 55760,
+        "blocked_either": 55976
+      },
+      {
+        "motif_id": 303,
+        "n_finite": 57600,
+        "blocked_novelty": 57513,
+        "blocked_diversity": 57543,
+        "blocked_either": 57555
+      },
+      {
+        "motif_id": 351,
+        "n_finite": 56064,
+        "blocked_novelty": 55087,
+        "blocked_diversity": 55170,
+        "blocked_either": 55586
+      },
+      {
+        "motif_id": 366,
+        "n_finite": 56640,
+        "blocked_novelty": 55695,
+        "blocked_diversity": 54925,
+        "blocked_either": 56218
+      },
+      {
+        "motif_id": 383,
+        "n_finite": 55584,
+        "blocked_novelty": 55127,
+        "blocked_diversity": 55519,
+        "blocked_either": 55520
+      },
+      {
+        "motif_id": 425,
+        "n_finite": 57120,
+        "blocked_novelty": 56665,
+        "blocked_diversity": 56706,
+        "blocked_either": 56898
+      },
+      {
+        "motif_id": 428,
+        "n_finite": 55488,
+        "blocked_novelty": 55481,
+        "blocked_diversity": 55487,
+        "blocked_either": 55487
+      },
+      {
+        "motif_id": 434,
+        "n_finite": 57600,
+        "blocked_novelty": 56763,
+        "blocked_diversity": 53037,
+        "blocked_either": 57129
+      },
+      {
+        "motif_id": 501,
+        "n_finite": 55680,
+        "blocked_novelty": 55567,
+        "blocked_diversity": 55380,
+        "blocked_either": 55613
+      }
+    ]
+  }
+}

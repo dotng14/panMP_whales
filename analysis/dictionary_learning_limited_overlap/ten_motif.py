@@ -230,14 +230,28 @@ def refine(
     n_min: int = 10,
     tau: float = 0.4,
     n_components: int = 5,
+    gap: float = 0.1,
+    runner_shift: int = 3,
 ) -> tuple[list[Motif], list[Placement]]:
-    """Two pursuit, rebuild, and tau rounds. Counts start empty."""
+    """Pursuit, rebuild, and tau rounds. Counts start empty.
+
+    Frozen length-stats motifs are never rebuilt. Placements must beat the
+    ±``runner_shift`` runner-up by at least ``gap``.
+    """
     seeds = list(motifs)
     counts = {window_id: np.zeros(data.shape[1], dtype=np.int32) for window_id, data in spectrograms.items()}
     kept: list[Placement] = []
     for _round in range(rounds):
         working = {window_id: column.copy() for window_id, column in counts.items()}
-        fresh = _pursuit(seeds, spectrograms, working, k=k, eps=eps)
+        fresh = _pursuit(
+            seeds,
+            spectrograms,
+            working,
+            k=k,
+            eps=eps,
+            gap=gap,
+            runner_shift=runner_shift,
+        )
         kept.extend(fresh)
         seeds, kept = _drop_small(seeds, kept, n_min)
         if seeds:

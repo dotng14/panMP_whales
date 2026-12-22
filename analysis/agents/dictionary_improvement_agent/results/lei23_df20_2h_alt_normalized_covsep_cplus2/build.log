@@ -1,0 +1,42 @@
+Loading train49950 @ 49950s (2023-04-26 19:41:15) n_win=48...
+  shape (736, 609)
+Loading test53550 @ 53550s (2023-04-26 20:41:15) n_win=48...
+  shape (736, 609)
+Loading train57150 @ 57150s (2023-04-26 21:41:15) n_win=48...
+  shape (736, 609)
+Loading test60750 @ 60750s (2023-04-26 22:41:15) n_win=48...
+  shape (736, 609)
+energy detections: 3840
+Training learn_limited_overlap normalize=True gap=0.05 tau_bg=-0.12 k=1 affinity_rho=0.85 bg_per_width=True max_empty_passes=10 max_learned=30 on 96 train windows (test held out: 96)...
+train done 2639.3s stop=max_learned total=63 learned=32 background=31 place=1147 cov=0.4073
+  pass {'outer': 1, 'n_sampled': 45, 'n_motifs': 5, 'n_placements': 578, 'coverage': 0.2928126710454297, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 45, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 45}, 'pruned_motif_ids': []}
+  pass {'outer': 2, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 1, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 3, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 2, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 4, 'n_sampled': 60, 'n_motifs': 3, 'n_placements': 123, 'coverage': 0.33047687465790915, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}, 'pruned_motif_ids': []}
+  pass {'outer': 5, 'n_sampled': 60, 'n_motifs': 2, 'n_placements': 75, 'coverage': 0.3475129994526546, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}, 'pruned_motif_ids': []}
+  pass {'outer': 6, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 1, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 7, 'n_sampled': 60, 'n_motifs': 6, 'n_placements': 183, 'coverage': 0.20908593322386426, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}, 'pruned_motif_ids': [76, 85]}
+  pass {'outer': 8, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 1, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 9, 'n_sampled': 60, 'n_motifs': 4, 'n_placements': 293, 'coverage': 0.30724890530925014, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}, 'pruned_motif_ids': []}
+  pass {'outer': 10, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 1, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 11, 'n_sampled': 60, 'n_motifs': 4, 'n_placements': 122, 'coverage': 0.3609571702244116, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}, 'pruned_motif_ids': []}
+  pass {'outer': 12, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 1, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 13, 'n_sampled': 60, 'n_motifs': 2, 'n_placements': 13, 'coverage': 0.36432676518883417, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}, 'pruned_motif_ids': []}
+  pass {'outer': 14, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 1, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 15, 'n_sampled': 60, 'n_motifs': 1, 'n_placements': 20, 'coverage': 0.3680897646414888, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}, 'pruned_motif_ids': []}
+  pass {'outer': 16, 'n_sampled': 60, 'n_motifs': 1, 'n_placements': 13, 'coverage': 0.3703133552271483, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}, 'pruned_motif_ids': []}
+  pass {'outer': 17, 'n_sampled': 60, 'n_motifs': 1, 'n_placements': 4, 'coverage': 0.3724343185550082, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}, 'pruned_motif_ids': []}
+  pass {'outer': 18, 'n_sampled': 60, 'n_motifs': 1, 'n_placements': 11, 'coverage': 0.37431581828133553, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}, 'pruned_motif_ids': []}
+  pass {'outer': 19, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 1, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 20, 'n_sampled': 60, 'n_motifs': 4, 'n_placements': 126, 'coverage': 0.4072762725779967, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}, 'pruned_motif_ids': []}
+/home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/results/lei23_df20_2h_alt_normalized_covsep_cplus2/build_and_score.py:96: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "produced_utc": datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC"),
+eval train: explain+pursuit (61 motifs, 96 wins)...
+eval train: gate fails novelty=1412362 diversity=1687822 either=1687852
+eval train: cov=0.3655 place=1288 gap=0.06728232420537655 (326.2s)
+eval test: explain+pursuit (61 motifs, 96 wins)...
+eval test: gate fails novelty=1399182 diversity=1688903 either=1688919
+eval test: cov=0.2684 place=1115 gap=0.04082005259510035 (356.2s)
+wrote /home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/results/lei23_df20_2h_alt_normalized_covsep_cplus2/GAP_VIOLATION_STATS.md
+wrote /home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/results/lei23_df20_2h_alt_normalized_covsep_cplus2/SUMMARY.md
+DONE

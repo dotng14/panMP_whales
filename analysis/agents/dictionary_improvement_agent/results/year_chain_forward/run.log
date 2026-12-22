@@ -1,0 +1,67 @@
+=== 2024 ===
+  load train 2024-02-18 00:36:15 energy 0.357
+  load test 2024-02-18 01:36:15 energy 0.373
+  load train 2024-02-18 02:36:15 energy 0.413
+  load test 2024-02-18 03:36:15 energy 0.347
+  load train 2024-02-18 04:36:15 energy 0.326
+  load test 2024-02-18 05:36:15 energy 0.386
+  load train 2024-02-18 06:36:15 energy 0.348
+  load test 2024-02-18 07:36:15 energy 0.405
+  load train 2024-02-18 08:36:15 energy 0.381
+  load test 2024-02-18 09:36:15 energy 0.376
+  2024 as-is: train 0.6233 test 0.6136
+  iter 1: train cov 0.4362 (refit 17)
+  iter 2: train cov 0.4612 (refit 17)
+  iter 3: train cov 0.4645 (refit 17)
+  iter 4: train cov 0.4770 (refit 17)
+  iter 5: train cov 0.4845 (refit 17)
+  iter 6: train cov 0.4865 (refit 17)
+  iter 7: train cov 0.4876 (refit 17)
+  iter 8: train cov 0.4862 (refit 17)
+  iter 9: train cov 0.4834 (refit 17)
+  iter 10: train cov 0.4836 (refit 17)
+=== 2025 ===
+  load train 2025-01-25 22:43:15 energy 0.344
+  load test 2025-01-25 23:43:15 energy 0.332
+  load train 2025-01-26 00:43:15 energy 0.385
+  load test 2025-01-26 01:43:15 energy 0.389
+  load train 2025-01-26 02:43:15 energy 0.408
+  load test 2025-01-26 03:43:15 energy 0.474
+  load train 2025-01-26 04:43:15 energy 0.482
+  load test 2025-01-26 05:43:15 energy 0.461
+  load train 2025-01-26 06:43:15 energy 0.454
+  load test 2025-01-26 07:43:15 energy 0.414
+  2025 as-is: train 0.4752 test 0.4671
+  iter 1: train cov 0.5150 (refit 10)
+  iter 2: train cov 0.5241 (refit 10)
+  iter 3: train cov 0.5398 (refit 10)
+  iter 4: train cov 0.5463 (refit 10)
+  iter 5: train cov 0.5498 (refit 10)
+  iter 6: train cov 0.5511 (refit 10)
+  iter 7: train cov 0.5540 (refit 10)
+  iter 8: train cov 0.5523 (refit 10)
+  iter 9: train cov 0.5564 (refit 10)
+  iter 10: train cov 0.5599 (refit 10)
+=== 2026 ===
+  load train 2026-03-23 16:28:52 energy 0.432
+  load test 2026-03-23 17:28:52 energy 0.451
+  load train 2026-03-23 18:28:52 energy 0.561
+  load test 2026-03-23 19:28:52 energy 0.552
+  load train 2026-03-23 20:28:52 energy 0.491
+  load test 2026-03-23 21:28:52 energy 0.399
+  load train 2026-03-23 22:28:52 energy 0.411
+  load test 2026-03-23 23:28:52 energy 0.463
+  load train 2026-03-24 00:28:52 energy 0.480
+  load test 2026-03-24 01:28:52 energy 0.507
+  2026 as-is: train 0.5262 test 0.5231
+  iter 1: train cov 0.5602 (refit 11)
+  iter 2: train cov 0.5699 (refit 11)
+  iter 3: train cov 0.5678 (refit 11)
+  iter 4: train cov 0.5611 (refit 11)
+  iter 5: train cov 0.5587 (refit 11)
+  iter 6: train cov 0.5589 (refit 11)
+  iter 7: train cov 0.5594 (refit 11)
+  iter 8: train cov 0.5616 (refit 11)
+  iter 9: train cov 0.5640 (refit 11)
+  iter 10: train cov 0.5662 (refit 11)
+done → /home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/results/year_chain_forward/SUMMARY.md

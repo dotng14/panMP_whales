@@ -1,0 +1,11 @@
+{
+  "gap": 0.05,
+  "tau_bg": -0.12,
+  "k": 1,
+  "eps": 0.01,
+  "tau": 0.7,
+  "runner_shift": 3,
+  "normalize_patches": true,
+  "block_sec": 3600.0,
+  "window_sec": 75.0
+}

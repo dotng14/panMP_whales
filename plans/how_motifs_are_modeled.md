@@ -28,13 +28,15 @@ Dictionary learning (`analysis/dict_learning`) builds atoms with an outer **Crea
    - Randomized‑build: crops from GPL contour‑island detections (width between `w_min` and `w_max`).  
    - Pan‑build: seeds from pan matrix‑profile correlated pairs (often longer / once‑per‑song structure).
 
-2. **Matching pursuit (Mallat)** places current atoms on the spectrogram windows, choosing starts that maximize **explained fraction** of patch energy (subject to coverage / overlap rules).
+2. **Matching pursuit (Mallat)** places current atoms on the spectrogram windows, choosing starts that maximize **explained fraction** of patch energy (subject to coverage / overlap rules). A placement is accepted only when the winner beats the best nearby other atom (default ±3 columns) by at least **`GAP`** (default `0.1`).
 
-3. **Rebuild** each surviving atom from the patches at its placements: average (mean) and top‑`n_components` PCA of the centered patches; orient components to agree with the mean.
+3. **Length-stats (“0”) atoms:** one frozen atom per width \(W\) (`motif_id == W`), built once from all length-\(W\) seed-pool segments (mean + PCA). They compete in pursuit and can win placements, but are **never rebuilt** after init. Learned seeds use ids starting at `w_max + 1`.
 
-4. **Prune** weak placements (unexplained fraction above a threshold `tau`) and atoms with too few placements (`n_min`). Merge near‑duplicates when configured.
+4. **Rebuild** each surviving *non-frozen* atom from the patches at its placements: average (mean) and top‑`n_components` PCA of the centered patches; orient components to agree with the mean.
 
-5. Repeat outer passes until coverage is high enough or no seeds remain.
+5. **Prune** weak placements (unexplained fraction above a threshold `tau`) and atoms with too few placements (`n_min`). Length-stats atoms are not dropped for low placement count. Merge near‑duplicates when configured.
+
+6. Repeat outer passes until coverage is high enough or no seeds remain.
 
 Reference Site H dictionary (wav 3 / `014845`): limited overlap, \(k_{\mathrm{cover}}=1\), widths 10–40, 5 PCs, ~35 atoms after refine.
 

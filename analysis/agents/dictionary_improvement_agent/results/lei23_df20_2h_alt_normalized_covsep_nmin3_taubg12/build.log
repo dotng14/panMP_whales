@@ -1,0 +1,50 @@
+Loading train49950 @ 49950s (2023-04-26 19:41:15) n_win=48...
+  shape (736, 609)
+Loading test53550 @ 53550s (2023-04-26 20:41:15) n_win=48...
+  shape (736, 609)
+Loading train57150 @ 57150s (2023-04-26 21:41:15) n_win=48...
+  shape (736, 609)
+Loading test60750 @ 60750s (2023-04-26 22:41:15) n_win=48...
+  shape (736, 609)
+energy detections: 3840
+Training learn_limited_overlap normalize=True gap=0.05 tau_bg=-0.12 k=1 affinity_rho=0.85 bg_per_width=True max_empty_passes=10 max_learned=30 on 96 train windows (test held out: 96)...
+train done 2136.9s stop=no_survivors total=46 learned=15 background=31 place=870 cov=0.3842
+  pass {'outer': 1, 'n_sampled': 45, 'n_motifs': 5, 'n_placements': 620, 'coverage': 0.31227764094143406, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 45, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 45}, 'pruned_motif_ids': []}
+  pass {'outer': 2, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 1, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 3, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 2, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 4, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 3, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 5, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 4, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 6, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 5, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 7, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 6, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 8, 'n_sampled': 60, 'n_motifs': 1, 'n_placements': 59, 'coverage': 0.32236932129173507, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}, 'pruned_motif_ids': []}
+  pass {'outer': 9, 'n_sampled': 60, 'n_motifs': 1, 'n_placements': 59, 'coverage': 0.3425526819923372, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}, 'pruned_motif_ids': []}
+  pass {'outer': 10, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 1, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 11, 'n_sampled': 60, 'n_motifs': 1, 'n_placements': 6, 'coverage': 0.3450157361795293, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}, 'pruned_motif_ids': []}
+  pass {'outer': 12, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 1, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 13, 'n_sampled': 60, 'n_motifs': 2, 'n_placements': 18, 'coverage': 0.35014709906951286, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}, 'pruned_motif_ids': []}
+  pass {'outer': 14, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 1, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 15, 'n_sampled': 60, 'n_motifs': 2, 'n_placements': 21, 'coverage': 0.3542179802955665, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}, 'pruned_motif_ids': []}
+  pass {'outer': 16, 'n_sampled': 60, 'n_motifs': 1, 'n_placements': 34, 'coverage': 0.3681752873563218, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}, 'pruned_motif_ids': []}
+  pass {'outer': 17, 'n_sampled': 60, 'n_motifs': 1, 'n_placements': 21, 'coverage': 0.37212643678160917, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}, 'pruned_motif_ids': []}
+  pass {'outer': 18, 'n_sampled': 60, 'n_motifs': 1, 'n_placements': 32, 'coverage': 0.384168035030104, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}, 'pruned_motif_ids': []}
+  pass {'outer': 19, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 1, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 20, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 2, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 21, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 3, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 22, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 4, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 23, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 5, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 24, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 6, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 25, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 7, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 26, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 8, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 27, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 9, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+  pass {'outer': 28, 'n_sampled': 60, 'n_motifs': 0, 'n_placements': 0, 'empty_streak': 10, 'seed_policy': 'residual_uncovered_birth_filtered', 'birth': {'n_candidates': 60, 'n_reject_novelty': 0, 'n_reject_affinity': 0, 'n_kept': 60}}
+/home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/results/lei23_df20_2h_alt_normalized_covsep_nmin3_taubg12/build_and_score.py:96: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "produced_utc": datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC"),
+eval train: explain+pursuit (46 motifs, 96 wins)...
+eval train: gate fails novelty=737501 diversity=832948 either=835120
+eval train: cov=0.5399 place=1417 gap=0.0 (226.0s)
+eval test: explain+pursuit (46 motifs, 96 wins)...
+eval test: gate fails novelty=735728 diversity=834414 either=836313
+eval test: cov=0.5530 place=1406 gap=0.0 (227.5s)
+wrote /home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/results/lei23_df20_2h_alt_normalized_covsep_nmin3_taubg12/GAP_VIOLATION_STATS.md
+wrote /home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/results/lei23_df20_2h_alt_normalized_covsep_nmin3_taubg12/SUMMARY.md
+DONE

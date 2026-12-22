@@ -1,0 +1,35 @@
+{
+  "energy_threshold": 0.2,
+  "energy_source": "/home/yfreund/whale_processing/12TB_results/*minute_energy.csv (60-min mean average_ratio)",
+  "layout": "2h train + 2h test (four 1h blocks from distinct 2022 files)",
+  "blocks": [
+    {
+      "role": "train",
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_73_HE/SOCAL_H_73_HE_disk04_df20/SOCAL_H_73_HE_220405_221615_df20.x.wav",
+      "file_start_utc": "2022-04-05 22:16:15",
+      "start_sec": 43200.0,
+      "mean_energy": 0.6139
+    },
+    {
+      "role": "test",
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_73_HE/SOCAL_H_73_HE_disk01_df20/SOCAL_H_73_HE_220118_070230_df20.x.wav",
+      "file_start_utc": "2022-01-18 07:02:30",
+      "start_sec": 33360.0,
+      "mean_energy": 0.5696
+    },
+    {
+      "role": "train",
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_73_HE/SOCAL_H_73_HE_disk04_df20/SOCAL_H_73_HE_220325_234615_df20.x.wav",
+      "file_start_utc": "2022-03-25 23:46:15",
+      "start_sec": 74880.0,
+      "mean_energy": 0.5310
+    },
+    {
+      "role": "test",
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_73_HE/SOCAL_H_73_HE_disk03_df20/SOCAL_H_73_HE_220307_022115_df20.x.wav",
+      "file_start_utc": "2022-03-07 02:21:15",
+      "start_sec": 57900.0,
+      "mean_energy": 0.5211
+    }
+  ]
+}

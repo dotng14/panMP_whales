@@ -209,43 +209,37 @@ def _gpu_matchings(
     """Placements the GPU score keeps, as ``dict_learning`` matchings.
 
     Same gate as ``score_dictionary``: unit-normalized patches, mean plus
-    components, unexplained fraction at most ``TAU``, explained energy at least
-    ``EPS`` times the window's first hit. One dictionary window is one span.
+    components, unexplained fraction at most ``TAU``, winner−runner-up at least
+    ``GAP``, explained energy at least ``EPS`` times the window's first hit.
     """
     if not ids or not windows:
         return []
     dl_core, _, _, _, _ = _ensure_dict_learning_imports()
-    from analysis.agents.simple_agent.refine import TAU, _ensure_imports
+    from analysis.agents.simple_agent.refine import GAP, TAU, _ensure_imports
 
     place, r23, _spectro = _ensure_imports()
     gpu_comps = [_as_component_stack(mean, comp) for mean, comp in zip(means, comps)]
     gpu_means = [np.asarray(mean, dtype=np.float64) for mean in means]
     gpu_dict = r23.build_gpu_dict([int(i) for i in ids], gpu_means, gpu_comps)
+    gap = float(getattr(place, "GAP", GAP))
+    # Multi-GPU place_chunk: GAP pre-mask + C greedy when accel is available.
+    arrays = [np.asarray(w.data, dtype=np.float64) for w in windows]
+    kept = place.place_chunk(arrays, gpu_dict, normalize=True, gap=gap)
+    id_to_idx = {int(mid): i for i, mid in enumerate(ids)}
     matchings: list[Any] = []
-    for window in windows:
-        data = np.asarray(window.data, dtype=np.float64)
-        frac, expl = place.explain(data, gpu_dict, normalize=True)
-        candidates: list[tuple[float, float, int, int]] = []
-        for score, energy, motif, start in place.greedy(frac, expl, gpu_dict.widths):
-            candidates.append((float(score), float(energy), int(motif), int(start)))
-        candidates.sort(key=lambda row: -row[0])
-        first_energy: float | None = None
-        for score, energy, motif, start in candidates:
-            if first_energy is None:
-                first_energy = energy
-            elif energy < float(place.EPS) * first_energy:
-                break
-            if 1.0 - score > float(TAU):
-                continue
-            k = int(gpu_comps[motif].shape[0])
-            matchings.append(
-                dl_core.Matching(
-                    template_id=int(ids[motif]),
-                    window_id=str(window.window_id),
-                    t_start=int(start),
-                    coeffs=np.ones(k, dtype=np.float64),
-                )
+    for w_idx, motif_id, start, _unexp in kept:
+        motif = id_to_idx.get(int(motif_id))
+        if motif is None:
+            continue
+        k = int(gpu_comps[motif].shape[0])
+        matchings.append(
+            dl_core.Matching(
+                template_id=int(motif_id),
+                window_id=str(windows[w_idx].window_id),
+                t_start=int(start),
+                coeffs=np.ones(k, dtype=np.float64),
             )
+        )
     return matchings
 
 
@@ -349,7 +343,10 @@ def _save_expanded_candidate(
     comps: list[np.ndarray | None] = [
         None if c is None else np.array(c, dtype=np.float64, copy=True) for c in original_comps
     ]
-    for tid, tmpl in zip(_alloc_ids(len(new_templates), set(ids)), new_templates):
+    reserved = set(ids)
+    # Keep length-stats id band (motif_id == width) clear for frozen stats atoms.
+    reserved.update(range(1, 41))
+    for tid, tmpl in zip(_alloc_ids(len(new_templates), reserved), new_templates):
         mean, basis = _new_atom_arrays(tmpl, n_components=n_components)
         ids.append(int(tid))
         means.append(mean)
@@ -410,6 +407,74 @@ def _remap_result_ids(
     return out, out_ids
 
 
+def ensure_length_stats_atoms(
+    model: MotifDictionaryModel,
+    windows: Sequence[Any],
+    *,
+    w_min: int = 10,
+    w_max: int = 20,
+    n_components: int = N_COMPONENTS,
+    n_min: int = 5,
+) -> list[int]:
+    """Add frozen sliding-window background atoms (``motif_id == W``) if missing.
+
+    Fits one ``w_max`` model and truncates to each width. Returns the motif ids
+    that are length-stats / background after the call.
+    """
+    from analysis.dictionary_learning_limited_overlap.learn import build_length_stats_motifs
+
+    stats = build_length_stats_motifs(
+        windows,
+        w_min=w_min,
+        w_max=w_max,
+        n_components=n_components,
+        n_min=n_min,
+        normalize_patches=True,
+    )
+    stats_ids = [int(m.motif_id) for m in stats]
+    if not stats_ids:
+        return []
+
+    ids, means, comps = load_atom_arrays(model.path)
+    have = {int(i) for i in ids}
+    added = False
+    for motif in stats:
+        mid = int(motif.motif_id)
+        if mid in have:
+            continue
+        mean = np.asarray(
+            motif.mean if motif.mean is not None else motif.basis[0], dtype=np.float64
+        )
+        basis = _pad_components(motif.basis, n_components=n_components)
+        ids.append(mid)
+        means.append(mean)
+        comps.append(basis)
+        have.add(mid)
+        added = True
+    if added:
+        # Keep stable order: length-stats ids ascending, then others ascending.
+        order = sorted(range(len(ids)), key=lambda i: (0 if int(ids[i]) in set(stats_ids) else 1, int(ids[i])))
+        ids = [ids[i] for i in order]
+        means = [means[i] for i in order]
+        comps = [comps[i] for i in order]
+        nested = _atoms_dir(model.path).name == "atoms"
+        save_atom_arrays(model.path, ids, means, comps, nested_atoms=nested)
+        cache = model.path / "agent_metrics.json"
+        if cache.is_file():
+            cache.unlink()
+        model.write_meta(
+            length_stats_ids=stats_ids,
+            last_build={
+                "n_atoms": len(ids),
+                "n_components": n_components,
+                "normalized": True,
+                "motif_ids": [int(i) for i in ids],
+                "length_stats_ids": stats_ids,
+            },
+        )
+    return stats_ids
+
+
 def run_randomized_build(
     model: MotifDictionaryModel,
     split: DataSplit,
@@ -420,12 +485,23 @@ def run_randomized_build(
     refine_iters: int = 1,
     n_components: int = N_COMPONENTS,
     n_min: int = 5,
+    w_min: int = 10,
+    w_max: int = 20,
 ) -> dict[str, Any]:
     """Randomized residual expand into ``model`` (empty candidate = cold start)."""
     _dl, rd, overlap_rule, _mp, _spectro = _ensure_dict_learning_imports()
     windows = spans_to_dl_windows(split.train)
     n_new = max(1, int(n_new))
     outer_m = max(1, int(m_per_outer)) if m_per_outer is not None else min(5, n_new)
+
+    length_stats_ids = ensure_length_stats_atoms(
+        model,
+        windows,
+        w_min=w_min,
+        w_max=w_max,
+        n_components=n_components,
+        n_min=n_min,
+    )
 
     raw_ids, raw_means, raw_comps = load_atom_arrays(model.path)
     original_ids = [int(i) for i in raw_ids]
@@ -442,10 +518,9 @@ def run_randomized_build(
     placed_matchings = [m for m in initial_matchings if int(m.template_id) in placed]
     n_initial = len(original_ids)
 
-    partition = energy_segment_partition(windows)
+    partition = energy_segment_partition(windows, w_min=w_min, w_max=w_max)
     if not partition:
         raise RuntimeError("randomized build: empty energy segment partition")
-
     # One outer pass often keeps fewer seeds than it tries (n_min pruning).
     # Keep passing until n_new new atoms survive, or retries run out.
     # Only GPU-placed atoms are handed to the learner: it drops atoms that
@@ -509,6 +584,7 @@ def run_randomized_build(
         "n_new_requested": n_new,
         "n_new_added": n_added,
         "n_initial": n_initial,
+        "length_stats_ids": list(length_stats_ids),
         "m_per_outer": outer_m,
         "max_outer": passes,
         "stop_reason": "n_new" if n_added >= n_new else last_stop,

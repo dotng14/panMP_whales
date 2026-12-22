@@ -9,6 +9,7 @@ orthonormal again after the rows are cut. One pursuit covers 30 windows
 from __future__ import annotations
 
 import glob
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -25,6 +26,8 @@ N_ROWS = 736  # dictionary rows 0..735, 12 Hz to 4.5 kHz
 K = 1
 EPS = 0.01
 TAU = 0.4
+GAP = 0.1
+RUNNER_SHIFT = 3
 CHUNK_WINDOWS = 30
 NFFT = 1024
 
@@ -67,21 +70,41 @@ def load_dictionary(n_rows: int = N_ROWS) -> Dictionary:
     )
 
 
-def explain(
+_DEVICE_DICT_CACHE: dict[tuple[int, int], Dictionary] = {}
+
+
+def dictionary_on_device(dictionary: Dictionary, device_id: int) -> Dictionary:
+    """Copy dictionary CuPy buffers onto ``device_id`` (cached per object/device)."""
+    key = (id(dictionary), int(device_id))
+    cached = _DEVICE_DICT_CACHE.get(key)
+    if cached is not None:
+        return cached
+    with cp.cuda.Device(int(device_id)):
+        cloned = Dictionary(
+            ids=list(dictionary.ids),
+            widths=np.asarray(dictionary.widths),
+            mean_energy=cp.asarray(cp.asnumpy(dictionary.mean_energy)),
+            mean_coeff=cp.asarray(cp.asnumpy(dictionary.mean_coeff)),
+            spectra=cp.asarray(cp.asnumpy(dictionary.spectra)),
+            n_components=int(dictionary.n_components),
+        )
+    _DEVICE_DICT_CACHE[key] = cloned
+    # Bound cache growth from refine rebuilds.
+    if len(_DEVICE_DICT_CACHE) > 16:
+        for old_key in list(_DEVICE_DICT_CACHE.keys())[:8]:
+            _DEVICE_DICT_CACHE.pop(old_key, None)
+    return cloned
+
+
+def _explain_cupy(
     window: np.ndarray,
     dictionary: Dictionary,
     *,
     normalize: bool = True,
-) -> tuple[np.ndarray, np.ndarray]:
-    """Explained fraction and explained energy, shape (n_motifs, n_time).
-
-    Invalid starts are -inf. ``normalize=True`` (default) unit-normalizes each
-    candidate patch before scoring — required for dictionaries trained with
-    per-patch normalization. Pass ``normalize=False`` for classic unnormalized
-    ``scan_dictionary`` atoms.
-    """
+) -> tuple[cp.ndarray, cp.ndarray]:
+    """Device-side explain maps (caller sets the CuPy device)."""
     spec = cp.asarray(window)
-    n_time = spec.shape[1]
+    n_time = int(spec.shape[1])
     transform = cp.fft.rfft(spec, n=NFFT, axis=1)  # (row, omega)
     product = cp.matmul(dictionary.spectra, transform.T[:, :, None])[:, :, 0]  # (omega, template)
     dots = cp.fft.irfft(product.T, n=NFFT, axis=1)[:, :n_time]
@@ -105,12 +128,92 @@ def explain(
             fraction[index, :n_valid] = cp.where(energy > 0.0, gain, -cp.inf)
         else:
             centered = energy + dictionary.mean_energy[index] - 2.0 * dots[index, 0, :n_valid]
-            projected = cp.sum((dots[index, 1:, :n_valid] - dictionary.mean_coeff[index][:, None]) ** 2, axis=0)
+            projected = cp.sum(
+                (dots[index, 1:, :n_valid] - dictionary.mean_coeff[index][:, None]) ** 2, axis=0
+            )
             residual = cp.maximum(centered - projected, 0.0)
             gain = energy - residual
             explained[index, :n_valid] = gain
-            fraction[index, :n_valid] = cp.where(energy > 0.0, gain / cp.maximum(energy, 1e-300), -cp.inf)
+            fraction[index, :n_valid] = cp.where(
+                energy > 0.0, gain / cp.maximum(energy, 1e-300), -cp.inf
+            )
+    return fraction, explained
+
+
+def explain(
+    window: np.ndarray,
+    dictionary: Dictionary,
+    *,
+    normalize: bool = True,
+    device_id: int | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Explained fraction and explained energy, shape (n_motifs, n_time).
+
+    Invalid starts are -inf. ``normalize=True`` (default) unit-normalizes each
+    candidate patch before scoring — required for dictionaries trained with
+    per-patch normalization. Pass ``normalize=False`` for classic unnormalized
+    ``scan_dictionary`` atoms.
+    """
+    if device_id is None:
+        fraction, explained = _explain_cupy(window, dictionary, normalize=normalize)
+    else:
+        with cp.cuda.Device(int(device_id)):
+            fraction, explained = _explain_cupy(window, dictionary, normalize=normalize)
     return cp.asnumpy(fraction), cp.asnumpy(explained)
+
+
+def explain_windows(
+    windows: list[np.ndarray],
+    dictionary: Dictionary,
+    *,
+    normalize: bool = True,
+    device_ids: list[int] | None = None,
+) -> list[tuple[np.ndarray, np.ndarray]]:
+    """Explain many windows, overlapping compute across GPUs via CUDA streams.
+
+    Each device gets a non-blocking stream. Host→device copies and FFTs are
+    enqueued without synchronizing per window; a single sync+D2H happens at the
+    end per device. This keeps both GPUs busy without Python-thread CuPy fights.
+    """
+    if not windows:
+        return []
+    n_gpus = int(cp.cuda.runtime.getDeviceCount())
+    if device_ids is None:
+        devices = list(range(max(1, n_gpus)))
+    else:
+        devices = [int(d) % max(1, n_gpus) for d in device_ids] or [0]
+    dicts = {d: dictionary_on_device(dictionary, d) for d in sorted(set(devices))}
+
+    # Per-device worklists of (index, window)
+    buckets: dict[int, list[tuple[int, np.ndarray]]] = {d: [] for d in devices}
+    for i, window in enumerate(windows):
+        buckets[devices[i % len(devices)]].append((i, window))
+
+    results: list[tuple[np.ndarray, np.ndarray] | None] = [None] * len(windows)
+
+    def _run_device(device_id: int, jobs: list[tuple[int, np.ndarray]]) -> None:
+        if not jobs:
+            return
+        dct = dicts[device_id]
+        with cp.cuda.Device(device_id):
+            stream = cp.cuda.Stream(non_blocking=True)
+            staged: list[tuple[int, cp.ndarray, cp.ndarray]] = []
+            with stream:
+                for index, window in jobs:
+                    frac_g, expl_g = _explain_cupy(window, dct, normalize=normalize)
+                    staged.append((index, frac_g, expl_g))
+            stream.synchronize()
+            for index, frac_g, expl_g in staged:
+                results[index] = (cp.asnumpy(frac_g), cp.asnumpy(expl_g))
+
+    if len(devices) == 1:
+        _run_device(devices[0], buckets[devices[0]])
+    else:
+        with ThreadPoolExecutor(max_workers=len(devices)) as pool:
+            futs = [pool.submit(_run_device, d, buckets[d]) for d in devices]
+            for fut in futs:
+                fut.result()
+    return [(f, e) for f, e in results]  # type: ignore[misc]
 
 
 def greedy(fraction: np.ndarray, explained: np.ndarray, widths: np.ndarray) -> list[tuple[float, float, int, int]]:
@@ -130,18 +233,100 @@ def greedy(fraction: np.ndarray, explained: np.ndarray, widths: np.ndarray) -> l
             score[other, max(0, start - int(width) + 1) : end] = -np.inf
 
 
+def _runner_up_score(fraction: np.ndarray, motif: int, start: int, runner_shift: int = RUNNER_SHIFT) -> float:
+    """Best explained fraction of any other motif near ``start``."""
+    n_cols = fraction.shape[1]
+    lo = max(0, start - runner_shift)
+    hi = min(n_cols, start + runner_shift + 1)
+    local_best = np.max(fraction[:, lo:hi], axis=1).astype(np.float64)
+    local_best[motif] = -np.inf
+    ru = float(np.max(local_best)) if local_best.size else float("-inf")
+    return ru
+
+
 def place_chunk(
     windows: list[np.ndarray],
     dictionary: Dictionary,
     *,
     normalize: bool = True,
+    gap: float = GAP,
+    runner_shift: int = RUNNER_SHIFT,
+    device_ids: list[int] | None = None,
+    cpu_workers: int | None = None,
 ) -> list[tuple[int, int, int, float]]:
-    """Kept placements of one pursuit: (window index, motif id, start column, unexplained)."""
+    """Kept placements of one pursuit: (window index, motif id, start column, unexplained).
+
+    A placement is kept only when unexplained ≤ TAU and the winner beats the
+    ±``runner_shift`` runner-up by at least ``gap``.
+
+    Explains run on the pinned GPU(s); gap/greedy use OpenMP C across
+    ``cpu_workers`` threads. Pass ``device_ids=[g]`` to pin work to one GPU.
+    """
+    if not windows:
+        return []
+
+    try:
+        from analysis.dictionary_learning_limited_overlap import accel
+    except Exception:  # pragma: no cover - import path issues in some CLIs
+        accel = None
+
+    n_gpus = int(cp.cuda.runtime.getDeviceCount())
+    if device_ids is None:
+        # Default GPU 0: on PHB-connected cards, concurrent H2D to both GPUs is
+        # slower. Opt in with device_ids=[0,1] or PANMP_PLACE_DEVICES=0,1.
+        import os
+
+        env = os.environ.get("PANMP_PLACE_DEVICES", "").strip()
+        if env:
+            devices = [int(x) % max(1, n_gpus) for x in env.split(",") if x.strip() != ""]
+            devices = devices or [0]
+        else:
+            devices = [0]
+    else:
+        devices = [int(d) % max(1, n_gpus) for d in device_ids] or [0]
+
+    widths = np.asarray(dictionary.widths)
+    explained_maps = explain_windows(
+        windows, dictionary, normalize=normalize, device_ids=devices
+    )
+    fracs = [pair[0] for pair in explained_maps]
+    expls = [pair[1] for pair in explained_maps]
+
+    def _cpu_one(index: int):
+        fraction = fracs[index]
+        explained = expls[index]
+        assert fraction is not None and explained is not None
+        if accel is not None and gap > 0.0 and fraction.shape[0] > 1:
+            accel.gap_prefilter_inplace(fraction, gap=gap, runner_shift=runner_shift)
+        if accel is not None:
+            # eps=0: collect all non-overlapping hits; EPS is applied globally below.
+            placed = accel.greedy_place_window(
+                fraction, explained, widths, k_cover=K, eps=0.0
+            )
+            return [
+                (score, energy, index, motif, start)
+                for motif, start, score, energy in placed
+            ]
+        return [
+            (score, energy, index, motif, start)
+            for score, energy, motif, start in greedy(fraction, explained, widths)
+        ]
+
     candidates = []
-    for index, window in enumerate(windows):
-        fraction, explained = explain(window, dictionary, normalize=normalize)
-        for score, energy, motif, start in greedy(fraction, explained, dictionary.widths):
-            candidates.append((score, energy, index, motif, start))
+    n_cpu = _cpu_workers() if cpu_workers is None else max(1, int(cpu_workers))
+    n_cpu = min(len(windows), n_cpu)
+    if accel is not None:
+        # Prefer OpenMP inside C for gap/greedy; keep Python workers modest.
+        omp = max(1, _cpu_workers() // max(1, n_cpu))
+        accel.set_omp_threads(omp)
+    if n_cpu <= 1:
+        for i in range(len(windows)):
+            candidates.extend(_cpu_one(i))
+    else:
+        with ThreadPoolExecutor(max_workers=n_cpu) as pool:
+            for rows in pool.map(_cpu_one, range(len(windows))):
+                candidates.extend(rows)
+
     candidates.sort(key=lambda row: -row[0])
     kept = []
     first_energy = None
@@ -150,9 +335,24 @@ def place_chunk(
             first_energy = energy
         elif energy < EPS * first_energy:
             break
-        if 1.0 - score <= TAU:
-            kept.append((index, dictionary.ids[motif], start, 1.0 - score))
+        if 1.0 - score > TAU:
+            continue
+        # GAP already pre-masked when accel is available; keep a cheap check for fallback.
+        if accel is None and gap > 0.0:
+            runner = _runner_up_score(fracs[index], int(motif), int(start), runner_shift=runner_shift)
+            if np.isfinite(runner) and (score - runner) < gap:
+                continue
+        kept.append((index, dictionary.ids[motif], start, 1.0 - score))
     return kept
+
+
+def _cpu_workers() -> int:
+    import os
+
+    try:
+        return max(1, len(os.sched_getaffinity(0)))
+    except (AttributeError, OSError):
+        return max(1, int(os.cpu_count() or 1))
 
 
 def place_span(

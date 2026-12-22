@@ -1,0 +1,1239 @@
+{
+  "dict2023_asis": {
+    "train": {
+      "coverage": 0.41695402298850576,
+      "n_bins_total": 146160,
+      "n_bins_covered": 60942,
+      "n_placements": 4167,
+      "n_placements_before_tau": 5862,
+      "median_unexplained": 0.5162099706757804,
+      "median_gap": 0.0,
+      "median_diversity_gap": 0.14027634248863985,
+      "median_novelty_delta": 0.07051793177641663,
+      "per_motif": [
+        {
+          "motif_id": 41,
+          "width": 38,
+          "n_placements": 8,
+          "coverage": 0.002079912424740011,
+          "median_unexplained": 0.5442402237776727,
+          "median_gap": 0.04650639224283387,
+          "median_diversity_gap": 0.11689526855163002,
+          "median_novelty_delta": 0.17249132007186763
+        },
+        {
+          "motif_id": 42,
+          "width": 40,
+          "n_placements": 6,
+          "coverage": 0.0016420361247947454,
+          "median_unexplained": 0.5909992314975605,
+          "median_gap": 0.08743383563994139,
+          "median_diversity_gap": 0.23681969074405046,
+          "median_novelty_delta": 0.30542936592881076
+        },
+        {
+          "motif_id": 43,
+          "width": 36,
+          "n_placements": 3,
+          "coverage": 0.0007389162561576355,
+          "median_unexplained": 0.6561383407163351,
+          "median_gap": 0.0,
+          "median_diversity_gap": 0.004648401900601562,
+          "median_novelty_delta": 0.10740651310132932
+        },
+        {
+          "motif_id": 45,
+          "width": 31,
+          "n_placements": 534,
+          "coverage": 0.11325944170771757,
+          "median_unexplained": 0.5019123544828119,
+          "median_gap": 0.0,
+          "median_diversity_gap": 0.05884593276932304,
+          "median_novelty_delta": -0.0747948874343381
+        },
+        {
+          "motif_id": 46,
+          "width": 10,
+          "n_placements": 1148,
+          "coverage": 0.07854406130268199,
+          "median_unexplained": 0.5899019339976834,
+          "median_gap": 0.0,
+          "median_diversity_gap": 0.12433925747021707,
+          "median_novelty_delta": -0.00017600734137918073
+        },
+        {
+          "motif_id": 47,
+          "width": 20,
+          "n_placements": 175,
+          "coverage": 0.023946360153256706,
+          "median_unexplained": 0.47230757793035627,
+          "median_gap": 0.0,
+          "median_diversity_gap": 0.1831914662695988,
+          "median_novelty_delta": 0.014175510800785718
+        },
+        {
+          "motif_id": 48,
+          "width": 24,
+          "n_placements": 10,
+          "coverage": 0.0016420361247947454,
+          "median_unexplained": 0.5992313397538375,
+          "median_gap": 0.0,
+          "median_diversity_gap": 0.14678980585417317,
+          "median_novelty_delta": 0.2788130866107691
+        },
+        {
+          "motif_id": 49,
+          "width": 26,
+          "n_placements": 1,
+          "coverage": 0.0001778872468527641,
+          "median_unexplained": 0.4229755853919688,
+          "median_gap": 0.012321275419607591,
+          "median_diversity_gap": 0.13840680043824283,
+          "median_novelty_delta": 0.4725280495608988
+        },
+        {
+          "motif_id": 50,
+          "width": 14,
+          "n_placements": 105,
+          "coverage": 0.010057471264367816,
+          "median_unexplained": 0.5945033584430092,
+          "median_gap": 0.0,
+          "median_diversity_gap": 0.12985847948036,
+          "median_novelty_delta": 0.14914023004979537
+        },
+        {
+          "motif_id": 51,
+          "width": 17,
+          "n_placements": 0,
+          "coverage": 0.0,
+          "median_unexplained": null,
+          "median_gap": null,
+          "median_diversity_gap": null,
+          "median_novelty_delta": null
+        },
+        {
+          "motif_id": 52,
+          "width": 10,
+          "n_placements": 761,
+          "coverage": 0.05206622879036672,
+          "median_unexplained": 0.4796131487576166,
+          "median_gap": 0.0,
+          "median_diversity_gap": 0.19300481931579339,
+          "median_novelty_delta": 0.13922018917430545
+        },
+        {
+          "motif_id": 53,
+          "width": 24,
+          "n_placements": 200,
+          "coverage": 0.03284072249589491,
+          "median_unexplained": 0.4886866342710052,
+          "median_gap": 0.13330867055977202,
+          "median_diversity_gap": 0.34753626977331553,
+          "median_novelty_delta": 0.2925323487041164
+        },
+        {
+          "motif_id": 54,
+          "width": 11,
+          "n_placements": 589,
+          "coverage": 0.044328133552271484,
+          "median_unexplained": 0.3917731641650506,
+          "median_gap": 0.06849139389790926,
+          "median_diversity_gap": 0.24221755563869662,
+          "median_novelty_delta": 0.1585389145002345
+        },
+        {
+          "motif_id": 55,
+          "width": 22,
+          "n_placements": 60,
+          "coverage": 0.0090311986863711,
+          "median_unexplained": 0.40252025887594384,
+          "median_gap": 0.0,
+          "median_diversity_gap": 0.11196471944257119,
+          "median_novelty_delta": 0.3528536763142494
+        },
+        {
+          "motif_id": 153,
+          "width": 11,
+          "n_placements": 547,
+          "coverage": 0.0411672140120416,
+          "median_unexplained": 0.4982138756733975,
+          "median_gap": 0.0,
+          "median_diversity_gap": 0.10892299275545825,
+          "median_novelty_delta": 0.10353584976754537
+        },
+        {
+          "motif_id": 184,
+          "width": 40,
+          "n_placements": 14,
+          "coverage": 0.0038314176245210726,
+          "median_unexplained": 0.43174840771426115,
+          "median_gap": 0.0,
+          "median_diversity_gap": 0.06440406086118977,
+          "median_novelty_delta": 0.46128637535757844
+        },
+        {
+          "motif_id": 457,
+          "width": 39,
+          "n_placements": 6,
+          "coverage": 0.0016009852216748769,
+          "median_unexplained": 0.4844180978568131,
+          "median_gap": 0.0,
+          "median_diversity_gap": -0.017129432705270398,
+          "median_novelty_delta": 0.28708988553018105
+        }
+      ]
+    },
+    "test": {
+      "coverage": 0.43871100164203614,
+      "n_bins_total": 146160,
+      "n_bins_covered": 64122,
+      "n_placements": 4237,
+      "n_placements_before_tau": 5739,
+      "median_unexplained": 0.5053287876410737,
+      "median_gap": 0.0,
+      "median_diversity_gap": 0.1390419640516647,
+      "median_novelty_delta": 0.07629216387009108,
+      "per_motif": [
+        {
+          "motif_id": 41,
+          "width": 38,
+          "n_placements": 9,
+          "coverage": 0.0023399014778325124,
+          "median_unexplained": 0.5027495361031624,
+          "median_gap": 0.11014254189973982,
+          "median_diversity_gap": 0.17855950882581384,
+          "median_novelty_delta": 0.35430359148678325
+        },
+        {
+          "motif_id": 42,
+          "width": 40,
+          "n_placements": 7,
+          "coverage": 0.0019157088122605363,
+          "median_unexplained": 0.6117916115266335,
+          "median_gap": 0.054395765812620955,
+          "median_diversity_gap": 0.12089086760335654,
+          "median_novelty_delta": 0.3208465641822227
+        },
+        {
+          "motif_id": 43,
+          "width": 36,
+          "n_placements": 2,
+          "coverage": 0.0004926108374384236,
+          "median_unexplained": 0.5481122959342157,
+          "median_gap": 0.0,
+          "median_diversity_gap": -0.13109072928534082,
+          "median_novelty_delta": -0.024147481824580208
+        },
+        {
+          "motif_id": 45,
+          "width": 31,
+          "n_placements": 668,
+          "coverage": 0.14168035030103995,
+          "median_unexplained": 0.4682588939874725,
+          "median_gap": 0.0,
+          "median_diversity_gap": 0.06626925959548069,
+          "median_novelty_delta": -0.0785419588630879
+        },
+        {
+          "motif_id": 46,
+          "width": 10,
+          "n_placements": 1143,
+          "coverage": 0.07820197044334976,
+          "median_unexplained": 0.5870154989130089,
+          "median_gap": 0.0,
+          "median_diversity_gap": 0.13432865974376929,
+          "median_novelty_delta": 0.025921906854675436
+        },
+        {
+          "motif_id": 47,
+          "width": 20,
+          "n_placements": 134,
+          "coverage": 0.01833607006020799,
+          "median_unexplained": 0.41797182801599614,
+          "median_gap": 0.0,
+          "median_diversity_gap": 0.1394015444397721,
+          "median_novelty_delta": 0.1285164072388158
+        },
+        {
+          "motif_id": 48,
+          "width": 24,
+          "n_placements": 7,
+          "coverage": 0.0011494252873563218,
+          "median_unexplained": 0.5668485474024132,
+          "median_gap": 0.0,
+          "median_diversity_gap": 0.08014022795177933,
+          "median_novelty_delta": 0.332866852368763
+        },
+        {
+          "motif_id": 49,
+          "width": 26,
+          "n_placements": 0,
+          "coverage": 0.0,
+          "median_unexplained": null,
+          "median_gap": null,
+          "median_diversity_gap": null,
+          "median_novelty_delta": null
+        },
+        {
+          "motif_id": 50,
+          "width": 14,
+          "n_placements": 87,
+          "coverage": 0.008333333333333333,
+          "median_unexplained": 0.5913547975964453,
+          "median_gap": 0.04259597736750664,
+          "median_diversity_gap": 0.14760288535322497,
+          "median_novelty_delta": 0.18040414560907037
+        },
+        {
+          "motif_id": 51,
+          "width": 17,
+          "n_placements": 1,
+          "coverage": 0.00011631089217296114,
+          "median_unexplained": 0.4738786997642218,
+          "median_gap": 0.13709824182995867,
+          "median_diversity_gap": 0.22403066755730205,
+          "median_novelty_delta": 0.3414772035277742
+        },
+        {
+          "motif_id": 52,
+          "width": 10,
+          "n_placements": 780,
+          "coverage": 0.053366174055829226,
+          "median_unexplained": 0.469022136427612,
+          "median_gap": 0.022427331972409814,
+          "median_diversity_gap": 0.19763380797237534,
+          "median_novelty_delta": 0.16540779097902159
+        },
+        {
+          "motif_id": 53,
+          "width": 24,
+          "n_placements": 177,
+          "coverage": 0.029064039408866996,
+          "median_unexplained": 0.47767552627349463,
+          "median_gap": 0.14501385199610328,
+          "median_diversity_gap": 0.3173834804878828,
+          "median_novelty_delta": 0.24748073497332557
+        },
+        {
+          "motif_id": 54,
+          "width": 11,
+          "n_placements": 642,
+          "coverage": 0.04831691297208539,
+          "median_unexplained": 0.39999336485305326,
+          "median_gap": 0.07915592743780209,
+          "median_diversity_gap": 0.2508713195784013,
+          "median_novelty_delta": 0.16345458736628093
+        },
+        {
+          "motif_id": 55,
+          "width": 22,
+          "n_placements": 101,
+          "coverage": 0.015202517788724685,
+          "median_unexplained": 0.4458273342206488,
+          "median_gap": 0.0,
+          "median_diversity_gap": 0.07241669497858039,
+          "median_novelty_delta": 0.3623580983537745
+        },
+        {
+          "motif_id": 153,
+          "width": 11,
+          "n_placements": 458,
+          "coverage": 0.034469074986316364,
+          "median_unexplained": 0.5002124084032877,
+          "median_gap": 0.0,
+          "median_diversity_gap": 0.10985817742922582,
+          "median_novelty_delta": 0.10876573853101512
+        },
+        {
+          "motif_id": 184,
+          "width": 40,
+          "n_placements": 18,
+          "coverage": 0.0049261083743842365,
+          "median_unexplained": 0.4150424934291836,
+          "median_gap": 0.0,
+          "median_diversity_gap": 0.1281221997830495,
+          "median_novelty_delta": 0.3870013971593156
+        },
+        {
+          "motif_id": 457,
+          "width": 39,
+          "n_placements": 3,
+          "coverage": 0.0008004926108374384,
+          "median_unexplained": 0.53985548810102,
+          "median_gap": 0.0,
+          "median_diversity_gap": 0.1410643699269224,
+          "median_novelty_delta": 0.20605986506888407
+        }
+      ]
+    }
+  },
+  "adapted": {
+    "train": {
+      "coverage": 0.5897988505747126,
+      "n_bins_total": 146160,
+      "n_bins_covered": 86205,
+      "n_placements": 7130,
+      "n_placements_before_tau": 7390,
+      "median_unexplained": 0.3325198519524625,
+      "median_gap": 0.08991349470505122,
+      "median_diversity_gap": 0.16567098668596325,
+      "median_novelty_delta": 0.1849405800265892,
+      "per_motif": [
+        {
+          "motif_id": 41,
+          "width": 38,
+          "n_placements": 24,
+          "coverage": 0.0062397372742200325,
+          "median_unexplained": 0.3095964031583355,
+          "median_gap": 0.2876849961087805,
+          "median_diversity_gap": 0.29817722482560993,
+          "median_novelty_delta": 0.4887990414724323
+        },
+        {
+          "motif_id": 42,
+          "width": 40,
+          "n_placements": 15,
+          "coverage": 0.004105090311986864,
+          "median_unexplained": 0.21743847183198728,
+          "median_gap": 0.2833802947438602,
+          "median_diversity_gap": 0.3598172917553818,
+          "median_novelty_delta": 0.7009295998650578
+        },
+        {
+          "motif_id": 43,
+          "width": 36,
+          "n_placements": 5,
+          "coverage": 0.0012315270935960591,
+          "median_unexplained": 3.3306690738754696e-16,
+          "median_gap": 0.4898711450942004,
+          "median_diversity_gap": 0.53669682028422,
+          "median_novelty_delta": 0.7635448538176639
+        },
+        {
+          "motif_id": 45,
+          "width": 31,
+          "n_placements": 66,
+          "coverage": 0.013998357963875205,
+          "median_unexplained": 0.3568820676320858,
+          "median_gap": 0.29949898515698237,
+          "median_diversity_gap": 0.43752915248348534,
+          "median_novelty_delta": 0.3968094549403275
+        },
+        {
+          "motif_id": 46,
+          "width": 10,
+          "n_placements": 3141,
+          "coverage": 0.21490147783251232,
+          "median_unexplained": 0.32017398415429854,
+          "median_gap": 0.002331119317916075,
+          "median_diversity_gap": 0.0765022242063862,
+          "median_novelty_delta": 0.003894483090099432
+        },
+        {
+          "motif_id": 47,
+          "width": 20,
+          "n_placements": 450,
+          "coverage": 0.06157635467980296,
+          "median_unexplained": 0.29852597464751374,
+          "median_gap": 0.1690441273146605,
+          "median_diversity_gap": 0.3173840275520708,
+          "median_novelty_delta": 0.2656327811562007
+        },
+        {
+          "motif_id": 48,
+          "width": 24,
+          "n_placements": 44,
+          "coverage": 0.00722495894909688,
+          "median_unexplained": 0.4666232272954894,
+          "median_gap": 0.23776322384816972,
+          "median_diversity_gap": 0.2854050033196774,
+          "median_novelty_delta": 0.39874143121174854
+        },
+        {
+          "motif_id": 49,
+          "width": 26,
+          "n_placements": 0,
+          "coverage": 0.0,
+          "median_unexplained": null,
+          "median_gap": null,
+          "median_diversity_gap": null,
+          "median_novelty_delta": null
+        },
+        {
+          "motif_id": 50,
+          "width": 14,
+          "n_placements": 570,
+          "coverage": 0.05459770114942529,
+          "median_unexplained": 0.3917866301168122,
+          "median_gap": 0.26559783925629554,
+          "median_diversity_gap": 0.3093632556601445,
+          "median_novelty_delta": 0.41480693970608856
+        },
+        {
+          "motif_id": 51,
+          "width": 17,
+          "n_placements": 0,
+          "coverage": 0.0,
+          "median_unexplained": null,
+          "median_gap": null,
+          "median_diversity_gap": null,
+          "median_novelty_delta": null
+        },
+        {
+          "motif_id": 52,
+          "width": 10,
+          "n_placements": 1171,
+          "coverage": 0.0801176792556103,
+          "median_unexplained": 0.3527494942803382,
+          "median_gap": 0.11921320222816245,
+          "median_diversity_gap": 0.22612831879951156,
+          "median_novelty_delta": 0.23015360714102795
+        },
+        {
+          "motif_id": 53,
+          "width": 24,
+          "n_placements": 163,
+          "coverage": 0.026765188834154352,
+          "median_unexplained": 0.28443408657573244,
+          "median_gap": 0.4171341765656704,
+          "median_diversity_gap": 0.49423826845335295,
+          "median_novelty_delta": 0.5645818986468224
+        },
+        {
+          "motif_id": 54,
+          "width": 11,
+          "n_placements": 855,
+          "coverage": 0.06434729064039409,
+          "median_unexplained": 0.28866965182794857,
+          "median_gap": 0.16402746781124466,
+          "median_diversity_gap": 0.26656230877962117,
+          "median_novelty_delta": 0.25927904994566553
+        },
+        {
+          "motif_id": 55,
+          "width": 22,
+          "n_placements": 46,
+          "coverage": 0.00692391899288451,
+          "median_unexplained": 0.21554221263630924,
+          "median_gap": 0.1674198481772799,
+          "median_diversity_gap": 0.2180058073824292,
+          "median_novelty_delta": 0.6831695550377743
+        },
+        {
+          "motif_id": 153,
+          "width": 11,
+          "n_placements": 559,
+          "coverage": 0.042070333880678705,
+          "median_unexplained": 0.40814740964476504,
+          "median_gap": 0.272986542570688,
+          "median_diversity_gap": 0.3223351527088272,
+          "median_novelty_delta": 0.4237591628885198
+        },
+        {
+          "motif_id": 184,
+          "width": 40,
+          "n_placements": 14,
+          "coverage": 0.0038314176245210726,
+          "median_unexplained": 0.11036512590846542,
+          "median_gap": 0.17252966473736758,
+          "median_diversity_gap": 0.1793433665026189,
+          "median_novelty_delta": 0.7195091899669507
+        },
+        {
+          "motif_id": 457,
+          "width": 39,
+          "n_placements": 7,
+          "coverage": 0.001867816091954023,
+          "median_unexplained": 0.0028414636296849594,
+          "median_gap": 0.2358260596049454,
+          "median_diversity_gap": 0.236099355383109,
+          "median_novelty_delta": 0.7240899246697925
+        }
+      ]
+    },
+    "test": {
+      "coverage": 0.5612205801860974,
+      "n_bins_total": 146160,
+      "n_bins_covered": 82028,
+      "n_placements": 7100,
+      "n_placements_before_tau": 7332,
+      "median_unexplained": 0.33111246063833405,
+      "median_gap": 0.07311597845923362,
+      "median_diversity_gap": 0.13820066968838107,
+      "median_novelty_delta": 0.16011332846357718,
+      "per_motif": [
+        {
+          "motif_id": 41,
+          "width": 38,
+          "n_placements": 5,
+          "coverage": 0.0012999452654625068,
+          "median_unexplained": 0.4554890875499571,
+          "median_gap": 0.13245651551547621,
+          "median_diversity_gap": 0.14909895944765328,
+          "median_novelty_delta": 0.4534858227805597
+        },
+        {
+          "motif_id": 42,
+          "width": 40,
+          "n_placements": 4,
+          "coverage": 0.0010946907498631637,
+          "median_unexplained": 0.278563777515506,
+          "median_gap": 0.11412147407778778,
+          "median_diversity_gap": 0.11556354824780063,
+          "median_novelty_delta": 0.6442375739448178
+        },
+        {
+          "motif_id": 43,
+          "width": 36,
+          "n_placements": 0,
+          "coverage": 0.0,
+          "median_unexplained": null,
+          "median_gap": null,
+          "median_diversity_gap": null,
+          "median_novelty_delta": null
+        },
+        {
+          "motif_id": 45,
+          "width": 31,
+          "n_placements": 54,
+          "coverage": 0.01145320197044335,
+          "median_unexplained": 0.3447635380119797,
+          "median_gap": 0.11473458998403135,
+          "median_diversity_gap": 0.2970680998514534,
+          "median_novelty_delta": 0.21841138494931456
+        },
+        {
+          "motif_id": 46,
+          "width": 10,
+          "n_placements": 3328,
+          "coverage": 0.22769567597153803,
+          "median_unexplained": 0.28689313955521384,
+          "median_gap": 0.00169086644196631,
+          "median_diversity_gap": 0.07188067313577873,
+          "median_novelty_delta": 0.0032021037191596324
+        },
+        {
+          "motif_id": 47,
+          "width": 20,
+          "n_placements": 364,
+          "coverage": 0.04980842911877394,
+          "median_unexplained": 0.32193843903173275,
+          "median_gap": 0.16117256720500228,
+          "median_diversity_gap": 0.31045168392904227,
+          "median_novelty_delta": 0.26155178460094985
+        },
+        {
+          "motif_id": 48,
+          "width": 24,
+          "n_placements": 39,
+          "coverage": 0.0064039408866995075,
+          "median_unexplained": 0.5869604595409273,
+          "median_gap": 0.193032339628464,
+          "median_diversity_gap": 0.21217684600985487,
+          "median_novelty_delta": 0.3298729935057616
+        },
+        {
+          "motif_id": 49,
+          "width": 26,
+          "n_placements": 0,
+          "coverage": 0.0,
+          "median_unexplained": null,
+          "median_gap": null,
+          "median_diversity_gap": null,
+          "median_novelty_delta": null
+        },
+        {
+          "motif_id": 50,
+          "width": 14,
+          "n_placements": 472,
+          "coverage": 0.045210727969348656,
+          "median_unexplained": 0.4076581437015375,
+          "median_gap": 0.224531717573775,
+          "median_diversity_gap": 0.2690604528419122,
+          "median_novelty_delta": 0.396652335811017
+        },
+        {
+          "motif_id": 51,
+          "width": 17,
+          "n_placements": 1,
+          "coverage": 0.00011631089217296114,
+          "median_unexplained": 0.4738786997642218,
+          "median_gap": 0.13709824182995867,
+          "median_diversity_gap": 0.1654570824199758,
+          "median_novelty_delta": 0.3414772035277742
+        },
+        {
+          "motif_id": 52,
+          "width": 10,
+          "n_placements": 1195,
+          "coverage": 0.08175971538040504,
+          "median_unexplained": 0.38263627784539334,
+          "median_gap": 0.12493568946984068,
+          "median_diversity_gap": 0.21876830340980824,
+          "median_novelty_delta": 0.23923881084548182
+        },
+        {
+          "motif_id": 53,
+          "width": 24,
+          "n_placements": 124,
+          "coverage": 0.020361247947454843,
+          "median_unexplained": 0.34369419005436697,
+          "median_gap": 0.32804820506509597,
+          "median_diversity_gap": 0.383253636363713,
+          "median_novelty_delta": 0.4660796118447641
+        },
+        {
+          "motif_id": 54,
+          "width": 11,
+          "n_placements": 957,
+          "coverage": 0.07202380952380952,
+          "median_unexplained": 0.28750941537115926,
+          "median_gap": 0.19096305281663528,
+          "median_diversity_gap": 0.2901095772930111,
+          "median_novelty_delta": 0.2957320082447349
+        },
+        {
+          "motif_id": 55,
+          "width": 22,
+          "n_placements": 25,
+          "coverage": 0.003762999452654625,
+          "median_unexplained": 0.25983804776289243,
+          "median_gap": 0.09809187739822489,
+          "median_diversity_gap": 0.12208704222039257,
+          "median_novelty_delta": 0.6320906818828689
+        },
+        {
+          "motif_id": 153,
+          "width": 11,
+          "n_placements": 531,
+          "coverage": 0.03996305418719212,
+          "median_unexplained": 0.41521730524265676,
+          "median_gap": 0.25511677026719237,
+          "median_diversity_gap": 0.3007610470371237,
+          "median_novelty_delta": 0.4072540757208415
+        },
+        {
+          "motif_id": 184,
+          "width": 40,
+          "n_placements": 0,
+          "coverage": 0.0,
+          "median_unexplained": null,
+          "median_gap": null,
+          "median_diversity_gap": null,
+          "median_novelty_delta": null
+        },
+        {
+          "motif_id": 457,
+          "width": 39,
+          "n_placements": 1,
+          "coverage": 0.00026683087027914613,
+          "median_unexplained": 0.33746815463407676,
+          "median_gap": 0.07395261601481118,
+          "median_diversity_gap": 0.07395261601481118,
+          "median_novelty_delta": 0.40745621017619915
+        }
+      ]
+    }
+  },
+  "final": {
+    "train": {
+      "coverage": 0.5897988505747126,
+      "n_bins_total": 146160,
+      "n_bins_covered": 86205,
+      "n_placements": 7130,
+      "n_placements_before_tau": 7390,
+      "median_unexplained": 0.3325198519524625,
+      "median_gap": 0.08991349470505122,
+      "median_diversity_gap": 0.16567098668596325,
+      "median_novelty_delta": 0.1849405800265892,
+      "per_motif": [
+        {
+          "motif_id": 41,
+          "width": 38,
+          "n_placements": 24,
+          "coverage": 0.0062397372742200325,
+          "median_unexplained": 0.3095964031583355,
+          "median_gap": 0.2876849961087805,
+          "median_diversity_gap": 0.29817722482560993,
+          "median_novelty_delta": 0.4887990414724323
+        },
+        {
+          "motif_id": 42,
+          "width": 40,
+          "n_placements": 15,
+          "coverage": 0.004105090311986864,
+          "median_unexplained": 0.21743847183198728,
+          "median_gap": 0.2833802947438602,
+          "median_diversity_gap": 0.3598172917553818,
+          "median_novelty_delta": 0.7009295998650578
+        },
+        {
+          "motif_id": 43,
+          "width": 36,
+          "n_placements": 5,
+          "coverage": 0.0012315270935960591,
+          "median_unexplained": 3.3306690738754696e-16,
+          "median_gap": 0.4898711450942004,
+          "median_diversity_gap": 0.53669682028422,
+          "median_novelty_delta": 0.7635448538176639
+        },
+        {
+          "motif_id": 45,
+          "width": 31,
+          "n_placements": 66,
+          "coverage": 0.013998357963875205,
+          "median_unexplained": 0.3568820676320858,
+          "median_gap": 0.29949898515698237,
+          "median_diversity_gap": 0.43752915248348534,
+          "median_novelty_delta": 0.3968094549403275
+        },
+        {
+          "motif_id": 46,
+          "width": 10,
+          "n_placements": 3141,
+          "coverage": 0.21490147783251232,
+          "median_unexplained": 0.32017398415429854,
+          "median_gap": 0.002331119317916075,
+          "median_diversity_gap": 0.0765022242063862,
+          "median_novelty_delta": 0.003894483090099432
+        },
+        {
+          "motif_id": 47,
+          "width": 20,
+          "n_placements": 450,
+          "coverage": 0.06157635467980296,
+          "median_unexplained": 0.29852597464751374,
+          "median_gap": 0.1690441273146605,
+          "median_diversity_gap": 0.3173840275520708,
+          "median_novelty_delta": 0.2656327811562007
+        },
+        {
+          "motif_id": 48,
+          "width": 24,
+          "n_placements": 44,
+          "coverage": 0.00722495894909688,
+          "median_unexplained": 0.4666232272954894,
+          "median_gap": 0.23776322384816972,
+          "median_diversity_gap": 0.2854050033196774,
+          "median_novelty_delta": 0.39874143121174854
+        },
+        {
+          "motif_id": 49,
+          "width": 26,
+          "n_placements": 0,
+          "coverage": 0.0,
+          "median_unexplained": null,
+          "median_gap": null,
+          "median_diversity_gap": null,
+          "median_novelty_delta": null
+        },
+        {
+          "motif_id": 50,
+          "width": 14,
+          "n_placements": 570,
+          "coverage": 0.05459770114942529,
+          "median_unexplained": 0.3917866301168122,
+          "median_gap": 0.26559783925629554,
+          "median_diversity_gap": 0.3093632556601445,
+          "median_novelty_delta": 0.41480693970608856
+        },
+        {
+          "motif_id": 51,
+          "width": 17,
+          "n_placements": 0,
+          "coverage": 0.0,
+          "median_unexplained": null,
+          "median_gap": null,
+          "median_diversity_gap": null,
+          "median_novelty_delta": null
+        },
+        {
+          "motif_id": 52,
+          "width": 10,
+          "n_placements": 1171,
+          "coverage": 0.0801176792556103,
+          "median_unexplained": 0.3527494942803382,
+          "median_gap": 0.11921320222816245,
+          "median_diversity_gap": 0.22612831879951156,
+          "median_novelty_delta": 0.23015360714102795
+        },
+        {
+          "motif_id": 53,
+          "width": 24,
+          "n_placements": 163,
+          "coverage": 0.026765188834154352,
+          "median_unexplained": 0.28443408657573244,
+          "median_gap": 0.4171341765656704,
+          "median_diversity_gap": 0.49423826845335295,
+          "median_novelty_delta": 0.5645818986468224
+        },
+        {
+          "motif_id": 54,
+          "width": 11,
+          "n_placements": 855,
+          "coverage": 0.06434729064039409,
+          "median_unexplained": 0.28866965182794857,
+          "median_gap": 0.16402746781124466,
+          "median_diversity_gap": 0.26656230877962117,
+          "median_novelty_delta": 0.25927904994566553
+        },
+        {
+          "motif_id": 55,
+          "width": 22,
+          "n_placements": 46,
+          "coverage": 0.00692391899288451,
+          "median_unexplained": 0.21554221263630924,
+          "median_gap": 0.1674198481772799,
+          "median_diversity_gap": 0.2180058073824292,
+          "median_novelty_delta": 0.6831695550377743
+        },
+        {
+          "motif_id": 153,
+          "width": 11,
+          "n_placements": 559,
+          "coverage": 0.042070333880678705,
+          "median_unexplained": 0.40814740964476504,
+          "median_gap": 0.272986542570688,
+          "median_diversity_gap": 0.3223351527088272,
+          "median_novelty_delta": 0.4237591628885198
+        },
+        {
+          "motif_id": 184,
+          "width": 40,
+          "n_placements": 14,
+          "coverage": 0.0038314176245210726,
+          "median_unexplained": 0.11036512590846542,
+          "median_gap": 0.17252966473736758,
+          "median_diversity_gap": 0.1793433665026189,
+          "median_novelty_delta": 0.7195091899669507
+        },
+        {
+          "motif_id": 457,
+          "width": 39,
+          "n_placements": 7,
+          "coverage": 0.001867816091954023,
+          "median_unexplained": 0.0028414636296849594,
+          "median_gap": 0.2358260596049454,
+          "median_diversity_gap": 0.236099355383109,
+          "median_novelty_delta": 0.7240899246697925
+        }
+      ]
+    },
+    "test": {
+      "coverage": 0.5612205801860974,
+      "n_bins_total": 146160,
+      "n_bins_covered": 82028,
+      "n_placements": 7100,
+      "n_placements_before_tau": 7332,
+      "median_unexplained": 0.33111246063833405,
+      "median_gap": 0.07311597845923362,
+      "median_diversity_gap": 0.13820066968838107,
+      "median_novelty_delta": 0.16011332846357718,
+      "per_motif": [
+        {
+          "motif_id": 41,
+          "width": 38,
+          "n_placements": 5,
+          "coverage": 0.0012999452654625068,
+          "median_unexplained": 0.4554890875499571,
+          "median_gap": 0.13245651551547621,
+          "median_diversity_gap": 0.14909895944765328,
+          "median_novelty_delta": 0.4534858227805597
+        },
+        {
+          "motif_id": 42,
+          "width": 40,
+          "n_placements": 4,
+          "coverage": 0.0010946907498631637,
+          "median_unexplained": 0.278563777515506,
+          "median_gap": 0.11412147407778778,
+          "median_diversity_gap": 0.11556354824780063,
+          "median_novelty_delta": 0.6442375739448178
+        },
+        {
+          "motif_id": 43,
+          "width": 36,
+          "n_placements": 0,
+          "coverage": 0.0,
+          "median_unexplained": null,
+          "median_gap": null,
+          "median_diversity_gap": null,
+          "median_novelty_delta": null
+        },
+        {
+          "motif_id": 45,
+          "width": 31,
+          "n_placements": 54,
+          "coverage": 0.01145320197044335,
+          "median_unexplained": 0.3447635380119797,
+          "median_gap": 0.11473458998403135,
+          "median_diversity_gap": 0.2970680998514534,
+          "median_novelty_delta": 0.21841138494931456
+        },
+        {
+          "motif_id": 46,
+          "width": 10,
+          "n_placements": 3328,
+          "coverage": 0.22769567597153803,
+          "median_unexplained": 0.28689313955521384,
+          "median_gap": 0.00169086644196631,
+          "median_diversity_gap": 0.07188067313577873,
+          "median_novelty_delta": 0.0032021037191596324
+        },
+        {
+          "motif_id": 47,
+          "width": 20,
+          "n_placements": 364,
+          "coverage": 0.04980842911877394,
+          "median_unexplained": 0.32193843903173275,
+          "median_gap": 0.16117256720500228,
+          "median_diversity_gap": 0.31045168392904227,
+          "median_novelty_delta": 0.26155178460094985
+        },
+        {
+          "motif_id": 48,
+          "width": 24,
+          "n_placements": 39,
+          "coverage": 0.0064039408866995075,
+          "median_unexplained": 0.5869604595409273,
+          "median_gap": 0.193032339628464,
+          "median_diversity_gap": 0.21217684600985487,
+          "median_novelty_delta": 0.3298729935057616
+        },
+        {
+          "motif_id": 49,
+          "width": 26,
+          "n_placements": 0,
+          "coverage": 0.0,
+          "median_unexplained": null,
+          "median_gap": null,
+          "median_diversity_gap": null,
+          "median_novelty_delta": null
+        },
+        {
+          "motif_id": 50,
+          "width": 14,
+          "n_placements": 472,
+          "coverage": 0.045210727969348656,
+          "median_unexplained": 0.4076581437015375,
+          "median_gap": 0.224531717573775,
+          "median_diversity_gap": 0.2690604528419122,
+          "median_novelty_delta": 0.396652335811017
+        },
+        {
+          "motif_id": 51,
+          "width": 17,
+          "n_placements": 1,
+          "coverage": 0.00011631089217296114,
+          "median_unexplained": 0.4738786997642218,
+          "median_gap": 0.13709824182995867,
+          "median_diversity_gap": 0.1654570824199758,
+          "median_novelty_delta": 0.3414772035277742
+        },
+        {
+          "motif_id": 52,
+          "width": 10,
+          "n_placements": 1195,
+          "coverage": 0.08175971538040504,
+          "median_unexplained": 0.38263627784539334,
+          "median_gap": 0.12493568946984068,
+          "median_diversity_gap": 0.21876830340980824,
+          "median_novelty_delta": 0.23923881084548182
+        },
+        {
+          "motif_id": 53,
+          "width": 24,
+          "n_placements": 124,
+          "coverage": 0.020361247947454843,
+          "median_unexplained": 0.34369419005436697,
+          "median_gap": 0.32804820506509597,
+          "median_diversity_gap": 0.383253636363713,
+          "median_novelty_delta": 0.4660796118447641
+        },
+        {
+          "motif_id": 54,
+          "width": 11,
+          "n_placements": 957,
+          "coverage": 0.07202380952380952,
+          "median_unexplained": 0.28750941537115926,
+          "median_gap": 0.19096305281663528,
+          "median_diversity_gap": 0.2901095772930111,
+          "median_novelty_delta": 0.2957320082447349
+        },
+        {
+          "motif_id": 55,
+          "width": 22,
+          "n_placements": 25,
+          "coverage": 0.003762999452654625,
+          "median_unexplained": 0.25983804776289243,
+          "median_gap": 0.09809187739822489,
+          "median_diversity_gap": 0.12208704222039257,
+          "median_novelty_delta": 0.6320906818828689
+        },
+        {
+          "motif_id": 153,
+          "width": 11,
+          "n_placements": 531,
+          "coverage": 0.03996305418719212,
+          "median_unexplained": 0.41521730524265676,
+          "median_gap": 0.25511677026719237,
+          "median_diversity_gap": 0.3007610470371237,
+          "median_novelty_delta": 0.4072540757208415
+        },
+        {
+          "motif_id": 184,
+          "width": 40,
+          "n_placements": 0,
+          "coverage": 0.0,
+          "median_unexplained": null,
+          "median_gap": null,
+          "median_diversity_gap": null,
+          "median_novelty_delta": null
+        },
+        {
+          "motif_id": 457,
+          "width": 39,
+          "n_placements": 1,
+          "coverage": 0.00026683087027914613,
+          "median_unexplained": 0.33746815463407676,
+          "median_gap": 0.07395261601481118,
+          "median_diversity_gap": 0.07395261601481118,
+          "median_novelty_delta": 0.40745621017619915
+        }
+      ]
+    }
+  },
+  "history": [
+    {
+      "iter": 1,
+      "placements_used_for_refit": 5862,
+      "n_refit": 15,
+      "not_refit": [
+        49,
+        51
+      ],
+      "train_coverage_after_refit": 0.46154214559386975,
+      "n_placements_after_tau": 5018,
+      "min_step_mean_cos": 0.6928383496647418,
+      "median_step_mean_cos": 0.8535412026119524
+    },
+    {
+      "iter": 2,
+      "placements_used_for_refit": 5503,
+      "n_refit": 15,
+      "not_refit": [
+        49,
+        51
+      ],
+      "train_coverage_after_refit": 0.5030925013683635,
+      "n_placements_after_tau": 5438,
+      "min_step_mean_cos": 0.9161948040095208,
+      "median_step_mean_cos": 0.9674899779773304
+    },
+    {
+      "iter": 3,
+      "placements_used_for_refit": 5800,
+      "n_refit": 15,
+      "not_refit": [
+        49,
+        51
+      ],
+      "train_coverage_after_refit": 0.5312328954570333,
+      "n_placements_after_tau": 5912,
+      "min_step_mean_cos": 0.9669150635484555,
+      "median_step_mean_cos": 0.995417948332184
+    },
+    {
+      "iter": 4,
+      "placements_used_for_refit": 6227,
+      "n_refit": 15,
+      "not_refit": [
+        49,
+        51
+      ],
+      "train_coverage_after_refit": 0.546668035030104,
+      "n_placements_after_tau": 6297,
+      "min_step_mean_cos": 0.9854260566528728,
+      "median_step_mean_cos": 0.9982292646277364
+    },
+    {
+      "iter": 5,
+      "placements_used_for_refit": 6588,
+      "n_refit": 15,
+      "not_refit": [
+        49,
+        51
+      ],
+      "train_coverage_after_refit": 0.5646893814997264,
+      "n_placements_after_tau": 6672,
+      "min_step_mean_cos": 0.9912405621335021,
+      "median_step_mean_cos": 0.9992426245779537
+    },
+    {
+      "iter": 6,
+      "placements_used_for_refit": 6957,
+      "n_refit": 15,
+      "not_refit": [
+        49,
+        51
+      ],
+      "train_coverage_after_refit": 0.5754515599343185,
+      "n_placements_after_tau": 6911,
+      "min_step_mean_cos": 0.9904585223590711,
+      "median_step_mean_cos": 0.9996345354386972
+    },
+    {
+      "iter": 7,
+      "placements_used_for_refit": 7183,
+      "n_refit": 15,
+      "not_refit": [
+        49,
+        51
+      ],
+      "train_coverage_after_refit": 0.5770662287903667,
+      "n_placements_after_tau": 6920,
+      "min_step_mean_cos": 0.9879104567665791,
+      "median_step_mean_cos": 0.9997069857454955
+    },
+    {
+      "iter": 8,
+      "placements_used_for_refit": 7193,
+      "n_refit": 15,
+      "not_refit": [
+        49,
+        51
+      ],
+      "train_coverage_after_refit": 0.581048166392994,
+      "n_placements_after_tau": 6980,
+      "min_step_mean_cos": 0.9903160899907482,
+      "median_step_mean_cos": 0.99987958706731
+    },
+    {
+      "iter": 9,
+      "placements_used_for_refit": 7241,
+      "n_refit": 15,
+      "not_refit": [
+        49,
+        51
+      ],
+      "train_coverage_after_refit": 0.5856048166392994,
+      "n_placements_after_tau": 7053,
+      "min_step_mean_cos": 0.9763830479871066,
+      "median_step_mean_cos": 0.9998744404346153
+    },
+    {
+      "iter": 10,
+      "placements_used_for_refit": 7311,
+      "n_refit": 15,
+      "not_refit": [
+        49,
+        51
+      ],
+      "train_coverage_after_refit": 0.5897988505747126,
+      "n_placements_after_tau": 7130,
+      "min_step_mean_cos": 0.9917535888664796,
+      "median_step_mean_cos": 0.9998680768153786
+    }
+  ],
+  "grow": null
+}

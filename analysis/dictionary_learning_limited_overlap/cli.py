@@ -19,15 +19,19 @@ import numpy as np
 from analysis.dict_learning.code.cli import CliError, load_detections, load_windows
 
 from .learn import (
+    DEFAULT_BG_MAX_PATCHES,
     DEFAULT_EPS,
+    DEFAULT_GAP,
     DEFAULT_K,
     DEFAULT_M,
+    DEFAULT_MAX_LEARNED,
     DEFAULT_MAX_OUTER,
     DEFAULT_MIN_COVERAGE,
     DEFAULT_N_MIN,
     DEFAULT_REFINE_ITERS,
     DEFAULT_N_COMPONENTS,
     DEFAULT_NORMALIZE_PATCHES,
+    DEFAULT_RUNNER_SHIFT,
     DEFAULT_TAU,
     DEFAULT_W_MAX,
     DEFAULT_W_MIN,
@@ -58,6 +62,11 @@ def run(args: argparse.Namespace) -> int:
             min_coverage=args.min_coverage,
             n_components=args.n_components,
             normalize_patches=args.normalize_patches,
+            gap=args.gap,
+            runner_shift=args.runner_shift,
+            max_learned=None if int(args.max_learned) == 0 else args.max_learned,
+            bg_stride=args.bg_stride,
+            bg_max_patches=args.bg_max_patches,
             rng=args.seed,
         )
     except ValueError as exc:
@@ -83,6 +92,8 @@ def run(args: argparse.Namespace) -> int:
                 "n_placements": n_placements,
                 "seed_window_id": motif.window_id,
                 "seed_t_start": motif.t_start,
+                "frozen": bool(motif.frozen),
+                "is_length_stats": bool(motif.is_length_stats),
                 "path": f"atoms/{name}",
             }
         )
@@ -130,6 +141,11 @@ def run(args: argparse.Namespace) -> int:
             "min_coverage": args.min_coverage,
             "n_components": args.n_components,
             "normalize_patches": args.normalize_patches,
+            "gap": args.gap,
+            "runner_shift": args.runner_shift,
+            "max_learned": args.max_learned,
+            "bg_stride": args.bg_stride,
+            "bg_max_patches": args.bg_max_patches,
             "seed": args.seed,
             "n_windows": args.n_windows,
             "window_offset": args.window_offset,
@@ -182,6 +198,36 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_false",
         default=DEFAULT_NORMALIZE_PATCHES,
         help="Disable per-patch unit normalization during pursuit, rebuild, and rescoring",
+    )
+    parser.add_argument(
+        "--gap",
+        type=float,
+        default=DEFAULT_GAP,
+        help="Min explained-fraction margin over ±runner-shift runner-up to accept a placement",
+    )
+    parser.add_argument(
+        "--runner-shift",
+        type=int,
+        default=DEFAULT_RUNNER_SHIFT,
+        help="Half-width (columns) for runner-up comparison around a placement start",
+    )
+    parser.add_argument(
+        "--max-learned",
+        type=int,
+        default=DEFAULT_MAX_LEARNED,
+        help="Stop after this many non-background atoms (use 0 for no cap)",
+    )
+    parser.add_argument(
+        "--bg-stride",
+        type=int,
+        default=None,
+        help="Sliding-window stride for W_max background (default: max(1, w_max//4))",
+    )
+    parser.add_argument(
+        "--bg-max-patches",
+        type=int,
+        default=DEFAULT_BG_MAX_PATCHES,
+        help="Cap on sliding-window patches used to fit the W_max background",
     )
     parser.add_argument("--seed", type=int, default=0, help="Random seed for drawing detection crops")
     parser.add_argument("--n-windows", type=int, default=None, help="Use only this many windows")

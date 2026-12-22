@@ -223,9 +223,17 @@ def place_chunk(
     dictionary: place.Dictionary,
     *,
     normalize: bool = True,
+    device_ids: list[int] | None = None,
+    cpu_workers: int | None = None,
 ) -> list[tuple[int, int, int, float]]:
     """Greedy limited-overlap placement on one span's windows."""
-    return place.place_chunk(windows, dictionary, normalize=normalize)
+    return place.place_chunk(
+        windows,
+        dictionary,
+        normalize=normalize,
+        device_ids=device_ids,
+        cpu_workers=cpu_workers,
+    )
 
 
 def run_placement(
@@ -240,24 +248,25 @@ def run_placement(
     dictionaries trained with normalized limited-overlap learning (e.g.
     ``norm_expanded_20``). Pass ``normalize=False`` for classic unnormalized
     ``scan_dictionary`` atoms.
+
+    Each span's windows are scored with ``place_chunk`` (multi-GPU streamed
+    explain + OpenMP C gap/greedy). Spans run sequentially so both GPUs stay
+    dedicated to the active window batch.
     """
+    id_to_idx = {mid: i for i, mid in enumerate(gpu_dict.ids)}
+    all_placements = []
     per_span = []
-    all_placements = []  # (span_id, w_idx, motif_idx, col, unexplained)
     total_cols = 0
     covered_cols = 0
-    id_to_idx = {mid: i for i, mid in enumerate(gpu_dict.ids)}
     for span_id, wins in enumerate(all_windows):
         rows = place_chunk(wins, gpu_dict, normalize=normalize)
-        # rows: list of (window_idx, motif_id, col, unexplained)
-        span_unexp = []
+        span_unexp = [float(unexp) for _, _, _, unexp in rows]
         span_cov = sum(int(gpu_dict.widths[id_to_idx[mid]]) for _, mid, _, _ in rows)
         span_tot = sum(w.shape[1] for w in wins)
         total_cols += span_tot
         covered_cols += span_cov
         for w_idx, mid, col, unexp in rows:
-            m_idx = id_to_idx[mid]
-            all_placements.append((span_id, w_idx, m_idx, col, float(unexp)))
-            span_unexp.append(float(unexp))
+            all_placements.append((span_id, w_idx, id_to_idx[mid], col, float(unexp)))
         per_span.append(
             {
                 "span_id": span_id,

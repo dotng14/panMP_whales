@@ -1,5 +1,14 @@
 # Best dictionary so far
 
+## Limited-overlap covsep (4×1h alt) — **dict2023**
+
+Canonical forever copy: [`analysis/dictionaries/dict2023/`](../../dictionaries/dict2023/) (legacy alias `CPLUS5/` → symlink).  
+Train/test coverage **0.672 / 0.680**, 17 learned atoms. Formerly called C+5 / CPLUS5. See that README / `MANIFEST.json`.
+
+---
+
+## Older 10×2023 GPU line
+
 **Winner:** 29-atom 2023 seed (agent store **v1**), sourced from the normalized expand/refine pipeline.
 
 Live GPU placement on the **10 × 2023** eval spans still prefers this dictionary over every agent mutation that has been independently re-scored. From-scratch Haiku/Sonnet builds have not exceeded ~0.34 coverage.

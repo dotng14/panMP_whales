@@ -1,0 +1,25 @@
+Loading train49950 @ 49950s (2023-04-26 19:41:15) n_win=48...
+  shape (736, 609)
+Loading test53550 @ 53550s (2023-04-26 20:41:15) n_win=48...
+  shape (736, 609)
+Loading train57150 @ 57150s (2023-04-26 21:41:15) n_win=48...
+  shape (736, 609)
+Loading test60750 @ 60750s (2023-04-26 22:41:15) n_win=48...
+  shape (736, 609)
+energy detections: 3840
+Training learn_limited_overlap normalize=True gap=0.01 max_learned=30 on 96 train windows (test held out: 96)...
+train done 155.3s stop=no_survivors total=37 learned=6 background=31 place=165 cov=0.1040
+  pass {'outer': 1, 'n_sampled': 30, 'n_motifs': 5, 'n_placements': 152, 'coverage': 0.09558018609742748}
+  pass {'outer': 2, 'n_sampled': 30, 'n_motifs': 1, 'n_placements': 13, 'coverage': 0.10402983032293377}
+  pass {'outer': 3, 'n_sampled': 30, 'n_motifs': 0, 'n_placements': 0}
+/home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/results/lei23_df20_2h_alt_normalized/build_and_score.py:88: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "produced_utc": datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC"),
+eval train: explain+pursuit (37 motifs, 96 wins)...
+eval train: GAP violations learned-cand=328694 (bg-ru=309450, learned-ru=19244)
+eval train: cov=0.1882 place=304 gap=0.20670547137232198 (168.6s)
+eval test: explain+pursuit (37 motifs, 96 wins)...
+eval test: GAP violations learned-cand=329022 (bg-ru=314548, learned-ru=14474)
+eval test: cov=0.1352 place=222 gap=0.12545694285479997 (148.8s)
+wrote /home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/results/lei23_df20_2h_alt_normalized/GAP_VIOLATION_STATS.md
+wrote /home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/results/lei23_df20_2h_alt_normalized/SUMMARY.md
+DONE

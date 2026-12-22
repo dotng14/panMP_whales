@@ -1,0 +1,250 @@
+{
+  "year": 2020,
+  "arm": 20,
+  "threshold": 0.15,
+  "pool_hours": 1344,
+  "train": [
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_69/SOCAL_H_69_disk03_df20/SOCAL_H_69_201020_015500_df20.x.wav",
+      "start_sec": 3600,
+      "mean_energy": 0.21344277787500002,
+      "utc_start": "2020-10-20 02:55:00"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk03_df20/SOCAL_H_68_200309_040115_df20.x.wav",
+      "start_sec": 0,
+      "mean_energy": 0.202072407115,
+      "utc_start": "2020-03-09 04:01:15"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk03_df20/SOCAL_H_68_200317_085345_df20.x.wav",
+      "start_sec": 28800,
+      "mean_energy": 0.2143812129666667,
+      "utc_start": "2020-03-17 16:53:45"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_70/SOCAL_H_70_disk01_df20/SOCAL_H_70_201105_085729_df20.x.wav",
+      "start_sec": 50400,
+      "mean_energy": 0.1632019246183333,
+      "utc_start": "2020-11-05 22:57:29"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk02_df20/SOCAL_H_68_200221_180115_df20.x.wav",
+      "start_sec": 32400,
+      "mean_energy": 0.2695887346,
+      "utc_start": "2020-02-22 03:01:15"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk02_df20/SOCAL_H_68_200131_185345_df20.x.wav",
+      "start_sec": 0,
+      "mean_energy": 0.23850714178333335,
+      "utc_start": "2020-01-31 18:53:45"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk03_df20/SOCAL_H_68_200326_113845_df20.x.wav",
+      "start_sec": 39600,
+      "mean_energy": 0.15489543923,
+      "utc_start": "2020-03-26 22:38:45"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk03_df20/SOCAL_H_68_200304_143845_df20.x.wav",
+      "start_sec": 68400,
+      "mean_energy": 0.20270054508333332,
+      "utc_start": "2020-03-05 09:38:45"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk03_df20/SOCAL_H_68_200426_112345_df20.x.wav",
+      "start_sec": 0,
+      "mean_energy": 0.2017591053833333,
+      "utc_start": "2020-04-26 11:23:45"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk03_df20/SOCAL_H_68_200321_221615_df20.x.wav",
+      "start_sec": 54000,
+      "mean_energy": 0.21727582639999998,
+      "utc_start": "2020-03-22 13:16:15"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk02_df20/SOCAL_H_68_200228_030845_df20.x.wav",
+      "start_sec": 10800,
+      "mean_energy": 0.22006032614999999,
+      "utc_start": "2020-02-28 06:08:45"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_70/SOCAL_H_70_disk01_df20/SOCAL_H_70_201220_224229_df20.x.wav",
+      "start_sec": 3600,
+      "mean_energy": 0.22932182087833336,
+      "utc_start": "2020-12-20 23:42:29"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk03_df20/SOCAL_H_68_200308_060845_df20.x.wav",
+      "start_sec": 3600,
+      "mean_energy": 0.15938025606666667,
+      "utc_start": "2020-03-08 07:08:45"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk03_df20/SOCAL_H_68_200417_083845_df20.x.wav",
+      "start_sec": 39600,
+      "mean_energy": 0.19169729857666667,
+      "utc_start": "2020-04-17 19:38:45"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_69/SOCAL_H_69_disk01_df20/SOCAL_H_69_200614_105730_df20.x.wav",
+      "start_sec": 18000,
+      "mean_energy": 0.309378391415,
+      "utc_start": "2020-06-14 15:57:30"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_69/SOCAL_H_69_disk02_df20/SOCAL_H_69_200822_174115_df20.x.wav",
+      "start_sec": 68400,
+      "mean_energy": 0.15688344507333335,
+      "utc_start": "2020-08-23 12:41:15"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk03_df20/SOCAL_H_68_200331_225345_df20.x.wav",
+      "start_sec": 14400,
+      "mean_energy": 0.1569752923,
+      "utc_start": "2020-04-01 02:53:45"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk02_df20/SOCAL_H_68_200213_130845_df20.x.wav",
+      "start_sec": 21600,
+      "mean_energy": 0.24335719441666664,
+      "utc_start": "2020-02-13 19:08:45"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk03_df20/SOCAL_H_68_200321_002345_df20.x.wav",
+      "start_sec": 18000,
+      "mean_energy": 0.21806467185000003,
+      "utc_start": "2020-03-21 05:23:45"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_70/SOCAL_H_70_disk01_df20/SOCAL_H_70_201216_091959_df20.x.wav",
+      "start_sec": 28800,
+      "mean_energy": 0.16714433552000002,
+      "utc_start": "2020-12-16 17:19:59"
+    }
+  ],
+  "test": [
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_69/SOCAL_H_69_disk01_df20/SOCAL_H_69_200520_202000_df20.x.wav",
+      "start_sec": 46800,
+      "mean_energy": 0.190540229845,
+      "utc_start": "2020-05-21 09:20:00"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk03_df20/SOCAL_H_68_200310_015345_df20.x.wav",
+      "start_sec": 61200,
+      "mean_energy": 0.19364249665,
+      "utc_start": "2020-03-10 18:53:45"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_70/SOCAL_H_70_disk01_df20/SOCAL_H_70_201125_101229_df20.x.wav",
+      "start_sec": 0,
+      "mean_energy": 0.18443378481666664,
+      "utc_start": "2020-11-25 10:12:29"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk03_df20/SOCAL_H_68_200315_130845_df20.x.wav",
+      "start_sec": 0,
+      "mean_energy": 0.16218050918333332,
+      "utc_start": "2020-03-15 13:08:45"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk03_df20/SOCAL_H_68_200321_002345_df20.x.wav",
+      "start_sec": 0,
+      "mean_energy": 0.1528491977666667,
+      "utc_start": "2020-03-21 00:23:45"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk03_df20/SOCAL_H_68_200301_210115_df20.x.wav",
+      "start_sec": 54000,
+      "mean_energy": 0.17039901093333334,
+      "utc_start": "2020-03-02 12:01:15"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk03_df20/SOCAL_H_68_200407_080115_df20.x.wav",
+      "start_sec": 36000,
+      "mean_energy": 0.22409975861666667,
+      "utc_start": "2020-04-07 18:01:15"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk03_df20/SOCAL_H_68_200426_112345_df20.x.wav",
+      "start_sec": 28800,
+      "mean_energy": 0.2695033069666667,
+      "utc_start": "2020-04-26 19:23:45"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk02_df20/SOCAL_H_68_200216_064615_df20.x.wav",
+      "start_sec": 39600,
+      "mean_energy": 0.27027666623333335,
+      "utc_start": "2020-02-16 17:46:15"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk04_df20/SOCAL_H_68_200429_052000_df20.x.wav",
+      "start_sec": 32400,
+      "mean_energy": 0.15829089533333332,
+      "utc_start": "2020-04-29 14:20:00"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_70/SOCAL_H_70_disk01_df20/SOCAL_H_70_201125_101229_df20.x.wav",
+      "start_sec": 68400,
+      "mean_energy": 0.24571055927333332,
+      "utc_start": "2020-11-26 05:12:29"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk03_df20/SOCAL_H_68_200313_172345_df20.x.wav",
+      "start_sec": 57600,
+      "mean_energy": 0.2684757419166667,
+      "utc_start": "2020-03-14 09:23:45"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk02_df20/SOCAL_H_68_200204_102345_df20.x.wav",
+      "start_sec": 46800,
+      "mean_energy": 0.16989385541833332,
+      "utc_start": "2020-02-04 23:23:45"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_69/SOCAL_H_69_disk03_df20/SOCAL_H_69_201020_015500_df20.x.wav",
+      "start_sec": 36000,
+      "mean_energy": 0.15532604760666668,
+      "utc_start": "2020-10-20 11:55:00"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk03_df20/SOCAL_H_68_200313_172345_df20.x.wav",
+      "start_sec": 25200,
+      "mean_energy": 0.2351034132583333,
+      "utc_start": "2020-03-14 00:23:45"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk02_df20/SOCAL_H_68_200223_134615_df20.x.wav",
+      "start_sec": 46800,
+      "mean_energy": 0.155180551125,
+      "utc_start": "2020-02-24 02:46:15"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk03_df20/SOCAL_H_68_200409_034615_df20.x.wav",
+      "start_sec": 3600,
+      "mean_energy": 0.15765377341666664,
+      "utc_start": "2020-04-09 04:46:15"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk02_df20/SOCAL_H_68_200124_115345_df20.x.wav",
+      "start_sec": 3600,
+      "mean_energy": 0.1988510936833333,
+      "utc_start": "2020-01-24 12:53:45"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk02_df20/SOCAL_H_68_200119_003845_df20.x.wav",
+      "start_sec": 36000,
+      "mean_energy": 0.1865929887666667,
+      "utc_start": "2020-01-19 10:38:45"
+    },
+    {
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_68/SOCAL_H_68_disk02_df20/SOCAL_H_68_200129_230845_df20.x.wav",
+      "start_sec": 61200,
+      "mean_energy": 0.17726711315666666,
+      "utc_start": "2020-01-30 16:08:45"
+    }
+  ]
+}

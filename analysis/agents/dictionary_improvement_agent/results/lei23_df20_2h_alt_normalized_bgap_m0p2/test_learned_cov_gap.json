@@ -1,0 +1,163 @@
+[
+  {
+    "motif_id": 174,
+    "width": 30,
+    "n_placements": 190,
+    "coverage": 0.09749589490968802,
+    "median_gap": 0.0
+  },
+  {
+    "motif_id": 130,
+    "width": 17,
+    "n_placements": 236,
+    "coverage": 0.06862342638204708,
+    "median_gap": 0.07793472612284774
+  },
+  {
+    "motif_id": 135,
+    "width": 34,
+    "n_placements": 104,
+    "coverage": 0.06048166392993979,
+    "median_gap": 0.023998404402275242
+  },
+  {
+    "motif_id": 351,
+    "width": 26,
+    "n_placements": 130,
+    "coverage": 0.05781335522714833,
+    "median_gap": 0.0
+  },
+  {
+    "motif_id": 202,
+    "width": 24,
+    "n_placements": 114,
+    "coverage": 0.046798029556650245,
+    "median_gap": 0.0
+  },
+  {
+    "motif_id": 81,
+    "width": 17,
+    "n_placements": 130,
+    "coverage": 0.03780103995621237,
+    "median_gap": 0.06937982827882883
+  },
+  {
+    "motif_id": 179,
+    "width": 24,
+    "n_placements": 92,
+    "coverage": 0.03776683087027915,
+    "median_gap": 0.0
+  },
+  {
+    "motif_id": 434,
+    "width": 10,
+    "n_placements": 212,
+    "coverage": 0.036261631089217296,
+    "median_gap": 0.034991303954662045
+  },
+  {
+    "motif_id": 122,
+    "width": 34,
+    "n_placements": 62,
+    "coverage": 0.03605637657361795,
+    "median_gap": 0.0
+  },
+  {
+    "motif_id": 366,
+    "width": 20,
+    "n_placements": 92,
+    "coverage": 0.031472359058565956,
+    "median_gap": 0.0
+  },
+  {
+    "motif_id": 425,
+    "width": 15,
+    "n_placements": 116,
+    "coverage": 0.02976190476190476,
+    "median_gap": 0.0
+  },
+  {
+    "motif_id": 196,
+    "width": 20,
+    "n_placements": 86,
+    "coverage": 0.029419813902572523,
+    "median_gap": 0.0
+  },
+  {
+    "motif_id": 200,
+    "width": 40,
+    "n_placements": 18,
+    "coverage": 0.012315270935960592,
+    "median_gap": 0.0
+  },
+  {
+    "motif_id": 501,
+    "width": 30,
+    "n_placements": 18,
+    "coverage": 0.009236453201970444,
+    "median_gap": 0.0
+  },
+  {
+    "motif_id": 47,
+    "width": 34,
+    "n_placements": 12,
+    "coverage": 0.0069786535303776685,
+    "median_gap": 0.06488978348429486
+  },
+  {
+    "motif_id": 383,
+    "width": 31,
+    "n_placements": 10,
+    "coverage": 0.005302408319649699,
+    "median_gap": 0.0
+  },
+  {
+    "motif_id": 303,
+    "width": 10,
+    "n_placements": 24,
+    "coverage": 0.004105090311986864,
+    "median_gap": 0.13568243867358942
+  },
+  {
+    "motif_id": 110,
+    "width": 40,
+    "n_placements": 2,
+    "coverage": 0.0013683634373289546,
+    "median_gap": 0.35760720701465776
+  },
+  {
+    "motif_id": 185,
+    "width": 23,
+    "n_placements": 2,
+    "coverage": 0.0007868089764641489,
+    "median_gap": 0.0
+  },
+  {
+    "motif_id": 108,
+    "width": 32,
+    "n_placements": 0,
+    "coverage": 0.0,
+    "median_gap": null
+  },
+  {
+    "motif_id": 125,
+    "width": 39,
+    "n_placements": 0,
+    "coverage": 0.0,
+    "median_gap": null
+  },
+  {
+    "motif_id": 144,
+    "width": 40,
+    "n_placements": 0,
+    "coverage": 0.0,
+    "median_gap": null
+  },
+  {
+    "motif_id": 428,
+    "width": 32,
+    "n_placements": 0,
+    "coverage": 0.0,
+    "median_gap": null
+  }
+]

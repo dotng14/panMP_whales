@@ -1,397 +1,348 @@
-# Dictionary **D0** — alternating 2h train/test around Lei2–Lei3 (df20 whitened, normalized)
+# Dictionary **D0** — 4×1h alternating train/test + GAP=0.01, **30 learned atoms** (no Lei2/Lei3)
 
-**Name: D0**
+Layout is **train → test → train → test**, each block **3600s (1 hour)**.
+Blocks sit entirely before Lei2/Lei3 times and those segments are **not** used.
 
-Same limited-overlap recipe as the Lei3/Lei2 df20 run, but with **four alternating
-2-hour blocks**: train → test → train → test, placed at the end of
-`SOCAL_H_76_230426_054845_df20` so they surround the Lei2/Lei3 time range
-(file ends at 78750s).
+## Code version
+
+| field | value |
+| --- | --- |
+| produced_utc | `2026-12-16 19:27:18 UTC` |
+| driver | `/home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/results/lei23_df20_2h_alt_normalized/build_and_score.py` |
+| learner | `analysis/dictionary_learning_limited_overlap/learn.py → learn_limited_overlap` |
+| algorithm_doc | `analysis/dictionary_learning_limited_overlap/ALGORITHM.md` |
+| features | `sliding-window W_max background (truncate to shorter W); background runner-up only; GAP pursuit; energy top-K seeds` |
+| git_head | `2be48f1ad4574a120a20ad8f6d11c43e9145ee98` |
+| git_short | `2be48f1` |
+| git_subject | `No-gap-based elimination` |
+| git_date | `2026-12-08 14:39:33 -0500` |
+| git_dirty | `yes` |
+
+See also `analysis/dictionary_learning_limited_overlap/ALGORITHM.md`.
 
 ## Block layout
 
-| role | `start_sec`–end | UTC start | UTC end | windows | contains |
-| --- | --- | --- | --- | ---: | --- |
-| train | 49950–57150 | 2023-04-26 19:41:15 | 2023-04-26 21:41:15 | 96 | — |
-| test | 57150–64350 | 2023-04-26 21:41:15 | 2023-04-26 23:41:15 | 96 | — |
-| train | 64350–71550 | 2023-04-26 23:41:15 | 2023-04-27 01:41:15 | 96 | Lei2 |
-| test | 71550–78750 | 2023-04-27 01:41:15 | 2023-04-27 03:41:15 | 96 | Lei3 |
+| role | `start_sec`–end | UTC start | UTC end | windows |
+| --- | --- | --- | --- | ---: |
+| train | 49950–53550 | 2023-04-26 19:41:15 | 2023-04-26 20:41:15 | 48 |
+| test | 53550–57150 | 2023-04-26 20:41:15 | 2023-04-26 21:41:15 | 48 |
+| train | 57150–60750 | 2023-04-26 21:41:15 | 2023-04-26 22:41:15 | 48 |
+| test | 60750–64350 | 2023-04-26 22:41:15 | 2023-04-26 23:41:15 | 48 |
 
-Lei2 starts at 69750s; Lei3 at 72000s.
+WAV: `/mnt/sdb/SiteH/SOCAL_H_76/SOCAL_H_76_disk01_df20/SOCAL_H_76_230426_054845_df20.x.wav`
 
-WAV: `/mnt/sdb/SiteH/SOCAL_H_76/SOCAL_H_76_disk01_df20/SOCAL_H_76_230426_054845_df20.x.wav`  
-Whitening: `spectro.window_spectrogram` (736 rows). Seed pool: energy top-40 crops.
+Whitening: 10 kHz → resample 5/4 → STFT → `spectro.whiten`.
+Seed pool: energy top-40 crops on **train** windows only (widths 10–40).
+Background: sliding-window model at `W_max=40` (stride `10`, cap `50000`), truncated to shorter widths; **runner-up only** (never marked).
 
-## Train (both train blocks pooled, 192 windows)
+## Train (build)
 
 | field | value |
 | --- | --- |
 | method | `learn_limited_overlap` |
 | `normalize_patches` | **True** |
-| `k` / `tau` / `n_components` | 1 / 0.4 / 5 |
-| `m` | 32 |
+| `gap` / `runner_shift` | **0.01** / 3 |
+| `k` / `tau` / `n_components` | 1 / 0.6 / 5 |
+| `m` | 30 |
+| `n_min` | 5 |
 | `refine_iters` | 2 |
+| `max_learned` | 30 |
+| `max_outer` | 80 |
 | `min_coverage` | 0.95 |
+| `bg_stride` / `bg_max_patches` | 10 / 50000 |
 | seed | 0 |
 | stop_reason | `no_survivors` |
-| **train coverage** | **0.8082** |
-| motifs | 50 |
-| placements | 3420 |
-| wall time | 1656.4s |
-| motif ids | `[0, 1, 2, 4, 7, 9, 10, 11, 12, 13, 15, 16, 17, 20, 21, 24, 25, 26, 27, 28, 29, 31, 33, 34, 35, 37, 38, 39, 40, 41, 45, 47, 48, 54, 56, 59, 61, 62, 65, 68, 72, 79, 82, 83, 89, 90, 96, 114, 118, 123]` |
+| **build coverage** (learned only) | **0.1040** |
+| motifs (total) | 37 |
+| learned / background | 6 / 31 |
+| placements | 165 |
+| wall time | 155.3s |
+| **learned** motif ids | `[42, 61, 62, 66, 70, 99]` |
+| **background** motif ids | `[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]` |
 
 | pass | sampled | kept | placements | coverage |
 | ---: | ---: | ---: | ---: | ---: |
-| 1 | 32 | 22 | 2026 | 0.5972 |
-| 2 | 32 | 16 | 582 | 0.7167 |
-| 3 | 32 | 8 | 614 | 0.7873 |
-| 4 | 32 | 4 | 198 | 0.8082 |
-| 5 | 32 | 0 | 0 | 0.0000 |
+| 1 | 30 | 5 | 152 | 0.0956 |
+| 2 | 30 | 1 | 13 | 0.1040 |
+| 3 | 30 | 0 | 0 | 0.0000 |
 
-Dictionary **D0**: `analysis/agents/dictionary_improvement_agent/results/lei23_df20_2h_alt_normalized/dictionary`
+Dictionary: `/home/yfreund/projects/panMP_whales/analysis/agents/dictionary_improvement_agent/results/lei23_df20_2h_alt_normalized/dictionary`
 
-## Evaluate (whitened df20, normalize=True, τ=0.4)
+## Evaluate (pooled train vs pooled test)
+
+Pursuit: `k=1`, `eps=0.01`, `normalize_patches=True`, `gap=0.01`, keep unexplained ≤ `τ=0.6`.
+Background atoms compete as GAP runner-ups only and are **not** marked on the spectrogram.
+
+| split | coverage | placements | median unexplained | mean unexplained | median_runner_up_gap |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **train (pooled)** | **0.1882** | 304 | 0.3125 | 0.3304 | 0.2067 |
+| **test (pooled)** | **0.1352** | 222 | 0.4079 | 0.4016 | 0.1255 |
 
 Gap = winner explained fraction − best nearby other atom (shift ±3).
 
-| split | coverage | placements | median unexplained | median_runner_up_gap |
-| --- | ---: | ---: | ---: | ---: |
-| **train (pooled)** | **0.6667** | 5656 | 0.2409 | 0.0043 |
-| **test (pooled)** | **0.6419** | 6481 | 0.2440 | 0.0029 |
-| test1 @ 57150s | 0.6248 | 3162 | 0.2563 | 0.0035 |
-| test2 @ 71550s | 0.6591 | 3319 | 0.2333 | 0.0024 |
+See **[GAP_VIOLATION_STATS.md](GAP_VIOLATION_STATS.md)** for counts of min-gap failures
+classified by whether the blocking runner-up was a **background** atom or a **learned** atom.
 
-### Per-motif — test (pooled)
+### Learned atoms — coverage vs median gap
 
-| atom | width | placements | median_gap |
-| ---: | ---: | ---: | ---: |
-| 0 | 28 | 0 | — |
-| 1 | 27 | 0 | — |
-| 2 | 37 | 1 | 0.0146 |
-| 4 | 40 | 0 | — |
-| 7 | 34 | 2 | 0.0261 |
-| 9 | 29 | 8 | 0.0372 |
-| 10 | 38 | 6 | 0.0206 |
-| 11 | 33 | 0 | — |
-| 12 | 27 | 40 | 0.1791 |
-| 13 | 31 | 89 | 0.0820 |
-| 15 | 38 | 1 | 0.3681 |
-| 16 | 33 | 7 | 0.0605 |
-| 17 | 38 | 1 | 0.0019 |
-| 20 | 38 | 0 | — |
-| 21 | 32 | 1 | 0.2282 |
-| 24 | 37 | 0 | — |
-| 25 | 33 | 3 | 0.0680 |
-| 26 | 31 | 1 | 0.0459 |
-| 27 | 36 | 0 | — |
-| 28 | 32 | 4 | 0.1672 |
-| 29 | 39 | 11 | 0.0350 |
-| 31 | 28 | 32 | 0.1630 |
-| 33 | 35 | 0 | — |
-| 34 | 32 | 0 | — |
-| 35 | 40 | 1 | 0.0042 |
-| 37 | 34 | 0 | — |
-| 38 | 37 | 0 | — |
-| 39 | 36 | 0 | — |
-| 40 | 32 | 0 | — |
-| 41 | 34 | 0 | — |
-| 45 | 31 | 0 | — |
-| 47 | 38 | 0 | — |
-| 48 | 32 | 0 | — |
-| 54 | 18 | 210 | 0.0015 |
-| 56 | 18 | 7 | 0.0385 |
-| 59 | 29 | 1 | 0.2555 |
-| 61 | 32 | 0 | — |
-| 62 | 35 | 0 | — |
-| 65 | 38 | 0 | — |
-| 68 | 34 | 0 | — |
-| 72 | 17 | 18 | 0.0478 |
-| 79 | 15 | 55 | 0.0537 |
-| 82 | 22 | 1 | 0.0947 |
-| 83 | 32 | 0 | — |
-| 89 | 23 | 0 | — |
-| 90 | 11 | 3496 | 0.0031 |
-| 96 | 16 | 25 | 0.0383 |
-| 114 | 31 | 0 | — |
-| 118 | 10 | 2310 | 0.0015 |
-| 123 | 11 | 150 | 0.0033 |
+Coverage per learned atom = `(placements × width) / n_bins_total` (background atoms excluded).
 
-### Train coverage vs median gap (per atom, sorted by coverage)
+![train learned coverage and median gap](plots/train_learned_coverage_gap.png)
 
-Coverage per atom = `(placements × width) / n_bins_total` on the pooled train split.
+![test learned coverage and median gap](plots/test_learned_coverage_gap.png)
 
-![train per-atom coverage and median gap](plots/train_per_atom_coverage_gap.png)
-
-### Per-motif — train (pooled)
+### Train — background atoms (runner-up only; placements always 0)
 
 | atom | width | placements | median_gap |
 | ---: | ---: | ---: | ---: |
-| 0 | 28 | 6 | 0.5901 |
-| 1 | 27 | 5 | 0.0593 |
-| 2 | 37 | 21 | 0.0212 |
-| 4 | 40 | 10 | 0.2637 |
-| 7 | 34 | 5 | 0.0473 |
-| 9 | 29 | 23 | 0.1593 |
-| 10 | 38 | 27 | 0.0908 |
-| 11 | 33 | 1 | 0.1029 |
-| 12 | 27 | 57 | 0.1763 |
-| 13 | 31 | 140 | 0.1305 |
-| 15 | 38 | 25 | 0.1697 |
-| 16 | 33 | 23 | 0.1355 |
-| 17 | 38 | 5 | 0.0040 |
-| 20 | 38 | 4 | 0.0534 |
-| 21 | 32 | 19 | 0.1943 |
-| 24 | 37 | 10 | 0.1970 |
-| 25 | 33 | 33 | 0.1275 |
-| 26 | 31 | 4 | 0.2880 |
-| 27 | 36 | 12 | 0.2338 |
-| 28 | 32 | 19 | 0.2257 |
-| 29 | 39 | 26 | 0.1562 |
-| 31 | 28 | 73 | 0.1963 |
-| 33 | 35 | 6 | 0.2127 |
-| 34 | 32 | 7 | 0.2280 |
-| 35 | 40 | 7 | 0.1644 |
-| 37 | 34 | 13 | 0.1874 |
-| 38 | 37 | 5 | 0.1495 |
-| 39 | 36 | 4 | 0.3472 |
-| 40 | 32 | 8 | 0.0938 |
-| 41 | 34 | 12 | 0.1708 |
-| 45 | 31 | 6 | 0.3017 |
-| 47 | 38 | 4 | 0.2057 |
-| 48 | 32 | 11 | 0.5123 |
-| 54 | 18 | 163 | 0.0019 |
-| 56 | 18 | 10 | 0.0683 |
-| 59 | 29 | 21 | 0.1972 |
-| 61 | 32 | 9 | 0.3995 |
-| 62 | 35 | 11 | 0.3416 |
-| 65 | 38 | 10 | 0.1517 |
-| 68 | 34 | 11 | 0.2343 |
-| 72 | 17 | 11 | 0.2302 |
-| 79 | 15 | 57 | 0.0428 |
-| 82 | 22 | 19 | 0.1416 |
-| 83 | 32 | 8 | 0.2132 |
-| 89 | 23 | 11 | 0.1541 |
-| 90 | 11 | 2775 | 0.0032 |
-| 96 | 16 | 46 | 0.0883 |
-| 114 | 31 | 14 | 0.2249 |
-| 118 | 10 | 1631 | 0.0029 |
-| 123 | 11 | 218 | 0.0067 |
+| 10 | 10 | 0 | — |
+| 11 | 11 | 0 | — |
+| 12 | 12 | 0 | — |
+| 13 | 13 | 0 | — |
+| 14 | 14 | 0 | — |
+| 15 | 15 | 0 | — |
+| 16 | 16 | 0 | — |
+| 17 | 17 | 0 | — |
+| 18 | 18 | 0 | — |
+| 19 | 19 | 0 | — |
+| 20 | 20 | 0 | — |
+| 21 | 21 | 0 | — |
+| 22 | 22 | 0 | — |
+| 23 | 23 | 0 | — |
+| 24 | 24 | 0 | — |
+| 25 | 25 | 0 | — |
+| 26 | 26 | 0 | — |
+| 27 | 27 | 0 | — |
+| 28 | 28 | 0 | — |
+| 29 | 29 | 0 | — |
+| 30 | 30 | 0 | — |
+| 31 | 31 | 0 | — |
+| 32 | 32 | 0 | — |
+| 33 | 33 | 0 | — |
+| 34 | 34 | 0 | — |
+| 35 | 35 | 0 | — |
+| 36 | 36 | 0 | — |
+| 37 | 37 | 0 | — |
+| 38 | 38 | 0 | — |
+| 39 | 39 | 0 | — |
+| 40 | 40 | 0 | — |
 
-### Per-motif — test1
+### Train — learned atoms
 
 | atom | width | placements | median_gap |
 | ---: | ---: | ---: | ---: |
-| 0 | 28 | 0 | — |
-| 1 | 27 | 0 | — |
-| 2 | 37 | 1 | 0.0146 |
-| 4 | 40 | 0 | — |
-| 7 | 34 | 1 | 0.0147 |
-| 9 | 29 | 3 | 0.0636 |
-| 10 | 38 | 1 | 0.1609 |
-| 11 | 33 | 0 | — |
-| 12 | 27 | 27 | 0.1815 |
-| 13 | 31 | 52 | 0.0839 |
-| 15 | 38 | 1 | 0.3681 |
-| 16 | 33 | 3 | 0.0519 |
-| 17 | 38 | 1 | 0.0019 |
-| 20 | 38 | 0 | — |
-| 21 | 32 | 1 | 0.2282 |
-| 24 | 37 | 0 | — |
-| 25 | 33 | 1 | 0.0841 |
-| 26 | 31 | 0 | — |
-| 27 | 36 | 0 | — |
-| 28 | 32 | 1 | 0.3817 |
-| 29 | 39 | 4 | 0.0654 |
-| 31 | 28 | 27 | 0.1616 |
-| 33 | 35 | 0 | — |
-| 34 | 32 | 0 | — |
-| 35 | 40 | 1 | 0.0042 |
-| 37 | 34 | 0 | — |
-| 38 | 37 | 0 | — |
-| 39 | 36 | 0 | — |
-| 40 | 32 | 0 | — |
-| 41 | 34 | 0 | — |
-| 45 | 31 | 0 | — |
-| 47 | 38 | 0 | — |
-| 48 | 32 | 0 | — |
-| 54 | 18 | 61 | 0.0021 |
-| 56 | 18 | 2 | 0.0568 |
-| 59 | 29 | 1 | 0.2555 |
-| 61 | 32 | 0 | — |
-| 62 | 35 | 0 | — |
-| 65 | 38 | 0 | — |
-| 68 | 34 | 0 | — |
-| 72 | 17 | 5 | 0.0765 |
-| 79 | 15 | 23 | 0.0537 |
-| 82 | 22 | 0 | — |
-| 83 | 32 | 0 | — |
-| 89 | 23 | 0 | — |
-| 90 | 11 | 1568 | 0.0035 |
-| 96 | 16 | 10 | 0.0458 |
-| 114 | 31 | 0 | — |
-| 118 | 10 | 1271 | 0.0026 |
-| 123 | 11 | 96 | 0.0053 |
+| 42 | 37 | 27 | 0.3890 |
+| 61 | 31 | 79 | 0.1456 |
+| 62 | 39 | 38 | 0.1754 |
+| 66 | 39 | 49 | 0.2580 |
+| 70 | 37 | 56 | 0.1920 |
+| 99 | 38 | 55 | 0.1220 |
 
-### Per-motif — test2
+### Test — background atoms (runner-up only; placements always 0)
 
 | atom | width | placements | median_gap |
 | ---: | ---: | ---: | ---: |
-| 0 | 28 | 0 | — |
-| 1 | 27 | 0 | — |
-| 2 | 37 | 0 | — |
-| 4 | 40 | 0 | — |
-| 7 | 34 | 1 | 0.0375 |
-| 9 | 29 | 5 | 0.0304 |
-| 10 | 38 | 5 | 0.0199 |
-| 11 | 33 | 0 | — |
-| 12 | 27 | 13 | 0.1768 |
-| 13 | 31 | 37 | 0.0769 |
-| 15 | 38 | 0 | — |
-| 16 | 33 | 4 | 0.1012 |
-| 17 | 38 | 0 | — |
-| 20 | 38 | 0 | — |
-| 21 | 32 | 0 | — |
-| 24 | 37 | 0 | — |
-| 25 | 33 | 2 | 0.0379 |
-| 26 | 31 | 1 | 0.0459 |
-| 27 | 36 | 0 | — |
-| 28 | 32 | 3 | 0.1630 |
-| 29 | 39 | 7 | 0.0313 |
-| 31 | 28 | 5 | 0.1685 |
-| 33 | 35 | 0 | — |
-| 34 | 32 | 0 | — |
-| 35 | 40 | 0 | — |
-| 37 | 34 | 0 | — |
-| 38 | 37 | 0 | — |
-| 39 | 36 | 0 | — |
-| 40 | 32 | 0 | — |
-| 41 | 34 | 0 | — |
-| 45 | 31 | 0 | — |
-| 47 | 38 | 0 | — |
-| 48 | 32 | 0 | — |
-| 54 | 18 | 149 | 0.0012 |
-| 56 | 18 | 5 | 0.0302 |
-| 59 | 29 | 0 | — |
-| 61 | 32 | 0 | — |
-| 62 | 35 | 0 | — |
-| 65 | 38 | 0 | — |
-| 68 | 34 | 0 | — |
-| 72 | 17 | 13 | 0.0370 |
-| 79 | 15 | 32 | 0.0513 |
-| 82 | 22 | 1 | 0.0947 |
-| 83 | 32 | 0 | — |
-| 89 | 23 | 0 | — |
-| 90 | 11 | 1928 | 0.0029 |
-| 96 | 16 | 15 | 0.0165 |
-| 114 | 31 | 0 | — |
-| 118 | 10 | 1039 | 0.0002 |
-| 123 | 11 | 54 | 0.0007 |
+| 10 | 10 | 0 | — |
+| 11 | 11 | 0 | — |
+| 12 | 12 | 0 | — |
+| 13 | 13 | 0 | — |
+| 14 | 14 | 0 | — |
+| 15 | 15 | 0 | — |
+| 16 | 16 | 0 | — |
+| 17 | 17 | 0 | — |
+| 18 | 18 | 0 | — |
+| 19 | 19 | 0 | — |
+| 20 | 20 | 0 | — |
+| 21 | 21 | 0 | — |
+| 22 | 22 | 0 | — |
+| 23 | 23 | 0 | — |
+| 24 | 24 | 0 | — |
+| 25 | 25 | 0 | — |
+| 26 | 26 | 0 | — |
+| 27 | 27 | 0 | — |
+| 28 | 28 | 0 | — |
+| 29 | 29 | 0 | — |
+| 30 | 30 | 0 | — |
+| 31 | 31 | 0 | — |
+| 32 | 32 | 0 | — |
+| 33 | 33 | 0 | — |
+| 34 | 34 | 0 | — |
+| 35 | 35 | 0 | — |
+| 36 | 36 | 0 | — |
+| 37 | 37 | 0 | — |
+| 38 | 38 | 0 | — |
+| 39 | 39 | 0 | — |
+| 40 | 40 | 0 | — |
 
-## Atom spectrograms (means, 0–5000 Hz)
+### Test — learned atoms
+
+| atom | width | placements | median_gap |
+| ---: | ---: | ---: | ---: |
+| 42 | 37 | 20 | 0.2073 |
+| 61 | 31 | 71 | 0.1351 |
+| 62 | 39 | 15 | 0.0454 |
+| 66 | 39 | 17 | 0.1850 |
+| 70 | 37 | 45 | 0.1019 |
+| 99 | 38 | 54 | 0.1404 |
+
+## Atom spectrograms (means)
 
 ![all means full](plots/all_means_full.png)
 
-![all means 0–5000 Hz](plots/all_means_0_5000Hz.png)
+![all means 0–500 Hz](plots/all_means_0_500Hz.png)
 
-## Per-atom means (0–5000 Hz), sorted by train coverage
+## Per-atom means (0–500 Hz)
 
-Figure title: coverage %, median gap, most common runner-up and its share of placements.
+### Background (sliding-window truncate) atoms
 
-![atom 90](plots/per_atom/mean_090_0_5000Hz.png)
+#### Atom 10
 
-![atom 118](plots/per_atom/mean_118_0_5000Hz.png)
+![atom 10](plots/per_atom/mean_010_0_500Hz.png)
 
-![atom 13](plots/per_atom/mean_013_0_5000Hz.png)
+#### Atom 11
 
-![atom 54](plots/per_atom/mean_054_0_5000Hz.png)
+![atom 11](plots/per_atom/mean_011_0_500Hz.png)
 
-![atom 123](plots/per_atom/mean_123_0_5000Hz.png)
+#### Atom 12
 
-![atom 31](plots/per_atom/mean_031_0_5000Hz.png)
+![atom 12](plots/per_atom/mean_012_0_500Hz.png)
 
-![atom 12](plots/per_atom/mean_012_0_5000Hz.png)
+#### Atom 13
 
-![atom 25](plots/per_atom/mean_025_0_5000Hz.png)
+![atom 13](plots/per_atom/mean_013_0_500Hz.png)
 
-![atom 10](plots/per_atom/mean_010_0_5000Hz.png)
+#### Atom 14
 
-![atom 29](plots/per_atom/mean_029_0_5000Hz.png)
+![atom 14](plots/per_atom/mean_014_0_500Hz.png)
 
-![atom 15](plots/per_atom/mean_015_0_5000Hz.png)
+#### Atom 15
 
-![atom 79](plots/per_atom/mean_079_0_5000Hz.png)
+![atom 15](plots/per_atom/mean_015_0_500Hz.png)
 
-![atom 2](plots/per_atom/mean_002_0_5000Hz.png)
+#### Atom 16
 
-![atom 16](plots/per_atom/mean_016_0_5000Hz.png)
+![atom 16](plots/per_atom/mean_016_0_500Hz.png)
 
-![atom 96](plots/per_atom/mean_096_0_5000Hz.png)
+#### Atom 17
 
-![atom 9](plots/per_atom/mean_009_0_5000Hz.png)
+![atom 17](plots/per_atom/mean_017_0_500Hz.png)
 
-![atom 59](plots/per_atom/mean_059_0_5000Hz.png)
+#### Atom 18
 
-![atom 21](plots/per_atom/mean_021_0_5000Hz.png)
+![atom 18](plots/per_atom/mean_018_0_500Hz.png)
 
-![atom 28](plots/per_atom/mean_028_0_5000Hz.png)
+#### Atom 19
 
-![atom 37](plots/per_atom/mean_037_0_5000Hz.png)
+![atom 19](plots/per_atom/mean_019_0_500Hz.png)
 
-![atom 114](plots/per_atom/mean_114_0_5000Hz.png)
+#### Atom 20
 
-![atom 27](plots/per_atom/mean_027_0_5000Hz.png)
+![atom 20](plots/per_atom/mean_020_0_500Hz.png)
 
-![atom 82](plots/per_atom/mean_082_0_5000Hz.png)
+#### Atom 21
 
-![atom 41](plots/per_atom/mean_041_0_5000Hz.png)
+![atom 21](plots/per_atom/mean_021_0_500Hz.png)
 
-![atom 4](plots/per_atom/mean_004_0_5000Hz.png)
+#### Atom 22
 
-![atom 62](plots/per_atom/mean_062_0_5000Hz.png)
+![atom 22](plots/per_atom/mean_022_0_500Hz.png)
 
-![atom 65](plots/per_atom/mean_065_0_5000Hz.png)
+#### Atom 23
 
-![atom 68](plots/per_atom/mean_068_0_5000Hz.png)
+![atom 23](plots/per_atom/mean_023_0_500Hz.png)
 
-![atom 24](plots/per_atom/mean_024_0_5000Hz.png)
+#### Atom 24
 
-![atom 48](plots/per_atom/mean_048_0_5000Hz.png)
+![atom 24](plots/per_atom/mean_024_0_500Hz.png)
 
-![atom 61](plots/per_atom/mean_061_0_5000Hz.png)
+#### Atom 25
 
-![atom 35](plots/per_atom/mean_035_0_5000Hz.png)
+![atom 25](plots/per_atom/mean_025_0_500Hz.png)
 
-![atom 40](plots/per_atom/mean_040_0_5000Hz.png)
+#### Atom 26
 
-![atom 83](plots/per_atom/mean_083_0_5000Hz.png)
+![atom 26](plots/per_atom/mean_026_0_500Hz.png)
 
-![atom 89](plots/per_atom/mean_089_0_5000Hz.png)
+#### Atom 27
 
-![atom 34](plots/per_atom/mean_034_0_5000Hz.png)
+![atom 27](plots/per_atom/mean_027_0_500Hz.png)
 
-![atom 33](plots/per_atom/mean_033_0_5000Hz.png)
+#### Atom 28
 
-![atom 17](plots/per_atom/mean_017_0_5000Hz.png)
+![atom 28](plots/per_atom/mean_028_0_500Hz.png)
 
-![atom 72](plots/per_atom/mean_072_0_5000Hz.png)
+#### Atom 29
 
-![atom 45](plots/per_atom/mean_045_0_5000Hz.png)
+![atom 29](plots/per_atom/mean_029_0_500Hz.png)
 
-![atom 38](plots/per_atom/mean_038_0_5000Hz.png)
+#### Atom 30
 
-![atom 56](plots/per_atom/mean_056_0_5000Hz.png)
+![atom 30](plots/per_atom/mean_030_0_500Hz.png)
 
-![atom 7](plots/per_atom/mean_007_0_5000Hz.png)
+#### Atom 31
 
-![atom 0](plots/per_atom/mean_000_0_5000Hz.png)
+![atom 31](plots/per_atom/mean_031_0_500Hz.png)
 
-![atom 20](plots/per_atom/mean_020_0_5000Hz.png)
+#### Atom 32
 
-![atom 47](plots/per_atom/mean_047_0_5000Hz.png)
+![atom 32](plots/per_atom/mean_032_0_500Hz.png)
 
-![atom 39](plots/per_atom/mean_039_0_5000Hz.png)
+#### Atom 33
 
-![atom 1](plots/per_atom/mean_001_0_5000Hz.png)
+![atom 33](plots/per_atom/mean_033_0_500Hz.png)
 
-![atom 26](plots/per_atom/mean_026_0_5000Hz.png)
+#### Atom 34
 
-![atom 11](plots/per_atom/mean_011_0_5000Hz.png)
+![atom 34](plots/per_atom/mean_034_0_500Hz.png)
+
+#### Atom 35
+
+![atom 35](plots/per_atom/mean_035_0_500Hz.png)
+
+#### Atom 36
+
+![atom 36](plots/per_atom/mean_036_0_500Hz.png)
+
+#### Atom 37
+
+![atom 37](plots/per_atom/mean_037_0_500Hz.png)
+
+#### Atom 38
+
+![atom 38](plots/per_atom/mean_038_0_500Hz.png)
+
+#### Atom 39
+
+![atom 39](plots/per_atom/mean_039_0_500Hz.png)
+
+#### Atom 40
+
+![atom 40](plots/per_atom/mean_040_0_500Hz.png)
+
+
+### Learned atoms
+
+#### Atom 42
+
+![atom 42](plots/per_atom/mean_042_0_500Hz.png)
+
+#### Atom 61
+
+![atom 61](plots/per_atom/mean_061_0_500Hz.png)
+
+#### Atom 62
+
+![atom 62](plots/per_atom/mean_062_0_500Hz.png)
+
+#### Atom 66
+
+![atom 66](plots/per_atom/mean_066_0_500Hz.png)
+
+#### Atom 70
+
+![atom 70](plots/per_atom/mean_070_0_500Hz.png)
+
+#### Atom 99
+
+![atom 99](plots/per_atom/mean_099_0_500Hz.png)
+

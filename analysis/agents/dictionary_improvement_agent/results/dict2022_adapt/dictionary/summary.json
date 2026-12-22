@@ -1,0 +1,488 @@
+{
+  "name": "dict2022_adapt",
+  "warm_start": "/home/yfreund/projects/panMP_whales/analysis/dictionaries/dict2023",
+  "blocks": [
+    {
+      "role": "train",
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_73_HE/SOCAL_H_73_HE_disk01_df20/SOCAL_H_73_HE_220110_021000_df20.x.wav",
+      "start_sec": 5700,
+      "utc_start": "2022-01-10 03:45:00",
+      "mean_energy": 0.37020771950000003
+    },
+    {
+      "role": "test",
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_73_HE/SOCAL_H_73_HE_disk01_df20/SOCAL_H_73_HE_220110_021000_df20.x.wav",
+      "start_sec": 9300,
+      "utc_start": "2022-01-10 04:45:00",
+      "mean_energy": 0.40756574226666664
+    },
+    {
+      "role": "train",
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_73_HE/SOCAL_H_73_HE_disk01_df20/SOCAL_H_73_HE_220110_021000_df20.x.wav",
+      "start_sec": 12900,
+      "utc_start": "2022-01-10 05:45:00",
+      "mean_energy": 0.4037054800166667
+    },
+    {
+      "role": "test",
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_73_HE/SOCAL_H_73_HE_disk01_df20/SOCAL_H_73_HE_220110_021000_df20.x.wav",
+      "start_sec": 16500,
+      "utc_start": "2022-01-10 06:45:00",
+      "mean_energy": 0.33967166112833336
+    },
+    {
+      "role": "train",
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_73_HE/SOCAL_H_73_HE_disk01_df20/SOCAL_H_73_HE_220110_021000_df20.x.wav",
+      "start_sec": 20100,
+      "utc_start": "2022-01-10 07:45:00",
+      "mean_energy": 0.3479914259833333
+    },
+    {
+      "role": "test",
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_73_HE/SOCAL_H_73_HE_disk01_df20/SOCAL_H_73_HE_220110_021000_df20.x.wav",
+      "start_sec": 23700,
+      "utc_start": "2022-01-10 08:45:00",
+      "mean_energy": 0.3488296875166667
+    },
+    {
+      "role": "train",
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_73_HE/SOCAL_H_73_HE_disk01_df20/SOCAL_H_73_HE_220110_021000_df20.x.wav",
+      "start_sec": 27300,
+      "utc_start": "2022-01-10 09:45:00",
+      "mean_energy": 0.37820562965000004
+    },
+    {
+      "role": "test",
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_73_HE/SOCAL_H_73_HE_disk01_df20/SOCAL_H_73_HE_220110_021000_df20.x.wav",
+      "start_sec": 30900,
+      "utc_start": "2022-01-10 10:45:00",
+      "mean_energy": 0.3888374329833333
+    },
+    {
+      "role": "train",
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_73_HE/SOCAL_H_73_HE_disk01_df20/SOCAL_H_73_HE_220110_021000_df20.x.wav",
+      "start_sec": 34500,
+      "utc_start": "2022-01-10 11:45:00",
+      "mean_energy": 0.3759303618366666
+    },
+    {
+      "role": "test",
+      "wav": "/mnt/sdb/SiteH/SOCAL_H_73_HE/SOCAL_H_73_HE_disk01_df20/SOCAL_H_73_HE_220110_021000_df20.x.wav",
+      "start_sec": 38100,
+      "utc_start": "2022-01-10 12:45:00",
+      "mean_energy": 0.4080253596500001
+    }
+  ],
+  "knobs": {
+    "k": 1,
+    "eps": 0.01,
+    "tau": 0.7,
+    "gap": 0.05,
+    "tau_bg": -0.12,
+    "runner_shift": 3,
+    "n_min": 3,
+    "n_components": 5,
+    "w_min": 10,
+    "w_max": 40,
+    "m": 30,
+    "refine_iters": 2,
+    "max_outer": 80,
+    "min_coverage": 0.95,
+    "max_learned": 45,
+    "bg_max_patches": 50000,
+    "max_empty_passes": 10,
+    "seed_stride": 4,
+    "affinity_rho": 0.85,
+    "normalize_patches": true
+  },
+  "n_adapt_iterations": 10,
+  "grow_below": 0.5,
+  "grew": false,
+  "produced_utc": "2026-12-17 22:40:34 UTC",
+  "motifs": [
+    {
+      "motif_id": 10,
+      "width": 10,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 11,
+      "width": 11,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 12,
+      "width": 12,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 13,
+      "width": 13,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 14,
+      "width": 14,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 15,
+      "width": 15,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 16,
+      "width": 16,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 17,
+      "width": 17,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 18,
+      "width": 18,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 19,
+      "width": 19,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 20,
+      "width": 20,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 21,
+      "width": 21,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 22,
+      "width": 22,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 23,
+      "width": 23,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 24,
+      "width": 24,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 25,
+      "width": 25,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 26,
+      "width": 26,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 27,
+      "width": 27,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 28,
+      "width": 28,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 29,
+      "width": 29,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 30,
+      "width": 30,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 31,
+      "width": 31,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 32,
+      "width": 32,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 33,
+      "width": 33,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 34,
+      "width": 34,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 35,
+      "width": 35,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 36,
+      "width": 36,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 37,
+      "width": 37,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 38,
+      "width": 38,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 39,
+      "width": 39,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 40,
+      "width": 40,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": true,
+      "is_length_stats": true
+    },
+    {
+      "motif_id": 41,
+      "width": 38,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 42,
+      "width": 40,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 43,
+      "width": 36,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 45,
+      "width": 31,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 46,
+      "width": 10,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 47,
+      "width": 20,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 48,
+      "width": 24,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 49,
+      "width": 26,
+      "n_freq": 736,
+      "n_components": 3,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 50,
+      "width": 14,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 51,
+      "width": 17,
+      "n_freq": 736,
+      "n_components": 4,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 52,
+      "width": 10,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 53,
+      "width": 24,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 54,
+      "width": 11,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 55,
+      "width": 22,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 153,
+      "width": 11,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 184,
+      "width": 40,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": false,
+      "is_length_stats": false
+    },
+    {
+      "motif_id": 457,
+      "width": 39,
+      "n_freq": 736,
+      "n_components": 5,
+      "frozen": false,
+      "is_length_stats": false
+    }
+  ]
+}

@@ -114,22 +114,21 @@ def run_placement(
     gpu_dict: place.Dictionary,
     normalize: bool = True,
 ):
+    """Place on every span; each span uses multi-GPU streamed ``place_chunk``."""
+    id_to_idx = {mid: i for i, mid in enumerate(gpu_dict.ids)}
+    all_placements = []
     per_span = []
-    all_placements = []  # (span_id, w_idx, m_idx, col, unexplained)
     total_cols = 0
     covered_cols = 0
-    id_to_idx = {mid: i for i, mid in enumerate(gpu_dict.ids)}
     for span_id, wins in enumerate(all_windows):
-        rows = place_chunk_gpu(wins, gpu_dict, normalize)
-        span_unexp = []
+        rows = place.place_chunk(wins, gpu_dict, normalize=normalize)
+        span_unexp = [float(u) for _, _, _, u in rows]
         span_cov = sum(int(gpu_dict.widths[id_to_idx[mid]]) for _, mid, _, _ in rows)
         span_tot = sum(w.shape[1] for w in wins)
         total_cols += span_tot
         covered_cols += span_cov
         for w_idx, mid, col, unexp in rows:
-            m_idx = id_to_idx[mid]
-            all_placements.append((span_id, w_idx, m_idx, col, float(unexp)))
-            span_unexp.append(float(unexp))
+            all_placements.append((span_id, w_idx, id_to_idx[mid], col, float(unexp)))
         per_span.append(
             {
                 "span_id": span_id,
@@ -138,7 +137,8 @@ def run_placement(
                 "mean_unexplained": float(np.mean(span_unexp)) if span_unexp else float("nan"),
             }
         )
-    return all_placements, per_span, covered_cols / total_cols, total_cols
+    cov = covered_cols / total_cols if total_cols else 0.0
+    return all_placements, per_span, cov, total_cols
 
 
 def refine_loop(
