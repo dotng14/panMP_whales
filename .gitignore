@@ -62,7 +62,8 @@ analysis/matrix_profile/replicate_report/write_experiment_193500_report.py
 
 # Built binaries and build output of the C tools (make rebuilds them)
 analysis/dict_HMM/c/build/
-analysis/dict_HMM/find_songs/c/build/
+analysis/dict_HMM/find_songs/c/build/*
+!analysis/dict_HMM/find_songs/c/build/song_model.bin
 analysis/dict_HMM/find_songs/c/song_detector
 analysis/dict_HMM/find_songs/c/song_detector_double
 pre_processing/c/energy_filter
@@ -71,5 +72,3 @@ pre_processing/c/energy_filter
 # When adding new large artifacts, append them here and `git rm --cached` if tracked.)
 analysis/dict_HMM/find_songs/siteH_all_songs/energy_segments.csv
 analysis/matrix_profile/replicate_report/cache_193500/coeffs_10hz.npz
-analysis/dictionaries/dict2023/apply_year_2023/hours.jsonl
-analysis/dict_HMM/find_songs/c/build/song_model.bin
