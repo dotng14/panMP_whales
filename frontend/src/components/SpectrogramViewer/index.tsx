@@ -8,7 +8,8 @@ import { SPEC_TARGET_H, SpectrogramCanvas } from './SpectrogramCanvas';
 import { ColorScaleBar } from './ColorScaleBar';
 import { PlayButton } from './PlayButton';
 import { YAxis } from './YAxis';
-import { XAxis, XAXIS_H } from './XAxis';
+import { CLOCK_ROW_H, XAxis, XAXIS_H } from './XAxis';
+import { parseRecordingWhen } from '../../lib/recordingWhen';
 import { ScaleControls } from './ScaleControls';
 import { HorizontalScrollbar } from './HorizontalScrollbar';
 import { useSpectrogramScale, type SpectrogramScale } from './useSpectrogramScale';
@@ -149,6 +150,14 @@ export function SpectrogramViewer({
   }, [repeats]);
 
   const spectrogramH = SPEC_TARGET_H;
+
+  // Real start time comes from the WAV stem (``title``); null if it carries no full date + time.
+  const recordingStart = useMemo(() => {
+    const start = parseRecordingWhen(title ?? '').start;
+    return start && start.length === 19 ? start : null;
+  }, [title]);
+  const recordingStartMs = recordingStart ? Date.parse(`${recordingStart.replace(' ', 'T')}Z`) : null;
+  const showClock = recordingStartMs !== null && !!audioDurationSec;
 
   // Horizontal zoom: canvas/x-axis CSS width derived from the pixels-per-second setting.
   const displayWidth = useMemo(
@@ -557,7 +566,7 @@ export function SpectrogramViewer({
                 <SongStructureLaneLabels laneOrder={laneOrder} visibility={lineVisibility} onToggle={toggleLineVisibility} />
               )}
               {/* Spacer matching XAxis + label height */}
-              <div style={{ height: XAXIS_H + 20 }} />
+              <div style={{ height: XAXIS_H + (showClock ? CLOCK_ROW_H : 0) + 20 }} />
             </div>
 
             {/* Scrollable canvas area + non-scrolling axis label */}
@@ -612,9 +621,14 @@ export function SpectrogramViewer({
                 )}
               </div>
               <HorizontalScrollbar scrollRef={scrollRef} contentWidth={displayWidth} />
-              <XAxis timeCols={timeCols} audioDurationSec={audioDurationSec} displayWidth={displayWidth} scrollRef={scrollRef} />
+              <XAxis timeCols={timeCols} audioDurationSec={audioDurationSec} displayWidth={displayWidth} scrollRef={scrollRef} recordingStartMs={recordingStartMs} />
               <p style={{ textAlign: 'center', fontSize: 11, color: '#374151', margin: '4px 0 0', fontFamily: 'system-ui' }}>
-                Time (s)
+                {showClock ? (
+                  <>
+                    Time from start{' · '}
+                    <span style={{ color: '#1d4ed8' }}>Real time (UTC), recording starts {recordingStart}</span>
+                  </>
+                ) : 'Time (s)'}
               </p>
             </div>
 
